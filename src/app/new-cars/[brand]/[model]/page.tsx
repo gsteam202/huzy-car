@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { prisma } from "@/lib/db";
 import { formatKoreanMoney, calculateAcquisitionTax, calculateInstallment } from "@/lib/finance";
 import AdBanner from "@/components/ads/ad-banner";
+import CarNaverReviews from "@/components/cars/CarNaverReviews";
 import { CarImage } from "@/components/cars/car-image";
 import { getOfficialAttribution } from "@/lib/official-car-images";
 import {
@@ -394,6 +395,8 @@ export default async function CarDetailPage({ params }: Props) {
           ))}
         </div>
       </div>
+
+      <CarNaverReviews modelName={`${model.brand.nameKo} ${model.nameKo}`} />
 
       {/* Bottom Ad Banner */}
       <AdBanner slot="content-bottom-slot" />
