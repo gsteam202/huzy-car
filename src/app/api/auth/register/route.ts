@@ -16,10 +16,10 @@ const registerSchema = z.object({
     .max(20, "닉네임은 20자 이하여야 합니다.")
     .regex(/^[가-힣a-zA-Z0-9_-]+$/, "닉네임은 한글, 영문, 숫자, 밑줄, 대시만 사용 가능합니다."),
   termsAgreed: z.literal(true, {
-    errorMap: () => ({ message: "이용약관 동의가 필요합니다." }),
+    error: "이용약관 동의가 필요합니다.",
   }),
   privacyAgreed: z.literal(true, {
-    errorMap: () => ({ message: "개인정보 수집 및 이용 동의가 필요합니다." }),
+    error: "개인정보 수집 및 이용 동의가 필요합니다.",
   }),
   marketingConsent: z.boolean().optional(),
 });
@@ -33,7 +33,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         {
           success: false,
-          error: parsed.error.errors[0]?.message || "입력값을 다시 확인해주세요.",
+          error: parsed.error.issues[0]?.message || "입력값을 다시 확인해주세요.",
           details: parsed.error.format(),
         },
         { status: 400 }
