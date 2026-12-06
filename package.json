@@ -49,5 +49,11 @@
   },
   "overrides": {
     "effect": "3.22.5"
+  },
+  "pnpm": {
+    "overrides": {
+      "effect": "3.22.5",
+      "cross-spawn": "7.1.2"
+    }
   }
 }
