@@ -468,7 +468,7 @@ export function IntegratedCarCalculator() {
 
           {/* Ad Slot */}
           <div>
-            <AdBanner slot="car-calc-sidebar" format="horizontal" />
+            <AdBanner slot="car-calc-sidebar" format="auto" />
           </div>
         </div>
       </div>

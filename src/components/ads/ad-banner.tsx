@@ -23,7 +23,7 @@ export const SLOTS: Record<string, string> = {
   "car-calc-sidebar": "5256804291",
 };
 
-export type AdFormat = "auto" | "horizontal" | "rectangle";
+export type AdFormat = "auto" | "horizontal" | "rectangle" | "autorelaxed";
 
 const subscribeNoop = () => () => {};
 
@@ -175,7 +175,7 @@ const GoogleUnit = memo(function GoogleUnit({
 function AdSlotContent({
   slot = "content-mid-slot",
   placement,
-  format = "horizontal",
+  format,
   mobileFormat = "horizontal",
   mobileHeight = 60,
   className = "",
@@ -184,8 +184,22 @@ function AdSlotContent({
   mobileOnly = false,
 }: AdSlotProps) {
   const ref = useRef<HTMLElement>(null);
-  const slotId = SLOTS[slot] || (/^\d{10}$/.test(slot) ? slot : "1689592358");
   const actualPlacement = placement || slot;
+  const isDefaultBottomSlot =
+    slot === "content-bottom-slot" || slot === "car_lookup_bottom_banner";
+  const isDefaultTopSlot =
+    slot === "page-top-slot" || slot === "car_lookup_top_banner" || compact;
+  const desktopFormat: AdFormat =
+    format && !(isDefaultBottomSlot && format === "auto")
+      ? format
+      : isDefaultBottomSlot
+        ? "autorelaxed"
+        : isDefaultTopSlot
+          ? "horizontal"
+          : "auto";
+  const baseSlotId = SLOTS[slot] || (/^\d{10}$/.test(slot) ? slot : "1689592358");
+  const multiplexSlotId =
+    process.env.NEXT_PUBLIC_ADSENSE_MULTIPLEX_SLOT || "9026464463";
 
   const [configuration, setConfiguration] = useState<Configuration | null>(null);
   const isInitialInView = Boolean(
@@ -250,11 +264,11 @@ function AdSlotContent({
       setStatus("pending");
 
       const isMobile = window.matchMedia("(max-width:1024px)").matches;
-      const selectedFormat: AdFormat = isMobile ? mobileFormat : format;
+      const selectedFormat: AdFormat = isMobile ? mobileFormat : desktopFormat;
 
       setConfiguration({
         format: selectedFormat,
-        responsive: isMobile || selectedFormat === "auto",
+        responsive: isMobile || selectedFormat === "auto" || selectedFormat === "autorelaxed",
         width: "100%",
         height: compact ? 50 : undefined,
       });
@@ -299,7 +313,7 @@ function AdSlotContent({
       window.removeEventListener("adsense-error", prepare);
       document.removeEventListener("visibilitychange", prepare);
     };
-  }, [isInitialInView, local, slotId, actualPlacement, format, mobileFormat, compact]);
+  }, [isInitialInView, local, baseSlotId, actualPlacement, desktopFormat, mobileFormat, compact]);
 
   if (process.env.NEXT_PUBLIC_ADSENSE_ENABLED === "false") return null;
 
@@ -309,7 +323,14 @@ function AdSlotContent({
     status === "suppressed" ||
     (status === "unfill-optimized" && optimizedEmpty);
   const active = inView && !empty;
-  const isHorizontalBanner = configuration ? configuration.format === "horizontal" : format === "horizontal";
+  const isHorizontalBanner = configuration
+    ? configuration.format === "horizontal"
+    : desktopFormat === "horizontal";
+  const activeFormat = configuration?.format ?? desktopFormat;
+  const resolvedSlotId =
+    activeFormat === "autorelaxed" ? multiplexSlotId : baseSlotId;
+  const desktopMinHeight =
+    activeFormat === "autorelaxed" ? 280 : activeFormat === "auto" ? 250 : mobileHeight;
 
   return (
     <aside
@@ -325,7 +346,7 @@ function AdSlotContent({
       style={{
         overflowAnchor: "none",
         margin: active ? (compact ? "4px auto 8px" : "8px auto 14px") : "0 auto",
-        minHeight: active ? (compact ? 50 : isHorizontalBanner ? 60 : mobileHeight) : 0,
+        minHeight: active ? (compact ? 50 : isHorizontalBanner ? 60 : desktopMinHeight) : 0,
         height: active ? undefined : 0,
         opacity: active ? 1 : 0,
       }}
@@ -337,7 +358,7 @@ function AdSlotContent({
       ) : configuration ? (
         <GoogleUnit
           configuration={configuration}
-          slot={slotId}
+          slot={resolvedSlotId}
           placement={actualPlacement}
           onStatus={setStatus}
           onOptimizedEmpty={setOptimizedEmpty}
