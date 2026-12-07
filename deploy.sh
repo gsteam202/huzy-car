@@ -25,14 +25,17 @@ if [ -f "$ROOT_DIR/.env" ]; then
 fi
 
 echo "[Deploy] Installing dependencies..."
-nice -n 10 pnpm install --frozen-lockfile=false
+nice -n 10 npm ci --ignore-scripts
+
+echo "[Deploy] Generating Prisma Client..."
+npm run db:generate
 
 echo "[Deploy] Typechecking and running tests..."
 npm run typecheck
 npm run test:catalog
 npm run test:withdrawal
 
-echo "[Deploy] Generating Prisma Client and building Next.js..."
+echo "[Deploy] Building Next.js..."
 nice -n 10 npm run build
 
 echo "[Deploy] Restarting $SERVICE_NAME..."
