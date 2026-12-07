@@ -25,7 +25,7 @@ if [ -f "$ROOT_DIR/.env" ]; then
 fi
 
 echo "[Deploy] Installing dependencies..."
-nice -n 10 npm ci --ignore-scripts
+nice -n 10 pnpm install --frozen-lockfile=false --config.dangerouslyAllowAllBuilds=true
 
 echo "[Deploy] Generating Prisma Client..."
 npm run db:generate
