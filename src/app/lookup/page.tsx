@@ -235,7 +235,7 @@ export default function CarLookupPage() {
 
             {/* Middle In-Feed Ad Banner */}
             <div className="flex justify-center">
-              <AdBanner slot="car_lookup_middle_banner" format="horizontal" />
+              <AdBanner slot="car_lookup_middle_banner" format="auto" />
             </div>
 
             {/* 3 Categories: 1. 기본정보, 2. 제원정보1, 3. 제원정보2 */}
@@ -454,7 +454,7 @@ export default function CarLookupPage() {
 
         {/* Bottom AdSense Banner */}
         <div className="flex justify-center">
-          <AdBanner slot="car_lookup_bottom_banner" format="horizontal" />
+          <AdBanner slot="car_lookup_bottom_banner" format="auto" />
         </div>
       </div>
     </div>
