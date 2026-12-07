@@ -67,7 +67,7 @@ export default async function AdminPage() {
         </div>
         <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-1">
           <span className="text-xs text-slate-400 font-semibold">커뮤니티 글</span>
-          <div className="text-2xl font-black text-purple-600">{postCount}건</div>
+          <div className="text-2xl font-black text-slate-900 tabular-nums">{postCount}건</div>
         </div>
       </div>
 

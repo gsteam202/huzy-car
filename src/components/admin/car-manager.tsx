@@ -228,9 +228,9 @@ export function CarManager() {
         <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between">
           <div>
             <span className="text-xs font-semibold text-slate-400">등록 트림수</span>
-            <div className="text-2xl font-black text-indigo-600 mt-0.5">{stats.totalTrims}개</div>
+            <div className="text-2xl font-black text-sky-700 mt-0.5 tabular-nums">{stats.totalTrims}개</div>
           </div>
-          <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+          <div className="w-10 h-10 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center">
             <Layers className="w-5 h-5" />
           </div>
         </div>

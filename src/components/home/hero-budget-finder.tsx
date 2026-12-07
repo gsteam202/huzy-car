@@ -49,7 +49,7 @@ export function HeroBudgetFinder() {
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight sm:leading-tight">
-            내 예산으로 <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-300 to-indigo-300">어떤 차를</span> 살 수 있을까?
+            내 예산으로 <span className="text-sky-300">어떤 차를</span> 살 수 있을까?
           </h1>
 
           <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
