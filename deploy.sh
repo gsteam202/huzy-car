@@ -36,7 +36,8 @@ npm run test:catalog
 npm run test:withdrawal
 
 echo "[Deploy] Building Next.js..."
-nice -n 10 npm run build
+rm -rf "$ROOT_DIR/.next"
+NODE_OPTIONS="--max-old-space-size=1536" nice -n 10 npm run build
 
 echo "[Deploy] Restarting $SERVICE_NAME..."
 sudo -n systemctl restart "$SERVICE_NAME"
