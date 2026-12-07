@@ -69,10 +69,10 @@ describe("SEO & Sitemap & Favicon Verification", () => {
     assert.ok(urls.includes("https://car.huzy.net/compare"), "Must include compare");
     assert.ok(urls.includes("https://car.huzy.net/community"), "Must include community");
 
-    // Verify category routes
-    assert.ok(urls.includes("https://car.huzy.net/new-cars?type=SEDAN"), "Must include Sedan category");
-    assert.ok(urls.includes("https://car.huzy.net/new-cars?type=SUV"), "Must include SUV category");
-    assert.ok(urls.includes("https://car.huzy.net/new-cars?fuel=HYBRID"), "Must include Hybrid category");
+    // Verify core calculator routes and exclusion of query-parameter filter variants
+    assert.ok(urls.includes("https://car.huzy.net/calculator/tax"), "Must include tax calculator");
+    assert.ok(urls.includes("https://car.huzy.net/calculator/installment"), "Must include installment calculator");
+    assert.ok(urls.every((u) => !u.includes("?")), "Sitemap must exclude query-parameterized filter URLs");
 
     // Verify each entry has valid properties
     for (const entry of sitemapEntries) {

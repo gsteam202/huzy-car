@@ -398,6 +398,38 @@ export default async function CarDetailPage({ params }: Props) {
 
       <CarNaverReviews modelName={`${model.brand.nameKo} ${model.nameKo}`} />
 
+      {/* Finance & Tax Calculators Hub */}
+      <section className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="text-lg font-black text-slate-900">
+            {model.nameKo} 할부·취등록세·유지비 바로 계산하기
+          </h2>
+          <Link
+            href="/calculator"
+            className="text-xs font-bold text-blue-600 hover:underline"
+          >
+            통합 계산기 →
+          </Link>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {[
+            { href: `/calculator/installment?price=${model.minPrice}`, title: "월 할부 납입금 계산", desc: "선수금·금리·기간별 월납액" },
+            { href: `/calculator/tax?price=${model.minPrice}`, title: "취등록세·자동차세", desc: "감면·공채 비용 미리 계산" },
+            { href: "/calculator/budget", title: "연봉별 구매 예산 진단", desc: "내 소득 대비 적정 차량 가격" },
+            { href: "/compare", title: "경쟁 모델 비교", desc: "동급 모델 가격·연비 나란히 보기" },
+          ].map((tool) => (
+            <Link
+              key={tool.href}
+              href={tool.href}
+              className="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 hover:border-blue-400 hover:bg-white transition-all block"
+            >
+              <div className="font-bold text-sm text-slate-900">{tool.title}</div>
+              <div className="text-xs text-slate-500 mt-1">{tool.desc}</div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       {/* Bottom Ad Banner */}
       <AdBanner slot="content-bottom-slot" />
     </div>

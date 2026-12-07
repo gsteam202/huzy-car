@@ -304,6 +304,38 @@ export default async function UsedCarModelTrendsPage({ params }: Props) {
         </div>
       </div>
 
+      {/* Finance & Tax Calculators Hub */}
+      <section className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="text-lg font-black text-slate-900">
+            {model.nameKo} 중고차 할부·이전비 바로 계산하기
+          </h2>
+          <Link
+            href="/calculator"
+            className="text-xs font-bold text-blue-600 hover:underline"
+          >
+            통합 계산기 →
+          </Link>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {[
+            { href: `/calculator/installment?price=${model.usedCars[0]?.price || model.minPrice}`, title: "중고차 할부 월납 계산", desc: "금리·기간별 총 이자 비교" },
+            { href: `/calculator/tax?price=${model.usedCars[0]?.price || model.minPrice}`, title: "중고차 취등록세·이전비", desc: "7% 취득세·공채 비용 확인" },
+            { href: `/new-cars/${model.brand.slug}/${model.slug}`, title: "신차 출고가와 비교", desc: "동일 모델 신차 제원·할부 비교" },
+            { href: "/compare", title: "다른 모델 시세 비교", desc: "동급 차종 감가율·유지비 비교" },
+          ].map((tool) => (
+            <Link
+              key={tool.href}
+              href={tool.href}
+              className="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 hover:border-amber-400 hover:bg-white transition-all block"
+            >
+              <div className="font-bold text-sm text-slate-900">{tool.title}</div>
+              <div className="text-xs text-slate-500 mt-1">{tool.desc}</div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       {/* Bottom Ad Banner */}
       <AdBanner slot="content-bottom-slot" />
     </div>
