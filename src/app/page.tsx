@@ -5,6 +5,7 @@ import { HeroBudgetFinder } from "@/components/home/hero-budget-finder";
 import { formatKoreanMoney } from "@/lib/finance";
 import AdBanner from "@/components/ads/ad-banner";
 import { CarImage } from "@/components/cars/car-image";
+import { CAR_GUIDES } from "@/lib/car-guides";
 import {
   Car,
   ChevronRight,
@@ -306,7 +307,56 @@ export default async function HomePage() {
               >
                 할부 견적 시뮬레이터
               </Link>
+              <Link
+                href="/guide"
+                className="px-6 py-3 bg-white/10 hover:bg-white/20 font-bold rounded-xl text-sm transition-colors border border-white/20"
+              >
+                세금·보조금 가이드
+              </Link>
             </div>
+          </div>
+        </section>
+
+        {/* 5.5 Featured Auto Guides (SEO & Session Depth) */}
+        <section className="space-y-6">
+          <div className="flex items-end justify-between">
+            <div>
+              <div className="text-xs font-bold text-blue-600 uppercase tracking-wider">
+                AUTO BUYING GUIDES
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                전기차 보조금 · 세금 · 중고차 검증 가이드
+              </h2>
+            </div>
+            <Link
+              href="/guide"
+              className="text-sm font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1 group"
+            >
+              <span>전체 가이드 보기</span>
+              <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {CAR_GUIDES.map((g) => (
+              <Link
+                key={g.slug}
+                href={`/guide/${g.slug}`}
+                className="bg-white p-5 rounded-2xl border border-slate-200 hover:border-blue-400 hover:shadow-md transition-all flex flex-col justify-between gap-3 group"
+              >
+                <div className="space-y-1.5">
+                  <span className="inline-block px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 text-[11px] font-bold">
+                    {g.category}
+                  </span>
+                  <h3 className="font-bold text-sm text-slate-900 group-hover:text-blue-600 line-clamp-2">
+                    {g.shortTitle}
+                  </h3>
+                  <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed">
+                    {g.description}
+                  </p>
+                </div>
+                <span className="text-xs font-bold text-blue-600">자세히 읽기 →</span>
+              </Link>
+            ))}
           </div>
         </section>
 

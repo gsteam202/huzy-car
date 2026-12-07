@@ -72,6 +72,8 @@ describe("SEO & Sitemap & Favicon Verification", () => {
     // Verify core calculator routes and exclusion of query-parameter filter variants
     assert.ok(urls.includes("https://car.huzy.net/calculator/tax"), "Must include tax calculator");
     assert.ok(urls.includes("https://car.huzy.net/calculator/installment"), "Must include installment calculator");
+    assert.ok(urls.includes("https://car.huzy.net/guide"), "Must include car buying guides hub");
+    assert.ok(urls.includes("https://car.huzy.net/guide/ev-subsidy"), "Must include EV subsidy guide");
     assert.ok(urls.every((u) => !u.includes("?")), "Sitemap must exclude query-parameterized filter URLs");
 
     // Verify each entry has valid properties

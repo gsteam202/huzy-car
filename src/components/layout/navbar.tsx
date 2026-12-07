@@ -19,6 +19,7 @@ import {
   ChevronDown,
   ChevronRight,
   Sparkles,
+  BookOpen,
 } from "lucide-react";
 
 export function Navbar() {
@@ -58,6 +59,7 @@ export function Navbar() {
     { href: "/calculator/tax", label: "취등록세·자동차세", shortLabel: "세금계산기", icon: Calculator, desc: "취등록세 감면 및 연간 자동차세 계산" },
     { href: "/calculator/installment", label: "할부 계산기", shortLabel: "할부계산기", icon: Calculator, desc: "금리·선납금별 월 납입금 계산" },
     { href: "/compare", label: "차량 비교", shortLabel: "차량비교", icon: Layers, desc: "최대 3대 제원 및 가격 동시 비교" },
+    { href: "/guide", label: "구매 가이드", shortLabel: "가이드", icon: BookOpen, desc: "전기차 보조금·세금표·중고차 검증" },
   ];
 
   const communityLink = { href: "/community", label: "커뮤니티", shortLabel: "커뮤니티", icon: MessageSquare };

@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
 import { prisma } from "@/lib/db";
+import { CAR_GUIDES } from "@/lib/car-guides";
 
 export const dynamic = "force-dynamic";
 
@@ -15,6 +16,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/calculator/budget`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/calculator/tax`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/calculator/installment`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
+    { url: `${baseUrl}/guide`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
+    ...CAR_GUIDES.map((g) => ({
+      url: `${baseUrl}/guide/${g.slug}`,
+      lastModified: new Date(g.updatedAt),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
     { url: `${baseUrl}/compare`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
     { url: `${baseUrl}/lookup`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
     { url: `${baseUrl}/community`, lastModified: now, changeFrequency: "hourly", priority: 0.8 },

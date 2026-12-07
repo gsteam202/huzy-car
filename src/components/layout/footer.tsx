@@ -71,8 +71,23 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/calculator/tax" className="hover:text-white transition-colors">
+                  취등록세·자동차세 계산기
+                </Link>
+              </li>
+              <li>
                 <Link href="/calculator/installment" className="hover:text-white transition-colors">
                   원리금균등 할부 계산기
+                </Link>
+              </li>
+              <li>
+                <Link href="/guide" className="hover:text-white transition-colors">
+                  자동차 구매·세금 가이드
+                </Link>
+              </li>
+              <li>
+                <Link href="/guide/ev-subsidy" className="hover:text-white transition-colors">
+                  2026 전기차 보조금 정리
                 </Link>
               </li>
               <li>
