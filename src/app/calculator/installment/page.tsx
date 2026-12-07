@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { calculateInstallment, formatKoreanMoney } from "@/lib/finance";
 import AdBanner from "@/components/ads/ad-banner";
 import {
@@ -26,6 +26,15 @@ export default function InstallmentCalculatorPage() {
   const [showSchedule, setShowSchedule] = useState<boolean>(false);
   const [copied, setCopied] = useState<boolean>(false);
   const [earlyRepayMonth, setEarlyRepayMonth] = useState<number>(24);
+
+  useEffect(() => {
+    const rawPrice = Number(new URLSearchParams(window.location.search).get("price"));
+    if (Number.isFinite(rawPrice) && rawPrice >= 5000000 && rawPrice <= 500000000) {
+      const normalized = Math.round(rawPrice);
+      setVehiclePrice(normalized);
+      setDownPayment(Math.round(normalized * 0.2));
+    }
+  }, []);
 
   const result = useMemo(() => {
     return calculateInstallment({

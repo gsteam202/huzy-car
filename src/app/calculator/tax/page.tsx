@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useEffect, useState, useMemo } from "react";
 import {
   calculateComprehensiveCarTax,
   VehicleClassification,
@@ -35,6 +35,13 @@ export default function CarTaxCalculatorPage() {
   const [isMultiChild, setIsMultiChild] = useState<boolean>(false);
   const [region, setRegion] = useState<RegionType>("SEOUL");
   const [copied, setCopied] = useState<boolean>(false);
+
+  useEffect(() => {
+    const rawPrice = Number(new URLSearchParams(window.location.search).get("price"));
+    if (Number.isFinite(rawPrice) && rawPrice >= 5000000 && rawPrice <= 500000000) {
+      setVehiclePrice(Math.round(rawPrice));
+    }
+  }, []);
 
   // Quick Presets
   const applyPreset = (preset: {
@@ -465,6 +472,7 @@ export default function CarTaxCalculatorPage() {
               <div className="text-[11px] text-slate-500 mt-0.5">내 월 소득과 예산으로 구매 가능한 최적 차종</div>
             </Link>
           </div>
+          <AdBanner slot="content-bottom-slot" />
         </div>
       </div>
     </div>

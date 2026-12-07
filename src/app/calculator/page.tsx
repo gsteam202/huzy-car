@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import AdBanner from "@/components/ads/ad-banner";
 import { IntegratedCarCalculator } from "@/components/calculator/integrated-car-calculator";
 
 export const metadata: Metadata = {
@@ -86,7 +87,9 @@ export default function CalculatorHubPage() {
       />
       <div className="min-h-screen bg-slate-50/50 py-8 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto space-y-8">
+          <AdBanner slot="page-top-slot" compact />
           <IntegratedCarCalculator />
+          <AdBanner slot="content-bottom-slot" />
         </div>
       </div>
     </>
