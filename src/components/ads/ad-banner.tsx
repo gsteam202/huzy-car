@@ -16,6 +16,7 @@ export const SLOTS: Record<string, string> = {
   "page-top-slot": process.env.NEXT_PUBLIC_ADSENSE_TOP_SLOT || "8104988247",
   "car_lookup_top_banner": process.env.NEXT_PUBLIC_ADSENSE_TOP_SLOT || "8104988247",
   "content-mid-slot": process.env.NEXT_PUBLIC_ADSENSE_MIDDLE_SLOT || "1689592358",
+  "middle-infeed-slot": process.env.NEXT_PUBLIC_ADSENSE_MIDDLE_SLOT || "1689592358",
   "car_lookup_middle_banner": process.env.NEXT_PUBLIC_ADSENSE_MIDDLE_SLOT || "1689592358",
   "content-bottom-slot": process.env.NEXT_PUBLIC_ADSENSE_BOTTOM_SLOT || "4672697540",
   "car_lookup_bottom_banner": process.env.NEXT_PUBLIC_ADSENSE_BOTTOM_SLOT || "4672697540",

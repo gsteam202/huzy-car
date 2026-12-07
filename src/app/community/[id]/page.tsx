@@ -11,6 +11,23 @@ interface Props {
   params: Promise<{ id: string }>;
 }
 
+export async function generateMetadata({ params }: Props) {
+  const { id } = await params;
+  const post = await prisma.post.findUnique({
+    where: { id },
+    select: { title: true, content: true, board: { select: { name: true } } },
+  });
+  if (!post) return { robots: { index: false, follow: false } };
+  const snippet = post.content.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 140);
+  return {
+    title: `${post.title} | CAR HUZY 커뮤니티`,
+    description: snippet || `${post.board?.name ?? "자동차"} 커뮤니티 게시글입니다.`,
+    alternates: {
+      canonical: `https://car.huzy.net/community/${id}`,
+    },
+  };
+}
+
 export default async function PostDetailPage({ params }: Props) {
   const { id } = await params;
 

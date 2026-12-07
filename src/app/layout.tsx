@@ -58,11 +58,18 @@ export default function RootLayout({
         <meta name="naver-site-verification" content="356ee301e0e87d7b038ae3033a166e9a994dbd51" />
         <meta name="google-site-verification" content="XPkg0dTNT-GqQHpv36nb23ZSu2ZsN8NNQ-RhqTf531Q" />
         <meta name="msvalidate.01" content="BE791BD749DEB6457FC7C93C8090B556" />
+        <meta name="google-adsense-account" content="ca-pub-7785149213798356" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdWebsite) }}
         />
         <AdsenseScript />
+        <Script
+          id="google-adsense-ad-blocking-recovery"
+          async
+          src="https://fundingchoicesmessages.google.com/i/pub-7785149213798356?ers=1"
+          strategy="afterInteractive"
+        />
         {/* Google Tag Manager */}
         <Script
           async

@@ -7,6 +7,14 @@ import { CarImage } from "@/components/cars/car-image";
 
 export const revalidate = 60;
 
+export const metadata = {
+  title: "신차·중고차 제원·할부·유지비 비교 | CAR HUZY",
+  description: "최대 3개 차량의 신차 가격, 예상 할부금, 월 유지비, 감가율을 한눈에 비교해 보세요.",
+  alternates: {
+    canonical: "https://car.huzy.net/compare",
+  },
+};
+
 interface Props {
   searchParams: Promise<{
     car1?: string;

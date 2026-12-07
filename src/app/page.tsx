@@ -20,6 +20,12 @@ import {
 
 export const revalidate = 60; // ISR cache 60s for high performance & fresh data
 
+export const metadata = {
+  alternates: {
+    canonical: "https://car.huzy.net",
+  },
+};
+
 export default async function HomePage() {
   // Fetch popular new car models
   const popularModels = await prisma.carModel.findMany({
