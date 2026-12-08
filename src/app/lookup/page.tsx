@@ -92,7 +92,7 @@ export default function CarLookupPage() {
 
         {/* Top AdSense Banner */}
         <div className="flex justify-center">
-          <AdBanner slot="car_lookup_top_banner" format="horizontal" />
+          <AdBanner slot="car_lookup_top_banner" format="horizontal" compact />
         </div>
 
         {/* Search License Plate Card */}
