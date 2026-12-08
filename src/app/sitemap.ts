@@ -44,6 +44,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       }),
     ]);
 
+    const brands = await prisma.carBrand.findMany({
+      where: { isActive: true },
+      select: { slug: true, updatedAt: true },
+    });
+
+    const brandNewRoutes: MetadataRoute.Sitemap = brands.map((b) => ({
+      url: `${baseUrl}/new-cars/${b.slug}`,
+      lastModified: b.updatedAt || now,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    }));
+
+    const brandUsedRoutes: MetadataRoute.Sitemap = brands.map((b) => ({
+      url: `${baseUrl}/used-cars/${b.slug}`,
+      lastModified: b.updatedAt || now,
+      changeFrequency: "daily",
+      priority: 0.9,
+    }));
+
     const modelNewRoutes: MetadataRoute.Sitemap = models.map((m) => ({
       url: `${baseUrl}/new-cars/${m.brand.slug}/${m.slug}`,
       lastModified: m.updatedAt || now,
@@ -67,6 +86,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     return [
       ...staticRoutes,
+      ...brandNewRoutes,
+      ...brandUsedRoutes,
       ...modelNewRoutes,
       ...modelUsedRoutes,
       ...postRoutes,

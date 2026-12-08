@@ -65,6 +65,14 @@ describe("SEO & Sitemap & Favicon Verification", () => {
     assert.ok(urls.includes("https://car.huzy.net"), "Must include home");
     assert.ok(urls.includes("https://car.huzy.net/new-cars"), "Must include new-cars");
     assert.ok(urls.includes("https://car.huzy.net/used-cars"), "Must include used-cars");
+    assert.ok(
+      urls.some((u) => /^https:\/\/car\.huzy\.net\/new-cars\/[^/]+$/.test(u)),
+      "Must include indexable brand new-car hubs",
+    );
+    assert.ok(
+      urls.some((u) => /^https:\/\/car\.huzy\.net\/used-cars\/[^/]+$/.test(u)),
+      "Must include indexable brand used-car hubs",
+    );
     assert.ok(urls.includes("https://car.huzy.net/calculator/budget"), "Must include budget calculator");
     assert.ok(urls.includes("https://car.huzy.net/compare"), "Must include compare");
     assert.ok(urls.includes("https://car.huzy.net/community"), "Must include community");

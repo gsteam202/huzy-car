@@ -106,7 +106,7 @@ export default async function UsedCarsPage({ searchParams }: Props) {
         {brands.map((b) => (
           <Link
             key={b.slug}
-            href={`/used-cars?brand=${b.slug}`}
+            href={`/used-cars/${b.slug}`}
             className={`px-4 py-2 rounded-xl text-xs font-bold shrink-0 transition-all ${
               brand === b.slug
                 ? "bg-amber-500 text-white shadow-sm shadow-amber-500/20"
