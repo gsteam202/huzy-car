@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import AdBanner from "@/components/ads/ad-banner";
 import { IntegratedCarCalculator } from "@/components/calculator/integrated-car-calculator";
 
@@ -89,6 +90,29 @@ export default function CalculatorHubPage() {
         <div className="max-w-7xl mx-auto space-y-8">
           <AdBanner slot="page-top-slot" compact />
           <IntegratedCarCalculator />
+          <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs space-y-4">
+            <h2 className="text-base sm:text-lg font-extrabold text-slate-900">
+              세부 계산기 · 자동차 구매 핵심 가이드
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+              <Link href="/calculator/tax" className="rounded-2xl border border-slate-200 p-4 hover:border-blue-400 transition-colors">
+                <div className="font-bold text-slate-900">2026 자동차세·취등록세</div>
+                <p className="text-slate-500 mt-1">연납 할인·다자녀·경차·전기차 감면</p>
+              </Link>
+              <Link href="/calculator/installment" className="rounded-2xl border border-slate-200 p-4 hover:border-blue-400 transition-colors">
+                <div className="font-bold text-slate-900">자동차 할부·잔존가치</div>
+                <p className="text-slate-500 mt-1">선수금·거치·금리별 월 납입액 비교</p>
+              </Link>
+              <Link href="/guide/ev-subsidy" className="rounded-2xl border border-slate-200 p-4 hover:border-emerald-400 transition-colors">
+                <div className="font-bold text-slate-900">전기차 국비·지자체 보조금</div>
+                <p className="text-slate-500 mt-1">2026 구간별 보조금 및 취득세 감면</p>
+              </Link>
+              <Link href="/guide/installment-vs-lease" className="rounded-2xl border border-slate-200 p-4 hover:border-amber-400 transition-colors">
+                <div className="font-bold text-slate-900">할부 vs 장기렌트 vs 리스</div>
+                <p className="text-slate-500 mt-1">개인·사업자 총소유비용(TCO) 비교</p>
+              </Link>
+            </div>
+          </section>
           <AdBanner slot="content-bottom-slot" />
         </div>
       </div>
