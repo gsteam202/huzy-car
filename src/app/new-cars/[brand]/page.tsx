@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/db";
+import type { Prisma, VehicleType } from "@prisma/client";
 import { calculateAcquisitionTax, formatKoreanMoney } from "@/lib/finance";
 import AdBanner from "@/components/ads/ad-banner";
 import { CarImage } from "@/components/cars/car-image";
@@ -55,8 +56,9 @@ export default async function BrandNewCarsPage({ params, searchParams }: Props) 
 
   if (!brand) notFound();
 
-  const where: any = { brandId: brand.id, isActive: true };
-  if (type) where.vehicleType = type;
+  const validTypes = new Set<string>(["SEDAN", "SUV", "RV", "COMPACT", "HATCHBACK", "WAGON", "COUPE", "CONVERTIBLE", "TRUCK", "VAN"]);
+  const where: Prisma.CarModelWhereInput = { brandId: brand.id };
+  if (type && validTypes.has(type)) where.vehicleType = type as VehicleType;
 
   const models = await prisma.carModel.findMany({
     where,

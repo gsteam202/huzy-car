@@ -55,7 +55,7 @@ export default async function BrandUsedCarsPage({ params }: Props) {
 
   const [models, listings, totalListings] = await Promise.all([
     prisma.carModel.findMany({
-      where: { brandId: brand.id, isActive: true },
+      where: { brandId: brand.id },
       orderBy: { viewCount: "desc" },
       take: 18,
       select: { slug: true, nameKo: true, minPrice: true, maxPrice: true },
