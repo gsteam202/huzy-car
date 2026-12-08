@@ -190,16 +190,14 @@ function AdSlotContent({
   const isDefaultTopSlot =
     slot === "page-top-slot" || slot === "car_lookup_top_banner" || compact;
   const desktopFormat: AdFormat =
-    format && !(isDefaultBottomSlot && format === "auto")
+    format && format !== "autorelaxed" && !(isDefaultBottomSlot && format === "auto")
       ? format
-      : isDefaultBottomSlot
-        ? "autorelaxed"
-        : isDefaultTopSlot
-          ? "horizontal"
-          : "auto";
-  const baseSlotId = SLOTS[slot] || (/^\d{10}$/.test(slot) ? slot : "1689592358");
-  const multiplexSlotId =
-    process.env.NEXT_PUBLIC_ADSENSE_MULTIPLEX_SLOT || "9026464463";
+      : isDefaultTopSlot
+        ? "horizontal"
+        : "auto";
+  const baseSlotId = SLOTS[slot] || (/^\d{10}$/.test(slot) && slot !== "9026464463" ? slot : "1689592358");
+  const bottomSlotId =
+    process.env.NEXT_PUBLIC_ADSENSE_BOTTOM_SLOT || "4672697540";
 
   const [configuration, setConfiguration] = useState<Configuration | null>(null);
   const isInitialInView = Boolean(
@@ -220,10 +218,20 @@ function AdSlotContent({
     subscribeNoop,
     () => {
       if (typeof window === "undefined") return false;
-      return (
-        ["localhost", "127.0.0.1"].includes(window.location.hostname) &&
-        process.env.NEXT_PUBLIC_ADSENSE_FORCE_LIVE !== "true"
-      );
+      const h = window.location.hostname.toLowerCase();
+      const disallowed =
+        h === "localhost" ||
+        h === "127.0.0.1" ||
+        h.endsWith(".localhost") ||
+        h.endsWith(".local") ||
+        /^\d{1,3}(?:\.\d{1,3}){3}$/.test(h) ||
+        h.includes(":") ||
+        h.startsWith("cdn-") ||
+        h.startsWith("cdn.") ||
+        h.includes(".cdn.") ||
+        h.startsWith("err.") ||
+        h === "err.huzy.net";
+      return disallowed && process.env.NEXT_PUBLIC_ADSENSE_FORCE_LIVE !== "true";
     },
     () => false
   );
@@ -327,7 +335,7 @@ function AdSlotContent({
     : desktopFormat === "horizontal";
   const activeFormat = configuration?.format ?? desktopFormat;
   const resolvedSlotId =
-    activeFormat === "autorelaxed" ? multiplexSlotId : baseSlotId;
+    isDefaultBottomSlot || format === "autorelaxed" || slot === "9026464463" ? bottomSlotId : baseSlotId;
   const desktopMinHeight =
     activeFormat === "autorelaxed" ? 280 : activeFormat === "auto" ? 250 : mobileHeight;
 
