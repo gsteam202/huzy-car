@@ -142,7 +142,7 @@ export default async function NewCarsPage({ searchParams }: Props) {
 
           return (
             <Fragment key={m.id}>
-              {idx === 5 && models.length >= 8 && (
+              {(idx === 5 || (idx > 5 && (idx - 5) % 12 === 0)) && models.length - idx > 3 && (
                 <div className="col-span-1 sm:col-span-2 lg:col-span-3 py-2">
                   <AdBanner slot="content-mid-slot" />
                 </div>

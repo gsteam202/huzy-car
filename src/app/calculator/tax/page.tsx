@@ -446,9 +446,6 @@ export default function CarTaxCalculatorPage() {
             </div>
           </div>
 
-          {/* In-feed Ad Banner */}
-          <AdBanner slot="middle-infeed-slot" />
-
           {/* Quick Links to other calculators */}
           <div className="flex gap-4">
             <Link

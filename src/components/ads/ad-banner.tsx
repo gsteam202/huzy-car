@@ -232,10 +232,9 @@ function AdSlotContent({
     const node = ref.current;
     if (!node || local) return;
 
-    // Mobile slots initialize once at usable width, without waiting for scroll.
+    // Top-of-page slots initialize immediately; below-fold mobile and desktop slots wait for viewport intersection.
     let near =
       isInitialInView ||
-      window.matchMedia("(max-width:1024px)").matches ||
       !("IntersectionObserver" in window);
 
     const fallback = near ? setTimeout(() => setInView(true), 0) : undefined;

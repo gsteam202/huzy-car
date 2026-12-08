@@ -122,7 +122,7 @@ export default async function UsedCarsPage({ searchParams }: Props) {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
         {listings.map((u, idx) => (
           <Fragment key={u.id}>
-            {idx === 5 && listings.length >= 8 && (
+            {(idx === 5 || (idx > 5 && (idx - 5) % 12 === 0)) && listings.length - idx > 3 && (
               <div className="col-span-1 sm:col-span-2 lg:col-span-3 xl:col-span-4 py-2">
                 <AdBanner slot="content-mid-slot" />
               </div>

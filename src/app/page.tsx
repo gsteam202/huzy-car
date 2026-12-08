@@ -28,50 +28,49 @@ export const metadata = {
 };
 
 export default async function HomePage() {
-  // Fetch popular new car models
-  const popularModels = await prisma.carModel.findMany({
-    take: 6,
-    orderBy: { viewCount: "desc" },
-    include: {
-      brand: true,
-      generations: {
-        where: { isCurrent: true },
-        take: 1,
-        include: {
-          modelYears: {
-            take: 1,
-            include: {
-              trims: {
-                take: 1,
-                orderBy: { price: "asc" },
+  const [popularModels, usedListings, recentPosts] = await Promise.all([
+    prisma.carModel.findMany({
+      take: 6,
+      orderBy: { viewCount: "desc" },
+      include: {
+        brand: true,
+        generations: {
+          where: { isCurrent: true },
+          take: 1,
+          include: {
+            modelYears: {
+              take: 1,
+              include: {
+                trims: {
+                  take: 1,
+                  orderBy: { price: "asc" },
+                  omit: { standardFeaturesJson: true },
+                },
               },
             },
           },
         },
       },
-    },
-  });
-
-  // Fetch verified used car listings
-  const usedListings = await prisma.usedCarListing.findMany({
-    where: { listingStatus: "ACTIVE" },
-    take: 4,
-    orderBy: { listedAt: "desc" },
-    include: {
-      brand: true,
-      model: true,
-    },
-  });
-
-  // Fetch recent community posts
-  const recentPosts = await prisma.post.findMany({
-    take: 4,
-    orderBy: { createdAt: "desc" },
-    include: {
-      board: true,
-      author: { select: { nickname: true } },
-    },
-  });
+    }),
+    prisma.usedCarListing.findMany({
+      where: { listingStatus: "ACTIVE" },
+      take: 4,
+      orderBy: { listedAt: "desc" },
+      omit: { inspectionDetailsJson: true },
+      include: {
+        brand: true,
+        model: true,
+      },
+    }),
+    prisma.post.findMany({
+      take: 4,
+      orderBy: { createdAt: "desc" },
+      include: {
+        board: true,
+        author: { select: { nickname: true } },
+      },
+    }),
+  ]);
 
   // Vehicle categories
   const categories = [
