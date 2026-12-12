@@ -124,7 +124,7 @@ export function Footer() {
           <a href="https://care.huzy.net" target="_blank" rel="noopener noreferrer" className="hover:text-white">Huzy Care</a>
           <a href="https://medimap.huzy.net" target="_blank" rel="noopener noreferrer" className="hover:text-white">MediMap</a>
           <a href="https://kidsmap.huzy.net" target="_blank" rel="noopener noreferrer" className="hover:text-white">KidsMap</a>
-          <a href="https://petmap.huzy.net" target="_blank" rel="noopener noreferrer" className="hover:text-white">PetMap</a>
+          <a href="https://pet.huzy.net" target="_blank" rel="noopener noreferrer" className="hover:text-white">PetJari</a>
           <a href="https://foodmap.huzy.net" target="_blank" rel="noopener noreferrer" className="hover:text-white">FoodMap</a>
           <a href="https://dayoffly.huzy.net" target="_blank" rel="noopener noreferrer" className="hover:text-white">Dayoffly</a>
           <a href="https://terrapulse.huzy.net" target="_blank" rel="noopener noreferrer" className="hover:text-white">TerraPulse</a>
