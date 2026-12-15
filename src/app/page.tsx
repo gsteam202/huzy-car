@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { prisma } from "@/lib/db";
 import { HeroBudgetFinder } from "@/components/home/hero-budget-finder";
-import { formatKoreanMoney } from "@/lib/finance";
+import { calculateInstallment, formatKoreanMoney } from "@/lib/finance";
 import AdBanner from "@/components/ads/ad-banner";
 import { CarImage } from "@/components/cars/car-image";
 import { CAR_GUIDES } from "@/lib/car-guides";
@@ -28,10 +28,11 @@ export const metadata = {
 };
 
 export default async function HomePage() {
-  const [popularModels, usedListings, recentPosts] = await Promise.all([
+  const [modelsResult, listingsResult, postsResult] = await Promise.allSettled([
     prisma.carModel.findMany({
+      where: { isDiscontinued: false },
       take: 6,
-      orderBy: { viewCount: "desc" },
+      orderBy: [{ viewCount: "desc" }, { id: "asc" }],
       include: {
         brand: true,
         generations: {
@@ -40,9 +41,11 @@ export default async function HomePage() {
           include: {
             modelYears: {
               take: 1,
+              orderBy: { year: "desc" },
               include: {
                 trims: {
                   take: 1,
+                  where: { price: { gt: 0 } },
                   orderBy: { price: "asc" },
                   omit: { standardFeaturesJson: true },
                 },
@@ -71,6 +74,10 @@ export default async function HomePage() {
       },
     }),
   ]);
+
+  const popularModels = modelsResult.status === "fulfilled" ? modelsResult.value : [];
+  const usedListings = listingsResult.status === "fulfilled" ? listingsResult.value : [];
+  const recentPosts = postsResult.status === "fulfilled" ? postsResult.value : [];
 
   // Vehicle categories
   const categories = [
@@ -104,7 +111,7 @@ export default async function HomePage() {
                 NEW CAR RANKING
               </div>
               <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-                지금 가장 주목받는 인기 신차
+                사이트 조회수가 높은 신차
               </h2>
             </div>
             <Link
@@ -117,11 +124,11 @@ export default async function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {modelsResult.status === "rejected" && <p role="status" className="col-span-full text-sm text-slate-600">신차 정보를 일시적으로 불러오지 못했습니다.</p>}
             {popularModels.map((m) => {
               const baseTrim = m.generations[0]?.modelYears[0]?.trims[0];
-              const estMonthly = baseTrim
-                ? Math.round(((baseTrim.price * 0.8) / 48) * 1.055)
-                : 0;
+              const price = baseTrim?.price ?? (m.minPrice > 0 ? m.minPrice : null);
+              const estMonthly = price !== null ? calculateInstallment({ vehiclePrice: price, downPayment: Math.round(price * 0.2), termMonths: 48, annualRatePct: 5.5, skipComparisons: true }).monthlyPayment : null;
 
               return (
                 <Link
@@ -156,13 +163,13 @@ export default async function HomePage() {
                       <div>
                         <div className="text-[11px] text-slate-400 font-medium">판매 가격</div>
                         <div className="text-base font-extrabold text-slate-900">
-                          {formatKoreanMoney(m.minPrice)} ~
+                          {price !== null ? `${formatKoreanMoney(price)}부터` : "가격 확인 중"}
                         </div>
                       </div>
                       <div className="text-right">
                         <div className="text-[11px] text-blue-600 font-medium">예상 월 납입금</div>
                         <div className="text-sm font-black text-blue-700">
-                          월 {formatKoreanMoney(estMonthly)}~
+                          {estMonthly !== null ? `월 약 ${formatKoreanMoney(estMonthly)}` : "산정 불가"}
                         </div>
                       </div>
                     </div>
@@ -173,6 +180,8 @@ export default async function HomePage() {
           </div>
         </section>
 
+        <p className="text-sm text-slate-600">월 납입금은 차량 표시 가격, 선수금 20%, 48개월 원리금균등, 연 5.5% 가정입니다. 취득세·보험료·기타 비용은 포함하지 않으며 실제 금융 견적과 다를 수 있습니다.</p>
+
         {/* Mid Ad Banner */}
         <AdBanner slot="content-mid-slot" />
 
@@ -181,10 +190,10 @@ export default async function HomePage() {
           <div className="flex items-end justify-between">
             <div>
               <div className="text-xs font-bold text-amber-600 uppercase tracking-wider">
-                CERTIFIED MARKET
+                USED CAR MARKET
               </div>
               <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-                실매물 검증 완료 추천 중고차
+                최근 등록된 중고차
               </h2>
             </div>
             <Link
@@ -197,6 +206,7 @@ export default async function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {listingsResult.status === "rejected" && <p role="status" className="col-span-full text-sm text-slate-600">중고차 정보를 일시적으로 불러오지 못했습니다.</p>}
             {usedListings.map((u) => (
               <Link
                 key={u.id}
@@ -210,7 +220,7 @@ export default async function HomePage() {
                     modelSlug={u.model.slug}
                   />
                   <span className="absolute top-2.5 left-2.5 px-2 py-0.5 text-xs font-bold rounded-md bg-amber-500 text-white shadow-sm z-10">
-                    인증중고
+                    {u.isCertified ? "인증중고" : "등록 매물"}
                   </span>
                   <span className="absolute bottom-2.5 right-2.5 px-2 py-0.5 text-[11px] font-medium rounded bg-black/60 text-white z-10">
                     {u.region}
@@ -232,7 +242,7 @@ export default async function HomePage() {
                   <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
                     <span className="text-xs text-slate-400">판매가</span>
                     <span className="text-base font-extrabold text-slate-900">
-                      {formatKoreanMoney(u.price)}
+                      {u.price > 0 ? formatKoreanMoney(u.price) : "가격 확인 중"}
                     </span>
                   </div>
                 </div>
@@ -380,6 +390,7 @@ export default async function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {postsResult.status === "rejected" && <p role="status" className="col-span-full text-sm text-slate-600">커뮤니티 정보를 일시적으로 불러오지 못했습니다.</p>}
             {recentPosts.map((p) => (
               <Link
                 key={p.id}
