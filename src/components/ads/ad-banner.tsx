@@ -105,14 +105,16 @@ const GoogleUnit = memo(function GoogleUnit({
         pushed.current = true;
         reportAdRequest({ slot, placement, format: configuration.format }, measurement.current);
       } catch (error) {
+        if (/All 'ins' elements in the DOM.*already have ads/i.test(String(error))) { pushed.current = true; return; }
         if (
-          /availableWidth\s*=\s*0|No slot size|All 'ins' elements in the DOM/i.test(
+          /availableWidth\s*=\s*0|No slot size/i.test(
             error instanceof Error ? error.message : String(error)
           ) &&
           ++attempts < maxAttempts
         ) {
           timer = setTimeout(push, 200);
         } else {
+          pushed.current = true;
           statusCallback.current("failed");
         }
       }
