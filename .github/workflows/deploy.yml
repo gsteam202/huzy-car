@@ -45,6 +45,7 @@ jobs:
         run: |
           rsync -a --no-owner --no-group --delete \
             --exclude .git \
+            --exclude .deployed-revision \
             --exclude '.env*' \
             --exclude '**/.env*' \
             --exclude node_modules \
@@ -56,3 +57,10 @@ jobs:
         run: |
           chmod +x ./deploy.sh
           ./deploy.sh
+      - name: Verify and record deployed revision
+        run: |
+          systemctl is-active --quiet "$DEPLOY_SERVICE_NAME"
+          curl --fail --silent --show-error --retry 5 --retry-connrefused --max-time 15 -o /dev/null "http://127.0.0.1:$APP_PORT/"
+          revision_file=$(mktemp "$PROJECT_DIR/.deployed-revision.XXXXXX")
+          printf '%s\n' "$GITHUB_SHA" > "$revision_file"
+          mv -f "$revision_file" "$PROJECT_DIR/.deployed-revision"
