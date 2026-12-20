@@ -532,6 +532,17 @@ function BudgetCalculatorContent() {
         </div>
       </div>
 
+      <section className="max-w-7xl mx-auto px-4 pb-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <Link href="/guide/installment-vs-lease" className="p-4 bg-white border border-slate-200 hover:border-indigo-400 rounded-2xl text-left transition-all group">
+          <div className="text-sm font-bold text-slate-800 group-hover:text-indigo-600">할부 vs 리스·장기렌트 가이드</div>
+          <div className="text-xs text-slate-500 mt-0.5">추천 차종의 구매 방식별 총비용 비교</div>
+        </Link>
+        <Link href="/guide/car-tax-table" className="p-4 bg-white border border-slate-200 hover:border-indigo-400 rounded-2xl text-left transition-all group">
+          <div className="text-sm font-bold text-slate-800 group-hover:text-indigo-600">자동차세·취등록세 가이드</div>
+          <div className="text-xs text-slate-500 mt-0.5">차량 가격 외에 드는 세금까지 예산에 반영</div>
+        </Link>
+      </section>
+
       {/* Bottom Ad Banner */}
       <AdBanner slot="content-bottom-slot" />
     </div>

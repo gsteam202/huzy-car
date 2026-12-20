@@ -459,6 +459,16 @@ export default function CarTaxCalculatorPage() {
               <div className="text-[11px] text-slate-500 mt-0.5">선납금 및 금리별 월 납입금 견적 시뮬레이션</div>
             </Link>
             <Link
+              href="/guide/car-tax-table"
+              className="flex-1 p-4 bg-white border border-slate-200 hover:border-indigo-400 rounded-2xl text-left shadow-2xs group transition-all"
+            >
+              <div className="text-xs font-bold text-slate-800 group-hover:text-indigo-600 flex items-center justify-between">
+                <span>자동차세·취등록세 가이드</span>
+                <ChevronRight className="w-4 h-4" />
+              </div>
+              <div className="text-[11px] text-slate-500 mt-0.5">배기량별 세율표와 연납 할인 기준 총정리</div>
+            </Link>
+            <Link
               href="/calculator/budget"
               className="flex-1 p-4 bg-white border border-slate-200 hover:border-indigo-400 rounded-2xl text-left shadow-2xs group transition-all"
             >
