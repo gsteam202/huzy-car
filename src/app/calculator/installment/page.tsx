@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState, useMemo } from "react";
 import { calculateInstallment, formatKoreanMoney } from "@/lib/finance";
 import AdBanner from "@/components/ads/ad-banner";
@@ -439,6 +440,17 @@ export default function InstallmentCalculatorPage() {
           </div>
         </div>
       </div>
+
+      <section className="max-w-7xl mx-auto px-4 pb-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <Link href="/guide/installment-vs-lease" className="p-4 bg-white border border-slate-200 hover:border-indigo-400 rounded-2xl text-left transition-all group">
+          <div className="text-sm font-bold text-slate-800 group-hover:text-indigo-600">할부 vs 리스·장기렌트 가이드</div>
+          <div className="text-xs text-slate-500 mt-0.5">총비용·소유권·세금 혜택까지 한 번에 비교</div>
+        </Link>
+        <Link href="/calculator/budget" className="p-4 bg-white border border-slate-200 hover:border-indigo-400 rounded-2xl text-left transition-all group">
+          <div className="text-sm font-bold text-slate-800 group-hover:text-indigo-600">예산 맞춤 차량 추천</div>
+          <div className="text-xs text-slate-500 mt-0.5">월 납입 가능 금액으로 살 수 있는 차종 찾기</div>
+        </Link>
+      </section>
 
       {/* Bottom Ad Banner */}
       <AdBanner slot="content-bottom-slot" />

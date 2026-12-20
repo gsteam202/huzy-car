@@ -342,6 +342,56 @@ export const CAR_GUIDES: CarGuide[] = [
   },
 ];
 
+export interface GuideModelLink {
+  label: string;
+  href: string;
+  description: string;
+}
+
+/**
+ * Contextual model pages for each guide, so a reader who just learned the
+ * rules can immediately check real prices/specs instead of leaving.
+ * Slugs are verified against the live sitemap; keep 6 per guide.
+ */
+export const GUIDE_MODEL_LINKS: Record<string, GuideModelLink[]> = {
+  "ev-subsidy": [
+    { label: "현대 캐스퍼 일렉트릭", href: "/new-cars/hyundai/casper-electric", description: "보조금 100% 구간 경형 전기차 가격·제원" },
+    { label: "기아 EV3", href: "/new-cars/kia/ev3", description: "소형 전기 SUV 실구매가 확인" },
+    { label: "현대 아이오닉 5", href: "/new-cars/hyundai/ioniq-5", description: "중형 전기 SUV 가격표·할부 견적" },
+    { label: "기아 EV6", href: "/new-cars/kia/ev6", description: "전기 크로스오버 트림별 가격 비교" },
+    { label: "테슬라 모델 Y", href: "/new-cars/tesla/model-y", description: "수입 전기차 보조금 구간과 가격" },
+    { label: "KGM 토레스 EVX", href: "/new-cars/kgm/kgm-torres-evx", description: "가성비 전기 SUV 실구매가" },
+  ],
+  "car-tax-table": [
+    { label: "현대 아반떼", href: "/new-cars/hyundai/avante", description: "준중형 세단 취등록세·자동차세 기준 가격" },
+    { label: "기아 셀토스", href: "/new-cars/kia/seltos", description: "소형 SUV 세금 포함 총구매비용" },
+    { label: "현대 투싼", href: "/new-cars/hyundai/tucson", description: "중형 SUV 배기량별 자동차세 확인" },
+    { label: "기아 쏘렌토", href: "/new-cars/kia/sorento", description: "인기 패밀리 SUV 세금·할부 견적" },
+    { label: "현대 그랜저", href: "/new-cars/hyundai/grandeur", description: "준대형 세단 취등록세 계산 기준" },
+    { label: "기아 카니발", href: "/new-cars/kia/carnival", description: "미니밴 승합 분류 세금 확인" },
+  ],
+  "used-car-checklist": [
+    { label: "현대 아반떼 중고 시세", href: "/used-cars/hyundai/avante", description: "실거래 시세와 감가율 분석" },
+    { label: "기아 K5 중고 시세", href: "/used-cars/kia/k5", description: "중형 세단 중고 가격대 확인" },
+    { label: "현대 투싼 중고 시세", href: "/used-cars/hyundai/tucson", description: "중형 SUV 중고 실거래가" },
+    { label: "기아 스포티지 중고 시세", href: "/used-cars/kia/sportage", description: "인기 SUV 중고 시세·감가율" },
+    { label: "현대 그랜저 중고 시세", href: "/used-cars/hyundai/grandeur", description: "준대형 세단 중고 가격 확인" },
+    { label: "기아 카니발 중고 시세", href: "/used-cars/kia/carnival", description: "패밀리카 중고 실거래 시세" },
+  ],
+  "installment-vs-lease": [
+    { label: "현대 아반떼 할부 견적", href: "/new-cars/hyundai/avante", description: "가격표에서 바로 월 납입금 계산" },
+    { label: "기아 셀토스 할부 견적", href: "/new-cars/kia/seltos", description: "소형 SUV 할부·리스 비교 기준 가격" },
+    { label: "현대 싼타페 할부 견적", href: "/new-cars/hyundai/santafe", description: "패밀리 SUV 월 납입금 시뮬레이션" },
+    { label: "기아 쏘렌토 할부 견적", href: "/new-cars/kia/sorento", description: "인기 SUV 할부 조건 확인" },
+    { label: "현대 팰리세이드 할부 견적", href: "/new-cars/hyundai/palisade", description: "대형 SUV 총금융비용 비교" },
+    { label: "테슬라 모델 Y 할부 견적", href: "/new-cars/tesla/model-y", description: "전기차 할부·리스 월 납입금" },
+  ],
+};
+
+export function getGuideModelLinks(slug: string): GuideModelLink[] {
+  return GUIDE_MODEL_LINKS[slug] ?? [];
+}
+
 export function getCarGuideBySlug(slug: string): CarGuide | undefined {
   return CAR_GUIDES.find((g) => g.slug === slug);
 }

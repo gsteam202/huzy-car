@@ -11,7 +11,7 @@ import {
   HelpCircle,
 } from "lucide-react";
 import AdBanner from "@/components/ads/ad-banner";
-import { CAR_GUIDES, getCarGuideBySlug } from "@/lib/car-guides";
+import { CAR_GUIDES, getCarGuideBySlug, getGuideModelLinks } from "@/lib/car-guides";
 import { DEFAULT_OG_IMAGE } from "@/lib/metadata";
 
 interface Props {
@@ -59,6 +59,7 @@ export default async function CarGuideDetailPage({ params }: Props) {
   if (!guide) notFound();
 
   const related = CAR_GUIDES.filter((g) => g.slug !== guide.slug);
+  const modelLinks = getGuideModelLinks(guide.slug);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -254,6 +255,25 @@ export default async function CarGuideDetailPage({ params }: Props) {
           ))}
         </div>
       </section>
+
+      {/* Contextual model pages */}
+      {modelLinks.length > 0 && (
+        <section className="space-y-4">
+          <h2 className="text-lg font-black text-slate-900">이 가이드와 함께 볼 인기 차종</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {modelLinks.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="group bg-white rounded-2xl border border-slate-200 p-4 hover:border-blue-400 hover:shadow-md transition-all flex flex-col justify-between gap-2"
+              >
+                <span className="text-sm font-bold text-slate-900 group-hover:text-blue-600">{item.label}</span>
+                <span className="text-xs text-slate-500 leading-relaxed">{item.description}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* FAQs */}
       {guide.faqs.length > 0 && (
