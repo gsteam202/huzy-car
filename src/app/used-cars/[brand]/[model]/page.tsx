@@ -6,7 +6,7 @@ import { formatKoreanMoney } from "@/lib/finance";
 import { PriceTrendChart } from "@/components/used-cars/price-trend-chart";
 import AdBanner from "@/components/ads/ad-banner";
 import { CarImage } from "@/components/cars/car-image";
-import { DEFAULT_OG_IMAGE } from "@/lib/metadata";
+import { DEFAULT_OG_IMAGE, carDisplayName } from "@/lib/metadata";
 import {
   Car,
   ChevronRight,
@@ -44,8 +44,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     permanentRedirect("/used-cars");
   }
 
-  const title = `${model.brand.nameKo} ${model.nameKo} 중고차 실거래 시세·감가율 분석 | CAR HUZY`;
-  const description = `${model.brand.nameKo} ${model.nameKo} 연식별 중고차 실거래 시세 및 감가율 통계. 신차 대비 잔가율, 사고 유무별 시세표, 무사고 인증 매물 가격 비교.`;
+  const displayName = carDisplayName(model.brand.nameKo, model.nameKo);
+  const title = `${displayName} 중고차 실거래 시세·감가율 분석 | CAR HUZY`;
+  const description = `${displayName} 연식별 중고차 실거래 시세 및 감가율 통계. 신차 대비 잔가율, 사고 유무별 시세표, 무사고 인증 매물 가격 비교.`;
   const url = `https://car.huzy.net/used-cars/${brandSlug}/${modelSlug}`;
 
   return {
@@ -59,7 +60,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: "CAR HUZY",
       locale: "ko_KR",
       type: "article",
-      images: model.imageUrl ? [{ url: model.imageUrl, alt: `${model.brand.nameKo} ${model.nameKo}` }] : [DEFAULT_OG_IMAGE],
+      images: model.imageUrl ? [{ url: model.imageUrl, alt: displayName }] : [DEFAULT_OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
@@ -151,7 +152,7 @@ export default async function UsedCarModelTrendsPage({ params }: Props) {
       },
       {
         "@type": "Product",
-        name: `${model.brand.nameKo} ${model.nameKo} 중고차`,
+        name: `${carDisplayName(model.brand.nameKo, model.nameKo)} 중고차`,
         url: `https://car.huzy.net/used-cars/${model.brand.slug}/${model.slug}`,
         image: model.imageUrl || "https://car.huzy.net/icon-512.png",
         brand: { "@type": "Brand", name: model.brand.nameKo },

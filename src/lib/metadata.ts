@@ -23,6 +23,15 @@ export const DEFAULT_OG_IMAGE = {
   alt: "CAR HUZY 로고",
 };
 
+/** "볼보 볼보 XC40"처럼 모델명에 브랜드가 이미 포함된 경우 중복을 제거한 표시명 */
+export function carDisplayName(brandNameKo: string, modelNameKo: string): string {
+  const brand = brandNameKo.trim();
+  const model = modelNameKo.trim();
+  if (!brand) return model;
+  if (model === brand || model.startsWith(`${brand} `)) return model;
+  return `${brand} ${model}`;
+}
+
 export const RSS_ALTERNATE_URL = `${SITE_URL}/rss.xml`;
 
 export const siteMetadata: Metadata = {

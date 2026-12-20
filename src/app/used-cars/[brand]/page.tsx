@@ -7,7 +7,7 @@ import { formatKoreanMoney } from "@/lib/finance";
 import AdBanner from "@/components/ads/ad-banner";
 import { CarImage } from "@/components/cars/car-image";
 import { Compass } from "lucide-react";
-import { DEFAULT_OG_IMAGE } from "@/lib/metadata";
+import { DEFAULT_OG_IMAGE, carDisplayName } from "@/lib/metadata";
 
 export const revalidate = 300;
 
@@ -119,7 +119,7 @@ export default async function BrandUsedCarsPage({ params }: Props) {
           itemListElement: listModels.map((m, index) => ({
             "@type": "ListItem",
             position: index + 1,
-            name: `${brand.nameKo} ${m.nameKo} 중고차 시세`,
+            name: `${carDisplayName(brand.nameKo, m.nameKo)} 중고차 시세`,
             url: `https://car.huzy.net/used-cars/${brand.slug}/${m.slug}`,
           })),
         },
