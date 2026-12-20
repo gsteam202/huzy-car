@@ -7,6 +7,7 @@ import { formatKoreanMoney } from "@/lib/finance";
 import AdBanner from "@/components/ads/ad-banner";
 import { CarImage } from "@/components/cars/car-image";
 import { Compass } from "lucide-react";
+import { DEFAULT_OG_IMAGE } from "@/lib/metadata";
 
 export const revalidate = 300;
 
@@ -32,6 +33,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: `${brand.nameKo} 중고차 시세 및 매물 분석 | CAR HUZY`,
       description: `${brand.nameKo} 중고차 매물 가격대와 모델별 시세 추이를 확인하세요.`,
       url,
+      siteName: "CAR HUZY",
+      locale: "ko_KR",
+      type: "website",
+      images: [DEFAULT_OG_IMAGE],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${brand.nameKo} 중고차 시세표 · 모델별 감가율 비교 | CAR HUZY`,
+      description: `${brand.nameKo} 인기 중고차 모델별 시세와 감가율을 확인하세요.`,
+      images: [DEFAULT_OG_IMAGE.url],
     },
   };
 }
@@ -75,8 +86,53 @@ export default async function BrandUsedCarsPage({ params }: Props) {
   const avgPrice =
     prices.length > 0 ? Math.round(prices.reduce((a, b) => a + b, 0) / prices.length) : 0;
 
+  const pageUrl = `https://car.huzy.net/used-cars/${brand.slug}`;
+  const listModels = models.slice(0, 36);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "홈", item: "https://car.huzy.net" },
+          { "@type": "ListItem", position: 2, name: "중고차 시세", item: "https://car.huzy.net/used-cars" },
+          { "@type": "ListItem", position: 3, name: brand.nameKo, item: pageUrl },
+        ],
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": `${pageUrl}#webpage`,
+        name: `${brand.nameKo} 중고차 시세 & 모델별 감가 분석`,
+        url: pageUrl,
+        inLanguage: "ko-KR",
+        isPartOf: { "@id": "https://car.huzy.net/#website" },
+        breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: "https://car.huzy.net/icon-512.png",
+        },
+        mainEntity: {
+          "@type": "ItemList",
+          name: `${brand.nameKo} 중고차 모델별 시세`,
+          numberOfItems: models.length,
+          itemListElement: listModels.map((m, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            name: `${brand.nameKo} ${m.nameKo} 중고차 시세`,
+            url: `https://car.huzy.net/used-cars/${brand.slug}/${m.slug}`,
+          })),
+        },
+      },
+    ],
+  };
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <AdBanner slot="page-top-slot" compact />
 
       <nav className="flex items-center gap-1.5 text-xs text-slate-500" aria-label="이동 경로">

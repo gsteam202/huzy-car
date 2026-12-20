@@ -1,12 +1,13 @@
 import { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
+  const disallow = ["/api/", "/admin/", "/mypage/", "/auth/", "/community/write"];
   return {
     rules: [
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/admin/", "/mypage/"],
+        disallow,
       },
       {
         userAgent: [
@@ -17,7 +18,7 @@ export default function robots(): MetadataRoute.Robots {
           "AdsBot-Google",
         ],
         allow: "/",
-        disallow: ["/api/", "/admin/", "/mypage/"],
+        disallow,
       },
     ],
     sitemap: "https://car.huzy.net/sitemap.xml",

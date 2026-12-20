@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import AdBanner from "@/components/ads/ad-banner";
 import { CAR_GUIDES, getCarGuideBySlug } from "@/lib/car-guides";
+import { DEFAULT_OG_IMAGE } from "@/lib/metadata";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -39,6 +40,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: guide.description,
       url: canonical,
       type: "article",
+      siteName: "CAR HUZY",
+      locale: "ko_KR",
+      images: [DEFAULT_OG_IMAGE],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: guide.title,
+      description: guide.description,
+      images: [DEFAULT_OG_IMAGE.url],
     },
   };
 }

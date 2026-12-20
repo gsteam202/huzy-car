@@ -92,8 +92,56 @@ export default async function HomePage() {
     { key: "ELECTRIC", label: "전기차 (EV)", icon: Zap, color: "text-blue-700 bg-blue-50 border-blue-200" },
   ];
 
+  const homeLinks = [
+    { name: "신차 가격표", url: "https://car.huzy.net/new-cars" },
+    { name: "중고차 실거래 시세", url: "https://car.huzy.net/used-cars" },
+    { name: "자동차 통합 계산기", url: "https://car.huzy.net/calculator" },
+    { name: "예산 맞춤 차량 추천 계산기", url: "https://car.huzy.net/calculator/budget" },
+    { name: "자동차세·취등록세 계산기", url: "https://car.huzy.net/calculator/tax" },
+    { name: "자동차 할부 계산기", url: "https://car.huzy.net/calculator/installment" },
+    { name: "신차·중고차 비교", url: "https://car.huzy.net/compare" },
+    { name: "자동차 구매 가이드", url: "https://car.huzy.net/guide" },
+    { name: "차량 간편 조회", url: "https://car.huzy.net/lookup" },
+    { name: "자동차 커뮤니티", url: "https://car.huzy.net/community" },
+    ...popularModels.map((m) => ({
+      name: `${m.brand.nameKo} ${m.nameKo} 신차 가격표`,
+      url: `https://car.huzy.net/new-cars/${m.brand.slug}/${m.slug}`,
+    })),
+  ];
+
+  const homeJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": "https://car.huzy.net/#webpage",
+    url: "https://car.huzy.net/",
+    name: "CAR HUZY - 대한민국 신차·중고차 가격 비교 및 예산 맞춤 추천",
+    description:
+      "내 보유 현금과 월 납입금으로 살 수 있는 자동차를 즉시 계산하고 추천해 드립니다. 현대, 기아, 제네시스, 수입차 신차 가격표 및 감가율 분석 중고차 실거래 시세 비교.",
+    inLanguage: "ko-KR",
+    isPartOf: { "@id": "https://car.huzy.net/#website" },
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: "https://car.huzy.net/icon-512.png",
+    },
+    mainEntity: {
+      "@type": "ItemList",
+      name: "CAR HUZY 주요 자동차 서비스",
+      numberOfItems: homeLinks.length,
+      itemListElement: homeLinks.map((item, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: item.name,
+        url: item.url,
+      })),
+    },
+  };
+
   return (
     <div className="space-y-12 pb-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }}
+      />
       {/* 0. Top Ad Banner immediately below header */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
         <AdBanner slot="page-top-slot" compact />

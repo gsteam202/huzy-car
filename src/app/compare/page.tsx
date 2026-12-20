@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Layers, Plus, Check, Car, X, ArrowRight } from "lucide-react";
 import AdBanner from "@/components/ads/ad-banner";
 import { CarImage } from "@/components/cars/car-image";
+import { DEFAULT_OG_IMAGE } from "@/lib/metadata";
 
 export const revalidate = 60;
 
@@ -12,6 +13,21 @@ export const metadata = {
   description: "최대 3개 차량의 신차 가격, 예상 할부금, 월 유지비, 감가율을 한눈에 비교해 보세요.",
   alternates: {
     canonical: "https://car.huzy.net/compare",
+  },
+  openGraph: {
+    title: "신차·중고차 제원·할부·유지비 비교 | CAR HUZY",
+    description: "최대 3개 차량의 신차 가격, 예상 할부금, 월 유지비, 감가율을 한눈에 비교해 보세요.",
+    url: "https://car.huzy.net/compare",
+    siteName: "CAR HUZY",
+    locale: "ko_KR",
+    type: "website",
+    images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "신차·중고차 제원·할부·유지비 비교 | CAR HUZY",
+    description: "최대 3개 차량의 가격, 할부금, 유지비, 감가율을 한눈에 비교하세요.",
+    images: [DEFAULT_OG_IMAGE.url],
   },
 };
 

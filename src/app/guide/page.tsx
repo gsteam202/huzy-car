@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { BookOpen, Clock, ArrowRight, Calculator, ShieldCheck } from "lucide-react";
 import AdBanner from "@/components/ads/ad-banner";
 import { CAR_GUIDES } from "@/lib/car-guides";
+import { DEFAULT_OG_IMAGE } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: "2026 자동차 구매·세금·전기차 보조금 가이드 | CAR HUZY",
@@ -16,22 +17,45 @@ export const metadata: Metadata = {
     description:
       "실제 차량 구매 전 꼭 알아야 할 세금, 전기차 보조금, 중고차 검증 및 할부·렌트 총비용 비교 가이드.",
     url: "https://car.huzy.net/guide",
+    siteName: "CAR HUZY",
+    locale: "ko_KR",
+    type: "website",
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 
 export default function CarGuideIndexPage() {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    name: "2026 자동차 구매·세금·보조금 가이드",
-    url: "https://car.huzy.net/guide",
-    inLanguage: "ko-KR",
-    hasPart: CAR_GUIDES.map((g) => ({
-      "@type": "Article",
-      headline: g.title,
-      url: `https://car.huzy.net/guide/${g.slug}`,
-      dateModified: g.updatedAt,
-    })),
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://car.huzy.net/guide#breadcrumb",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "홈", item: "https://car.huzy.net" },
+          { "@type": "ListItem", position: 2, name: "구매 가이드", item: "https://car.huzy.net/guide" },
+        ],
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://car.huzy.net/guide#webpage",
+        name: "2026 자동차 구매·세금·보조금 가이드",
+        url: "https://car.huzy.net/guide",
+        inLanguage: "ko-KR",
+        isPartOf: { "@id": "https://car.huzy.net/#website" },
+        breadcrumb: { "@id": "https://car.huzy.net/guide#breadcrumb" },
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: "https://car.huzy.net/icon-512.png",
+        },
+        hasPart: CAR_GUIDES.map((g) => ({
+          "@type": "Article",
+          headline: g.title,
+          url: `https://car.huzy.net/guide/${g.slug}`,
+          dateModified: g.updatedAt,
+        })),
+      },
+    ],
   };
 
   return (

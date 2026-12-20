@@ -7,6 +7,7 @@ import type { Prisma, VehicleType } from "@prisma/client";
 import { calculateAcquisitionTax, formatKoreanMoney } from "@/lib/finance";
 import AdBanner from "@/components/ads/ad-banner";
 import { CarImage } from "@/components/cars/car-image";
+import { DEFAULT_OG_IMAGE } from "@/lib/metadata";
 import { ChevronRight } from "lucide-react";
 
 export const revalidate = 300;
@@ -34,6 +35,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: `${brand.nameKo} 신차 가격표 및 트림 비교 | CAR HUZY`,
       description: `${brand.nameKo} 라인업별 최저·최고 가격표와 취등록세·할부 견적을 확인하세요.`,
       url,
+      siteName: "CAR HUZY",
+      locale: "ko_KR",
+      type: "website",
+      images: [DEFAULT_OG_IMAGE],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${brand.nameKo} 신차 가격표 · 전 모델 트림·취등록세 비교 | CAR HUZY`,
+      description: `${brand.nameKo} 전 모델 신차 출고가와 예상 취등록세·할부금을 비교하세요.`,
+      images: [DEFAULT_OG_IMAGE.url],
     },
   };
 }
@@ -91,8 +102,45 @@ export default async function BrandNewCarsPage({ params, searchParams }: Props) 
   const highestPrice = validMaxPrices.length > 0 ? Math.max(...validMaxPrices) : 0;
   const estTax = lowestPrice > 0 ? calculateAcquisitionTax(lowestPrice) : 0;
 
+  const pageUrl = `https://car.huzy.net/new-cars/${brand.slug}`;
+  const listModels = models.slice(0, 36);
   const faqLd = {
     "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "홈", item: "https://car.huzy.net" },
+          { "@type": "ListItem", position: 2, name: "신차 가격표", item: "https://car.huzy.net/new-cars" },
+          { "@type": "ListItem", position: 3, name: brand.nameKo, item: pageUrl },
+        ],
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": `${pageUrl}#webpage`,
+        name: `${brand.nameKo} 신차 가격표 및 전 모델 비교`,
+        url: pageUrl,
+        inLanguage: "ko-KR",
+        isPartOf: { "@id": "https://car.huzy.net/#website" },
+        breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: "https://car.huzy.net/icon-512.png",
+        },
+        mainEntity: {
+          "@type": "ItemList",
+          name: `${brand.nameKo} 신차 모델 라인업`,
+          numberOfItems: models.length,
+          itemListElement: listModels.map((m, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            name: `${brand.nameKo} ${m.nameKo}`,
+            url: `https://car.huzy.net/new-cars/${brand.slug}/${m.slug}`,
+          })),
+        },
+      },
+      {
     "@type": "FAQPage",
     mainEntity: [
       {
@@ -116,6 +164,8 @@ export default async function BrandNewCarsPage({ params, searchParams }: Props) 
               ? `승용차 기준 차량가액(공급가액)의 7% 취득세가 적용되며, 시작가 ${formatKoreanMoney(lowestPrice)} 차량 기준 예상 취득세는 약 ${formatKoreanMoney(estTax)} 수준입니다(경차·하이브리드·전기차 감면 별도).`
               : "비영업용 승용차는 차량 가격의 7%가 기본 취득세로 부과되며 친환경차는 법정 한도 내 감면이 적용됩니다.",
         },
+      },
+    ],
       },
     ],
   };

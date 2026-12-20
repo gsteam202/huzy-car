@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: "2026 신차 가격표 & 트림별 옵션 제원 실구매가 비교 | CAR HUZY",
@@ -24,6 +25,7 @@ export const metadata: Metadata = {
     siteName: "CAR HUZY",
     locale: "ko_KR",
     type: "website",
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 

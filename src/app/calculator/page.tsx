@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import AdBanner from "@/components/ads/ad-banner";
 import { IntegratedCarCalculator } from "@/components/calculator/integrated-car-calculator";
+import { DEFAULT_OG_IMAGE } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: "2026 자동차 통합 계산기 | 취등록세·자동차세·할부 원스톱 시뮬레이터 - CAR HUZY",
@@ -26,6 +27,16 @@ export const metadata: Metadata = {
       "차량 가격만 넣으면 취등록세, 공채할인, 연간 자동차세, 월 할부금까지 출고와 유지에 드는 모든 비용을 한눈에 시뮬레이션합니다.",
     url: "https://car.huzy.net/calculator",
     type: "website",
+    siteName: "CAR HUZY",
+    locale: "ko_KR",
+    images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "2026 자동차 통합 계산기 | 취등록세·자동차세·할부 원스톱 시뮬레이터",
+    description:
+      "취등록세, 연간 자동차세, 월 할부금과 총소유비용을 한 번에 계산하는 올인원 자동차 금융 계산기입니다.",
+    images: [DEFAULT_OG_IMAGE.url],
   },
 };
 

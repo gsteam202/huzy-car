@@ -41,7 +41,30 @@ const loadCatalog = unstable_cache(async (where: any, page: number) => {
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
   const { board: boardSlug, q, page: rawPage } = await searchParams;
   const page = catalogPage(rawPage); if (page === null) notFound();
-  return { title: `자동차 커뮤니티${page > 1 ? ' · ' + page + '페이지' : ''} | CAR HUZY`, alternates: { canonical: 'https://car.huzy.net' + catalogPageHref('/community', page, { board: boardSlug, q }) }, robots: { index: !(q || boardSlug), follow: true } };
+  const canonical = 'https://car.huzy.net' + catalogPageHref('/community', page, { board: boardSlug, q });
+  const title = `자동차 커뮤니티${page > 1 ? ' · ' + page + '페이지' : ''} | CAR HUZY`;
+  const description = "신차·중고차 구매 상담, 예산별 차량 추천, 유지비·정비·출고 후기를 나누는 CAR HUZY 자동차 커뮤니티입니다.";
+  return {
+    title,
+    description,
+    alternates: { canonical },
+    openGraph: {
+      title,
+      description,
+      url: canonical,
+      siteName: "CAR HUZY",
+      locale: "ko_KR",
+      type: "website",
+      images: [{ url: "https://car.huzy.net/icon-512.png", width: 512, height: 512, alt: "CAR HUZY 로고" }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: ["https://car.huzy.net/icon-512.png"],
+    },
+    robots: { index: !(q || boardSlug), follow: true },
+  };
 }
 
 export default async function CommunityPage({ searchParams }: Props) {

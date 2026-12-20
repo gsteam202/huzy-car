@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: "내 예산 맞춤 자동차 추천 계산기 | 월 소득·보유 현금별 구매 가능 차종 - CAR HUZY",
@@ -22,6 +23,13 @@ export const metadata: Metadata = {
     siteName: "CAR HUZY",
     locale: "ko_KR",
     type: "website",
+    images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "내 예산 맞춤 자동차 추천 계산기 | CAR HUZY",
+    description: "보유 자금과 월 유지비 한도를 입력하면 최적의 추천 차종 리스트를 안내합니다.",
+    images: [DEFAULT_OG_IMAGE.url],
   },
 };
 
