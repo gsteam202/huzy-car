@@ -9,6 +9,7 @@ import { CarImage } from "@/components/cars/car-image";
 import { getOfficialAttribution } from "@/lib/official-car-images";
 import { DEFAULT_OG_IMAGE, carDisplayName } from "@/lib/metadata";
 import { RelatedModelsSection } from "@/components/cars/related-models-section";
+import { buildBreadcrumbListJsonLd } from "@/lib/seo-jsonld";
 import {
   Car,
   Fuel,
@@ -132,36 +133,30 @@ export default async function CarDetailPage({ params }: Props) {
   const trims = currentYear?.trims || [];
   const baseTrim = trims[0];
 
+  const pageUrl = `https://car.huzy.net/new-cars/${model.brand.slug}/${model.slug}`;
+  const brandUrl = `https://car.huzy.net/new-cars/${model.brand.slug}`;
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "홈", item: "https://car.huzy.net" },
-          { "@type": "ListItem", position: 2, name: "신차", item: "https://car.huzy.net/new-cars" },
-          {
-            "@type": "ListItem",
-            position: 3,
-            name: model.brand.nameKo,
-            item: `https://car.huzy.net/new-cars/${model.brand.slug}`,
-          },
-          {
-            "@type": "ListItem",
-            position: 4,
-            name: model.nameKo,
-            item: `https://car.huzy.net/new-cars/${model.brand.slug}/${model.slug}`,
-          },
+      buildBreadcrumbListJsonLd(
+        [
+          { name: "홈", url: "https://car.huzy.net" },
+          { name: "신차", url: "https://car.huzy.net/new-cars" },
+          { name: model.brand.nameKo, url: brandUrl },
+          { name: model.nameKo, url: pageUrl },
         ],
-      },
+        `${pageUrl}#breadcrumb`,
+      ),
       {
         "@type": "Car",
+        "@id": `${pageUrl}#car`,
         name: carDisplayName(model.brand.nameKo, model.nameKo),
-        url: `https://car.huzy.net/new-cars/${model.brand.slug}/${model.slug}`,
+        url: pageUrl,
         image: model.imageUrl || "https://car.huzy.net/icon-512.png",
         brand: { "@type": "Brand", name: model.brand.nameKo },
         model: model.nameKo,
         itemCondition: "https://schema.org/NewCondition",
+        mainEntityOfPage: pageUrl,
         offers: {
           "@type": "AggregateOffer",
           priceCurrency: "KRW",
@@ -169,6 +164,7 @@ export default async function CarDetailPage({ params }: Props) {
           highPrice: model.maxPrice,
           offerCount: trims.length,
           availability: "https://schema.org/InStock",
+          url: pageUrl,
         },
       },
     ],
@@ -419,12 +415,14 @@ export default async function CarDetailPage({ params }: Props) {
             통합 계산기 →
           </Link>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {[
             { href: `/calculator/installment?price=${model.minPrice}`, title: "월 할부 납입금 계산", desc: "선수금·금리·기간별 월납액" },
             { href: `/calculator/tax?price=${model.minPrice}`, title: "취등록세·자동차세", desc: "감면·공채 비용 미리 계산" },
             { href: "/calculator/budget", title: "연봉별 구매 예산 진단", desc: "내 소득 대비 적정 차량 가격" },
             { href: "/compare", title: "경쟁 모델 비교", desc: "동급 모델 가격·연비 나란히 보기" },
+            { href: `/new-cars/${model.brand.slug}`, title: `${model.brand.nameKo} 전 모델 라인업`, desc: "같은 브랜드 신차 가격표 모아보기" },
+            { href: `/used-cars/${model.brand.slug}`, title: `${model.brand.nameKo} 중고차 시세`, desc: "브랜드별 감가율·실매물 시세" },
           ].map((tool) => (
             <Link
               key={tool.href}

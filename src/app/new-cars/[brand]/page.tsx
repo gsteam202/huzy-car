@@ -9,6 +9,11 @@ import AdBanner from "@/components/ads/ad-banner";
 import { CarImage } from "@/components/cars/car-image";
 import { DEFAULT_OG_IMAGE, carDisplayName } from "@/lib/metadata";
 import { ChevronRight } from "lucide-react";
+import {
+  buildBreadcrumbListJsonLd,
+  buildCollectionPageJsonLd,
+  buildItemListJsonLd,
+} from "@/lib/seo-jsonld";
 
 export const revalidate = 300;
 
@@ -107,42 +112,29 @@ export default async function BrandNewCarsPage({ params, searchParams }: Props) 
   const faqLd = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${pageUrl}#breadcrumb`,
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "홈", item: "https://car.huzy.net" },
-          { "@type": "ListItem", position: 2, name: "신차 가격표", item: "https://car.huzy.net/new-cars" },
-          { "@type": "ListItem", position: 3, name: brand.nameKo, item: pageUrl },
+      buildBreadcrumbListJsonLd(
+        [
+          { name: "홈", url: "https://car.huzy.net" },
+          { name: "신차 가격표", url: "https://car.huzy.net/new-cars" },
+          { name: brand.nameKo, url: pageUrl },
         ],
-      },
-      {
-        "@type": "CollectionPage",
-        "@id": `${pageUrl}#webpage`,
-        name: `${brand.nameKo} 신차 가격표 및 전 모델 비교`,
+        `${pageUrl}#breadcrumb`,
+      ),
+      buildCollectionPageJsonLd({
         url: pageUrl,
-        inLanguage: "ko-KR",
-        isPartOf: { "@id": "https://car.huzy.net/#website" },
-        breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
-        primaryImageOfPage: {
-          "@type": "ImageObject",
-          url: "https://car.huzy.net/icon-512.png",
-        },
-        mainEntity: {
-          "@type": "ItemList",
-          name: `${brand.nameKo} 신차 모델 라인업`,
-          numberOfItems: models.length,
-          itemListElement: listModels.map((m, index) => ({
-            "@type": "ListItem",
-            position: index + 1,
+        name: `${brand.nameKo} 신차 가격표 및 전 모델 비교`,
+        mainEntity: buildItemListJsonLd(
+          `${brand.nameKo} 신차 모델 라인업`,
+          listModels.map((m) => ({
             name: carDisplayName(brand.nameKo, m.nameKo),
             url: `https://car.huzy.net/new-cars/${brand.slug}/${m.slug}`,
           })),
-        },
-      },
+        ),
+      }),
       {
-    "@type": "FAQPage",
-    mainEntity: [
+        "@type": "FAQPage",
+        "@id": `${pageUrl}#faq`,
+        mainEntity: [
       {
         "@type": "Question",
         name: `${brand.nameKo} 신차 시작 가격은 얼마부터인가요?`,
@@ -355,6 +347,9 @@ export default async function BrandNewCarsPage({ params, searchParams }: Props) 
           </Link>
           <Link href="/compare" className="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-blue-50 hover:text-blue-700">
             모델 제원·가격 비교
+          </Link>
+          <Link href="/guide" className="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-blue-50 hover:text-blue-700">
+            자동차 구매 가이드
           </Link>
         </div>
       </div>

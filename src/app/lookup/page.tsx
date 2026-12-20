@@ -76,6 +76,12 @@ export default function CarLookupPage() {
   return (
     <div className="min-h-screen bg-slate-50 py-10 px-4 sm:px-6 lg:px-8">
       <div className="max-w-5xl mx-auto space-y-8">
+        <nav className="flex items-center gap-1.5 text-xs text-slate-500" aria-label="이동 경로">
+          <Link href="/" className="hover:text-slate-900">홈</Link>
+          <span>›</span>
+          <span className="font-bold text-slate-900">차량 간편 조회</span>
+        </nav>
+
         {/* Top Breadcrumb & Header */}
         <div className="text-center space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100/80 text-blue-700 text-xs font-bold border border-blue-200">
@@ -437,6 +443,20 @@ export default function CarLookupPage() {
             </div>
           </div>
         )}
+
+        {/* Always-visible SSR links to sibling hubs and calculators */}
+        <section className="bg-white rounded-2xl border border-slate-200 p-6 space-y-3">
+          <h2 className="text-base font-bold text-slate-900">차량 조회와 함께 많이 찾는 메뉴</h2>
+          <div className="flex flex-wrap gap-2.5 text-xs font-bold">
+            <Link href="/new-cars" className="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-blue-50 hover:text-blue-700">신차 가격표</Link>
+            <Link href="/used-cars" className="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-blue-50 hover:text-blue-700">중고차 실거래 시세</Link>
+            <Link href="/calculator/installment" className="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-blue-50 hover:text-blue-700">할부 계산기</Link>
+            <Link href="/calculator/tax" className="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-blue-50 hover:text-blue-700">취등록세·자동차세 계산기</Link>
+            <Link href="/calculator/budget" className="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-blue-50 hover:text-blue-700">예산별 차량 추천</Link>
+            <Link href="/compare" className="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-blue-50 hover:text-blue-700">차량 비교</Link>
+            <Link href="/guide" className="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-blue-50 hover:text-blue-700">구매 가이드</Link>
+          </div>
+        </section>
 
         {/* Legal & Compliance Notice */}
         <div className="p-4 rounded-xl bg-slate-100 border border-slate-200 text-[11px] text-slate-500 space-y-1.5">

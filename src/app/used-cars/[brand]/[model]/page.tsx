@@ -8,6 +8,7 @@ import AdBanner from "@/components/ads/ad-banner";
 import { CarImage } from "@/components/cars/car-image";
 import { DEFAULT_OG_IMAGE, carDisplayName } from "@/lib/metadata";
 import { RelatedModelsSection } from "@/components/cars/related-models-section";
+import { buildBreadcrumbListJsonLd } from "@/lib/seo-jsonld";
 import {
   Car,
   ChevronRight,
@@ -129,36 +130,29 @@ export default async function UsedCarModelTrendsPage({ params }: Props) {
         }
       : undefined;
 
+  const pageUrl = `https://car.huzy.net/used-cars/${model.brand.slug}/${model.slug}`;
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "홈", item: "https://car.huzy.net" },
-          { "@type": "ListItem", position: 2, name: "중고차", item: "https://car.huzy.net/used-cars" },
-          {
-            "@type": "ListItem",
-            position: 3,
-            name: model.brand.nameKo,
-            item: `https://car.huzy.net/used-cars/${model.brand.slug}`,
-          },
-          {
-            "@type": "ListItem",
-            position: 4,
-            name: `${model.nameKo} 시세`,
-            item: `https://car.huzy.net/used-cars/${model.brand.slug}/${model.slug}`,
-          },
+      buildBreadcrumbListJsonLd(
+        [
+          { name: "홈", url: "https://car.huzy.net" },
+          { name: "중고차", url: "https://car.huzy.net/used-cars" },
+          { name: model.brand.nameKo, url: `https://car.huzy.net/used-cars/${model.brand.slug}` },
+          { name: `${model.nameKo} 시세`, url: pageUrl },
         ],
-      },
+        `${pageUrl}#breadcrumb`,
+      ),
       {
         "@type": "Product",
+        "@id": `${pageUrl}#product`,
         name: `${carDisplayName(model.brand.nameKo, model.nameKo)} 중고차`,
-        url: `https://car.huzy.net/used-cars/${model.brand.slug}/${model.slug}`,
+        url: pageUrl,
         image: model.imageUrl || "https://car.huzy.net/icon-512.png",
         brand: { "@type": "Brand", name: model.brand.nameKo },
         model: model.nameKo,
         description: `${model.nameKo} 연식별 중고차 실거래 시세 및 감가율 통계`,
+        mainEntityOfPage: pageUrl,
         ...(usedCarOffers ? { offers: usedCarOffers } : {}),
       },
     ],
@@ -340,12 +334,14 @@ export default async function UsedCarModelTrendsPage({ params }: Props) {
             통합 계산기 →
           </Link>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {[
             { href: `/calculator/installment?price=${model.usedCars[0]?.price || model.minPrice}`, title: "중고차 할부 월납 계산", desc: "금리·기간별 총 이자 비교" },
             { href: `/calculator/tax?price=${model.usedCars[0]?.price || model.minPrice}`, title: "중고차 취등록세·이전비", desc: "7% 취득세·공채 비용 확인" },
             { href: `/new-cars/${model.brand.slug}/${model.slug}`, title: "신차 출고가와 비교", desc: "동일 모델 신차 제원·할부 비교" },
             { href: "/compare", title: "다른 모델 시세 비교", desc: "동급 차종 감가율·유지비 비교" },
+            { href: `/new-cars/${model.brand.slug}`, title: `${model.brand.nameKo} 신차 가격표`, desc: "브랜드 전 모델 신차 라인업" },
+            { href: `/used-cars/${model.brand.slug}`, title: `${model.brand.nameKo} 중고차 시세 전체`, desc: "브랜드 모델별 감가율·매물" },
           ].map((tool) => (
             <Link
               key={tool.href}

@@ -8,6 +8,11 @@ import AdBanner from "@/components/ads/ad-banner";
 import { CarImage } from "@/components/cars/car-image";
 import { Compass } from "lucide-react";
 import { DEFAULT_OG_IMAGE, carDisplayName } from "@/lib/metadata";
+import {
+  buildBreadcrumbListJsonLd,
+  buildCollectionPageJsonLd,
+  buildItemListJsonLd,
+} from "@/lib/seo-jsonld";
 
 export const revalidate = 300;
 
@@ -91,39 +96,25 @@ export default async function BrandUsedCarsPage({ params }: Props) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${pageUrl}#breadcrumb`,
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "홈", item: "https://car.huzy.net" },
-          { "@type": "ListItem", position: 2, name: "중고차 시세", item: "https://car.huzy.net/used-cars" },
-          { "@type": "ListItem", position: 3, name: brand.nameKo, item: pageUrl },
+      buildBreadcrumbListJsonLd(
+        [
+          { name: "홈", url: "https://car.huzy.net" },
+          { name: "중고차 시세", url: "https://car.huzy.net/used-cars" },
+          { name: brand.nameKo, url: pageUrl },
         ],
-      },
-      {
-        "@type": "CollectionPage",
-        "@id": `${pageUrl}#webpage`,
-        name: `${brand.nameKo} 중고차 시세 & 모델별 감가 분석`,
+        `${pageUrl}#breadcrumb`,
+      ),
+      buildCollectionPageJsonLd({
         url: pageUrl,
-        inLanguage: "ko-KR",
-        isPartOf: { "@id": "https://car.huzy.net/#website" },
-        breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
-        primaryImageOfPage: {
-          "@type": "ImageObject",
-          url: "https://car.huzy.net/icon-512.png",
-        },
-        mainEntity: {
-          "@type": "ItemList",
-          name: `${brand.nameKo} 중고차 모델별 시세`,
-          numberOfItems: models.length,
-          itemListElement: listModels.map((m, index) => ({
-            "@type": "ListItem",
-            position: index + 1,
+        name: `${brand.nameKo} 중고차 시세 & 모델별 감가 분석`,
+        mainEntity: buildItemListJsonLd(
+          `${brand.nameKo} 중고차 모델별 시세`,
+          listModels.map((m) => ({
             name: `${carDisplayName(brand.nameKo, m.nameKo)} 중고차 시세`,
             url: `https://car.huzy.net/used-cars/${brand.slug}/${m.slug}`,
           })),
-        },
-      },
+        ),
+      }),
     ],
   };
 
@@ -278,6 +269,34 @@ export default async function BrandUsedCarsPage({ params }: Props) {
           ))}
         </div>
       )}
+
+      {/* Buying Tools & Sibling Hubs */}
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 space-y-3">
+        <h2 className="text-base font-bold text-slate-900">{brand.nameKo} 중고차 구매 전 필수 조회·계산 도구</h2>
+        <div className="flex flex-wrap gap-2.5 text-xs font-bold">
+          <Link href="/lookup" className="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-amber-50 hover:text-amber-700">
+            내 차 시세 간편 조회
+          </Link>
+          <Link href={`/used-cars/${brand.slug}`} className="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-amber-50 hover:text-amber-700">
+            {brand.nameKo} 전체 중고차 시세
+          </Link>
+          <Link href="/calculator/installment" className="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-amber-50 hover:text-amber-700">
+            중고차 할부금 계산
+          </Link>
+          <Link href="/calculator/tax" className="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-amber-50 hover:text-amber-700">
+            취등록세·이전비 계산
+          </Link>
+          <Link href="/calculator/budget" className="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-amber-50 hover:text-amber-700">
+            예산별 추천 차종
+          </Link>
+          <Link href="/compare" className="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-amber-50 hover:text-amber-700">
+            모델 시세 나란히 비교
+          </Link>
+          <Link href="/guide" className="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-amber-50 hover:text-amber-700">
+            중고차 구매 가이드
+          </Link>
+        </div>
+      </section>
 
       <AdBanner slot="content-bottom-slot" />
     </div>

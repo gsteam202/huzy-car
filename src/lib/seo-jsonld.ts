@@ -10,6 +10,26 @@ export interface FaqItemInput {
   answer: string;
 }
 
+export interface ItemListEntryInput {
+  name: string;
+  url: string;
+}
+
+export interface WebApplicationJsonLdOptions {
+  url: string;
+  name: string;
+  description: string;
+  applicationCategory?: string;
+}
+
+export interface CollectionPageJsonLdOptions {
+  url: string;
+  name: string;
+  description?: string;
+  mainEntity?: Record<string, unknown>;
+  hasPart?: Record<string, unknown>[];
+}
+
 export interface CalculatorJsonLdOptions {
   url: string;
   name: string;
@@ -34,6 +54,77 @@ export function buildBreadcrumbListJsonLd(
       name: item.name,
       item: item.url,
     })),
+  };
+}
+
+/**
+ * Builds a schema.org ItemList node matching the on-page link order.
+ */
+export function buildItemListJsonLd(
+  name: string,
+  items: ItemListEntryInput[],
+  options?: { id?: string; numberOfItems?: number },
+) {
+  return {
+    "@type": "ItemList" as const,
+    ...(options?.id ? { "@id": options.id } : {}),
+    name,
+    numberOfItems: options?.numberOfItems ?? items.length,
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem" as const,
+      position: index + 1,
+      name: item.name,
+      url: item.url,
+    })),
+  };
+}
+
+/**
+ * Builds a schema.org WebApplication node for the free browser tools
+ * (comparison matrix, plate lookup) without duplicating page-level types.
+ */
+export function buildWebApplicationJsonLd(options: WebApplicationJsonLdOptions) {
+  const { url, name, description, applicationCategory = "AutomotiveApplication" } = options;
+  return {
+    "@type": "WebApplication" as const,
+    "@id": `${url}#webapp`,
+    name,
+    url,
+    description,
+    operatingSystem: "All",
+    applicationCategory,
+    browserRequirements: "Requires JavaScript",
+    inLanguage: "ko-KR",
+    isPartOf: { "@id": `${BASE_URL}/#website` },
+    offers: {
+      "@type": "Offer" as const,
+      price: "0",
+      priceCurrency: "KRW",
+    },
+  };
+}
+
+/**
+ * Builds a schema.org CollectionPage node for car hub/brand listing pages.
+ * It references the BreadcrumbList node by @id so the graph has no duplicates.
+ */
+export function buildCollectionPageJsonLd(options: CollectionPageJsonLdOptions) {
+  const { url, name, description, mainEntity, hasPart } = options;
+  return {
+    "@type": "CollectionPage" as const,
+    "@id": `${url}#webpage`,
+    name,
+    ...(description ? { description } : {}),
+    url,
+    inLanguage: "ko-KR",
+    isPartOf: { "@id": `${BASE_URL}/#website` },
+    breadcrumb: { "@id": `${url}#breadcrumb` },
+    primaryImageOfPage: {
+      "@type": "ImageObject" as const,
+      url: `${BASE_URL}/icon-512.png`,
+    },
+    ...(mainEntity ? { mainEntity } : {}),
+    ...(hasPart ? { hasPart } : {}),
   };
 }
 
