@@ -144,6 +144,8 @@ export function Navbar() {
                   type="button"
                   onClick={() => setToolsDropdownOpen(open => !open)}
                   aria-expanded={toolsDropdownOpen}
+                  aria-haspopup="true"
+                  aria-controls="car-tools-menu"
                   className={`px-2 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 flex items-center gap-1 shrink-0 whitespace-nowrap ${
                     isSecondaryActive
                       ? "bg-blue-50 text-blue-700 font-bold shadow-xs"
@@ -159,7 +161,7 @@ export function Navbar() {
                 </button>
 
                 {toolsDropdownOpen && (
-                  <div className="absolute left-0 mt-2 w-56 bg-white rounded-2xl shadow-xl border border-slate-200/90 p-1.5 z-50 animate-in fade-in zoom-in-95 duration-150">
+                  <div id="car-tools-menu" className="absolute left-0 mt-2 w-56 bg-white rounded-2xl shadow-xl border border-slate-200/90 p-1.5 z-50 animate-in fade-in zoom-in-95 duration-150">
                     {secondaryNavLinks.map((item) => {
                       const active = pathname === item.href;
                       return (
@@ -205,6 +207,7 @@ export function Navbar() {
               <input
                 type="text"
                 placeholder="차량명, 브랜드 검색"
+                aria-label="차량명, 브랜드 검색"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-40 2xl:w-44 pl-8 pr-3 py-1.5 bg-slate-100/80 hover:bg-slate-100 focus:bg-white text-xs font-medium rounded-full border border-slate-200/80 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 focus:outline-none transition-all duration-200 placeholder:text-slate-400 placeholder:text-xs"
@@ -273,6 +276,7 @@ export function Navbar() {
             <button
               onClick={() => setMobileMenuOpen(open => !open)}
               aria-expanded={mobileMenuOpen}
+              aria-controls="car-mobile-menu"
               className="p-2 rounded-xl text-slate-600 hover:bg-slate-100 active:scale-95 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
               aria-label={mobileMenuOpen ? "메뉴 닫기" : "메뉴 열기"}
             >
@@ -284,11 +288,12 @@ export function Navbar() {
 
       {/* Mobile Menu Drawer */}
       {mobileMenuOpen && (
-        <div className="xl:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-slate-200 bg-white/98 backdrop-blur-lg px-4 pt-3 pb-6 space-y-4 shadow-lg animate-in fade-in slide-in-from-top-2 duration-200">
+        <div id="car-mobile-menu" className="xl:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-slate-200 bg-white/98 backdrop-blur-lg px-4 pt-3 pb-6 space-y-4 shadow-lg animate-in fade-in slide-in-from-top-2 duration-200">
           <form onSubmit={handleSearchSubmit} className="relative">
             <input
               type="text"
               placeholder="차량명, 브랜드 검색 (예: 쏘렌토)"
+              aria-label="차량명, 브랜드 검색"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full pl-9 pr-4 py-2.5 bg-slate-100 text-sm rounded-xl border border-slate-200 focus:outline-none focus:border-blue-500 focus:bg-white transition-all placeholder:text-slate-400"
