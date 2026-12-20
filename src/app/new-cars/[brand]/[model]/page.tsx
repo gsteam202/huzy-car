@@ -8,6 +8,7 @@ import CarNaverReviews from "@/components/cars/CarNaverReviews";
 import { CarImage } from "@/components/cars/car-image";
 import { getOfficialAttribution } from "@/lib/official-car-images";
 import { DEFAULT_OG_IMAGE, carDisplayName } from "@/lib/metadata";
+import { RelatedModelsSection } from "@/components/cars/related-models-section";
 import {
   Car,
   Fuel,
@@ -436,6 +437,8 @@ export default async function CarDetailPage({ params }: Props) {
           ))}
         </div>
       </section>
+
+      <RelatedModelsSection current={{ id: model.id, brandId: model.brandId, vehicleType: model.vehicleType, minPrice: model.minPrice, nameKo: model.nameKo }} kind="new-cars" />
 
       {/* Bottom Ad Banner */}
       <AdBanner slot="content-bottom-slot" />
