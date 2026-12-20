@@ -6,6 +6,7 @@ import { calculateInstallment, formatKoreanMoney } from "@/lib/finance";
 import AdBanner from "@/components/ads/ad-banner";
 import { CarImage } from "@/components/cars/car-image";
 import { CAR_GUIDES } from "@/lib/car-guides";
+import { carDisplayName } from "@/lib/metadata";
 import {
   Car,
   ChevronRight,
@@ -104,7 +105,7 @@ export default async function HomePage() {
     { name: "차량 간편 조회", url: "https://car.huzy.net/lookup" },
     { name: "자동차 커뮤니티", url: "https://car.huzy.net/community" },
     ...popularModels.map((m) => ({
-      name: `${m.brand.nameKo} ${m.nameKo} 신차 가격표`,
+      name: `${carDisplayName(m.brand.nameKo, m.nameKo)} 신차 가격표`,
       url: `https://car.huzy.net/new-cars/${m.brand.slug}/${m.slug}`,
     })),
   ];

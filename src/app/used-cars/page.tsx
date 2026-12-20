@@ -10,6 +10,7 @@ import { formatKoreanMoney } from "@/lib/finance";
 import { Compass, Car, ShieldCheck, ChevronRight, Filter } from "lucide-react";
 import AdBanner from "@/components/ads/ad-banner";
 import { CarImage } from "@/components/cars/car-image";
+import { carDisplayName } from "@/lib/metadata";
 
 export const revalidate = 60;
 
@@ -106,7 +107,7 @@ export default async function UsedCarsPage({ searchParams }: Props) {
     if (seenModels.has(key)) continue;
     seenModels.add(key);
     modelItems.push({
-      name: `${listing.brand.nameKo} ${listing.model.nameKo} 중고차 시세`,
+      name: `${carDisplayName(listing.brand.nameKo, listing.model.nameKo)} 중고차 시세`,
       url: `https://car.huzy.net/used-cars/${key}`,
     });
     if (modelItems.length >= 20) break;

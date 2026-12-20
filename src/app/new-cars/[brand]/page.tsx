@@ -7,7 +7,7 @@ import type { Prisma, VehicleType } from "@prisma/client";
 import { calculateAcquisitionTax, formatKoreanMoney } from "@/lib/finance";
 import AdBanner from "@/components/ads/ad-banner";
 import { CarImage } from "@/components/cars/car-image";
-import { DEFAULT_OG_IMAGE } from "@/lib/metadata";
+import { DEFAULT_OG_IMAGE, carDisplayName } from "@/lib/metadata";
 import { ChevronRight } from "lucide-react";
 
 export const revalidate = 300;
@@ -135,7 +135,7 @@ export default async function BrandNewCarsPage({ params, searchParams }: Props) 
           itemListElement: listModels.map((m, index) => ({
             "@type": "ListItem",
             position: index + 1,
-            name: `${brand.nameKo} ${m.nameKo}`,
+            name: carDisplayName(brand.nameKo, m.nameKo),
             url: `https://car.huzy.net/new-cars/${brand.slug}/${m.slug}`,
           })),
         },

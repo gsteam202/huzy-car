@@ -7,7 +7,7 @@ import AdBanner from "@/components/ads/ad-banner";
 import CarNaverReviews from "@/components/cars/CarNaverReviews";
 import { CarImage } from "@/components/cars/car-image";
 import { getOfficialAttribution } from "@/lib/official-car-images";
-import { DEFAULT_OG_IMAGE } from "@/lib/metadata";
+import { DEFAULT_OG_IMAGE, carDisplayName } from "@/lib/metadata";
 import {
   Car,
   Fuel,
@@ -49,8 +49,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     permanentRedirect("/new-cars");
   }
 
-  const title = `${model.brand.nameKo} ${model.nameKo} 신차 가격표·제원·할부 견적 | CAR HUZY`;
-  const description = `${model.brand.nameKo} ${model.nameKo} 신차 출고가 ${formatKoreanMoney(model.minPrice)} ~ ${formatKoreanMoney(model.maxPrice)}. 연비, 트림별 가격표, 세금 및 월 납입금 실시간 시뮬레이션.`;
+  const displayName = carDisplayName(model.brand.nameKo, model.nameKo);
+  const title = `${displayName} 신차 가격표·제원·할부 견적 | CAR HUZY`;
+  const description = `${displayName} 신차 출고가 ${formatKoreanMoney(model.minPrice)} ~ ${formatKoreanMoney(model.maxPrice)}. 연비, 트림별 가격표, 세금 및 월 납입금 실시간 시뮬레이션.`;
   const url = `https://car.huzy.net/new-cars/${brandSlug}/${modelSlug}`;
 
   return {
@@ -64,7 +65,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: "CAR HUZY",
       locale: "ko_KR",
       type: "website",
-      images: model.imageUrl ? [{ url: model.imageUrl, alt: `${model.brand.nameKo} ${model.nameKo}` }] : [DEFAULT_OG_IMAGE],
+      images: model.imageUrl ? [{ url: model.imageUrl, alt: displayName }] : [DEFAULT_OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
@@ -154,7 +155,7 @@ export default async function CarDetailPage({ params }: Props) {
       },
       {
         "@type": "Car",
-        name: `${model.brand.nameKo} ${model.nameKo}`,
+        name: carDisplayName(model.brand.nameKo, model.nameKo),
         url: `https://car.huzy.net/new-cars/${model.brand.slug}/${model.slug}`,
         image: model.imageUrl || "https://car.huzy.net/icon-512.png",
         brand: { "@type": "Brand", name: model.brand.nameKo },
@@ -402,7 +403,7 @@ export default async function CarDetailPage({ params }: Props) {
         </div>
       </div>
 
-      <CarNaverReviews modelName={`${model.brand.nameKo} ${model.nameKo}`} />
+      <CarNaverReviews modelName={carDisplayName(model.brand.nameKo, model.nameKo)} />
 
       {/* Finance & Tax Calculators Hub */}
       <section className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-4">
