@@ -7,6 +7,7 @@ import { PriceTrendChart } from "@/components/used-cars/price-trend-chart";
 import AdBanner from "@/components/ads/ad-banner";
 import { CarImage } from "@/components/cars/car-image";
 import { DEFAULT_OG_IMAGE, carDisplayName } from "@/lib/metadata";
+import { RelatedModelsSection } from "@/components/cars/related-models-section";
 import {
   Car,
   ChevronRight,
@@ -357,6 +358,8 @@ export default async function UsedCarModelTrendsPage({ params }: Props) {
           ))}
         </div>
       </section>
+
+      <RelatedModelsSection current={{ id: model.id, brandId: model.brandId, vehicleType: model.vehicleType, minPrice: model.minPrice, nameKo: model.nameKo }} kind="used-cars" />
 
       {/* Bottom Ad Banner */}
       <AdBanner slot="content-bottom-slot" />
