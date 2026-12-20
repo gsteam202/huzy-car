@@ -8,6 +8,8 @@ import Link from "next/link";
 import { prisma } from "@/lib/db";
 import { MessageSquare, Eye, ThumbsUp, MessageCircle, PenSquare } from "lucide-react";
 import AdBanner from "@/components/ads/ad-banner";
+import { ContextualCrossLinks } from "@/components/common/contextual-cross-links";
+import { buildBreadcrumbListJsonLd, buildCollectionPageJsonLd } from "@/lib/seo-jsonld";
 
 export const revalidate = 30;
 
@@ -90,8 +92,36 @@ export default async function CommunityPage({ searchParams }: Props) {
   const { total, posts } = await loadCatalog(where, page);
   if (page > Math.max(1, Math.ceil(total / 30))) notFound();
 
+  const pageUrl = "https://car.huzy.net" + catalogPageHref("/community", page, { board: boardSlug, q });
+  const activeBoard = boardSlug ? boards.find((b) => b.slug === boardSlug) : undefined;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildBreadcrumbListJsonLd(
+        [
+          { name: "홈", url: "https://car.huzy.net" },
+          { name: "커뮤니티", url: "https://car.huzy.net/community" },
+          ...(activeBoard
+            ? [{ name: activeBoard.name, url: `https://car.huzy.net/community?board=${activeBoard.slug}` }]
+            : []),
+        ],
+        `${pageUrl}#breadcrumb`,
+      ),
+      buildCollectionPageJsonLd({
+        url: pageUrl,
+        name: activeBoard ? `${activeBoard.name} | CAR HUZY 커뮤니티` : "자동차 구매 & 유지 상담 커뮤니티 | CAR HUZY",
+        description:
+          "신차·중고차 구매 상담, 예산별 차량 추천, 유지비·정비·출고 후기를 나누는 CAR HUZY 자동차 커뮤니티입니다.",
+      }),
+    ],
+  };
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* Top Banner */}
       <AdBanner slot="page-top-slot" compact />
 
@@ -206,6 +236,8 @@ export default async function CommunityPage({ searchParams }: Props) {
         ))
         )}
       </div>
+
+      <ContextualCrossLinks currentPath="/community" />
 
       {/* Bottom Ad Banner */}
       <AdBanner slot="content-bottom-slot" />

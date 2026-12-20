@@ -38,6 +38,25 @@ export interface CalculatorJsonLdOptions {
   faqs?: FaqItemInput[];
 }
 
+export interface DiscussionForumCommentInput {
+  text: string;
+  authorName: string;
+  dateCreated: string;
+}
+
+export interface DiscussionForumPostingJsonLdOptions {
+  url: string;
+  headline: string;
+  text: string;
+  authorName: string;
+  datePublished: string;
+  dateModified?: string;
+  articleSection?: string;
+  likeCount?: number;
+  commentCount?: number;
+  comments?: DiscussionForumCommentInput[];
+}
+
 /**
  * Builds a schema.org BreadcrumbList node with 1-indexed ListItems.
  */
@@ -174,5 +193,69 @@ export function buildCalculatorJsonLd(options: CalculatorJsonLdOptions) {
   return {
     "@context": "https://schema.org",
     "@graph": graph,
+  };
+}
+
+/**
+ * Builds a schema.org DiscussionForumPosting node for community threads.
+ */
+export function buildDiscussionForumPostingJsonLd(
+  options: DiscussionForumPostingJsonLdOptions,
+) {
+  const {
+    url,
+    headline,
+    text,
+    authorName,
+    datePublished,
+    dateModified,
+    articleSection,
+    likeCount = 0,
+    commentCount,
+    comments,
+  } = options;
+
+  return {
+    "@type": "DiscussionForumPosting" as const,
+    "@id": `${url}#post`,
+    url,
+    headline,
+    text,
+    datePublished,
+    ...(dateModified ? { dateModified } : {}),
+    ...(articleSection ? { articleSection } : {}),
+    inLanguage: "ko-KR",
+    author: {
+      "@type": "Person" as const,
+      name: authorName,
+    },
+    publisher: { "@id": `${BASE_URL}/#organization` },
+    isPartOf: { "@id": `${BASE_URL}/#website` },
+    mainEntityOfPage: url,
+    interactionStatistic: [
+      {
+        "@type": "InteractionCounter" as const,
+        interactionType: "https://schema.org/LikeAction",
+        userInteractionCount: likeCount,
+      },
+      {
+        "@type": "InteractionCounter" as const,
+        interactionType: "https://schema.org/CommentAction",
+        userInteractionCount: commentCount ?? comments?.length ?? 0,
+      },
+    ],
+    ...(comments && comments.length > 0
+      ? {
+          comment: comments.slice(0, 10).map((c) => ({
+            "@type": "Comment" as const,
+            text: c.text,
+            dateCreated: c.dateCreated,
+            author: {
+              "@type": "Person" as const,
+              name: c.authorName,
+            },
+          })),
+        }
+      : {}),
   };
 }

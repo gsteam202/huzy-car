@@ -11,6 +11,7 @@ import {
   HelpCircle,
 } from "lucide-react";
 import AdBanner from "@/components/ads/ad-banner";
+import { ContextualCrossLinks } from "@/components/common/contextual-cross-links";
 import { CAR_GUIDES, getCarGuideBySlug, getGuideModelLinks } from "@/lib/car-guides";
 import { DEFAULT_OG_IMAGE } from "@/lib/metadata";
 
@@ -66,6 +67,7 @@ export default async function CarGuideDetailPage({ params }: Props) {
     "@graph": [
       {
         "@type": "BreadcrumbList",
+        "@id": `https://car.huzy.net/guide/${guide.slug}#breadcrumb`,
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "홈", item: "https://car.huzy.net" },
           { "@type": "ListItem", position: 2, name: "구매 가이드", item: "https://car.huzy.net/guide" },
@@ -79,16 +81,16 @@ export default async function CarGuideDetailPage({ params }: Props) {
       },
       {
         "@type": "Article",
+        "@id": `https://car.huzy.net/guide/${guide.slug}#article`,
+        url: `https://car.huzy.net/guide/${guide.slug}`,
         headline: guide.title,
         description: guide.description,
         datePublished: guide.publishedAt,
         dateModified: guide.updatedAt,
         inLanguage: "ko-KR",
-        publisher: {
-          "@type": "Organization",
-          name: "CAR HUZY",
-          url: "https://car.huzy.net",
-        },
+        image: "https://car.huzy.net/icon-512.png",
+        isPartOf: { "@id": "https://car.huzy.net/#website" },
+        publisher: { "@id": "https://car.huzy.net/#organization" },
         mainEntityOfPage: `https://car.huzy.net/guide/${guide.slug}`,
       },
       ...(guide.faqs.length > 0
@@ -314,6 +316,8 @@ export default async function CarGuideDetailPage({ params }: Props) {
           ))}
         </div>
       </section>
+
+      <ContextualCrossLinks currentPath={`/guide/${guide.slug}`} />
 
       <AdBanner slot="content-bottom-slot" />
     </article>

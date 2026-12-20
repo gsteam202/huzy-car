@@ -2,8 +2,10 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { BookOpen, Clock, ArrowRight, Calculator, ShieldCheck } from "lucide-react";
 import AdBanner from "@/components/ads/ad-banner";
+import { ContextualCrossLinks } from "@/components/common/contextual-cross-links";
 import { CAR_GUIDES } from "@/lib/car-guides";
 import { DEFAULT_OG_IMAGE } from "@/lib/metadata";
+import { buildItemListJsonLd } from "@/lib/seo-jsonld";
 
 export const metadata: Metadata = {
   title: "2026 자동차 구매·세금·전기차 보조금 가이드 | CAR HUZY",
@@ -48,6 +50,14 @@ export default function CarGuideIndexPage() {
           "@type": "ImageObject",
           url: "https://car.huzy.net/icon-512.png",
         },
+        mainEntity: buildItemListJsonLd(
+          "2026 자동차 구매·세금·보조금 가이드",
+          CAR_GUIDES.map((g) => ({
+            name: g.title,
+            url: `https://car.huzy.net/guide/${g.slug}`,
+          })),
+          { id: "https://car.huzy.net/guide#list" },
+        ),
         hasPart: CAR_GUIDES.map((g) => ({
           "@type": "Article",
           headline: g.title,
@@ -147,6 +157,8 @@ export default function CarGuideIndexPage() {
           </Link>
         </div>
       </section>
+
+      <ContextualCrossLinks currentPath="/guide" />
 
       <AdBanner slot="content-bottom-slot" />
     </div>

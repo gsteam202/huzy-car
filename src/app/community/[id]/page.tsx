@@ -3,6 +3,11 @@ import Link from "next/link";
 import { prisma } from "@/lib/db";
 import { CommentSection } from "@/components/community/comment-section";
 import AdBanner from "@/components/ads/ad-banner";
+import { ContextualCrossLinks } from "@/components/common/contextual-cross-links";
+import {
+  buildBreadcrumbListJsonLd,
+  buildDiscussionForumPostingJsonLd,
+} from "@/lib/seo-jsonld";
 import { ArrowLeft, Eye, ThumbsUp, Calendar, User, Share2 } from "lucide-react";
 
 export const revalidate = 10;
@@ -59,8 +64,45 @@ export default async function PostDetailPage({ params }: Props) {
     })
     .catch(() => {});
 
+  const pageUrl = `https://car.huzy.net/community/${post.id}`;
+  const snippet = post.content.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 500);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildBreadcrumbListJsonLd(
+        [
+          { name: "홈", url: "https://car.huzy.net" },
+          { name: "커뮤니티", url: "https://car.huzy.net/community" },
+          { name: post.board.name, url: `https://car.huzy.net/community?board=${post.board.slug}` },
+          { name: post.title, url: pageUrl },
+        ],
+        `${pageUrl}#breadcrumb`,
+      ),
+      buildDiscussionForumPostingJsonLd({
+        url: pageUrl,
+        headline: post.title,
+        text: snippet || post.title,
+        authorName: post.author.nickname,
+        datePublished: new Date(post.createdAt).toISOString(),
+        dateModified: new Date(post.updatedAt).toISOString(),
+        articleSection: post.board.name,
+        likeCount: post.likeCount,
+        commentCount: post.comments.length,
+        comments: post.comments.map((c) => ({
+          text: c.content.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 300),
+          authorName: c.author.nickname,
+          dateCreated: new Date(c.createdAt).toISOString(),
+        })),
+      }),
+    ],
+  };
+
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* Top Banner */}
       <AdBanner slot="page-top-slot" compact />
 
@@ -113,6 +155,8 @@ export default async function PostDetailPage({ params }: Props) {
         {/* Comments Section */}
         <CommentSection postId={post.id} initialComments={post.comments} />
       </article>
+
+      <ContextualCrossLinks currentPath={`/community/${post.id}`} />
 
       {/* Bottom Ad Banner */}
       <AdBanner slot="content-bottom-slot" />
