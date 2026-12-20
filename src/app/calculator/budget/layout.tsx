@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DEFAULT_OG_IMAGE } from "@/lib/metadata";
+import { buildCalculatorJsonLd } from "@/lib/seo-jsonld";
 
 export const metadata: Metadata = {
   title: "내 예산 맞춤 자동차 추천 계산기 | 월 소득·보유 현금별 구매 가능 차종 - CAR HUZY",
@@ -38,5 +39,25 @@ export default function BudgetLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  const jsonLd = buildCalculatorJsonLd({
+    url: "https://car.huzy.net/calculator/budget",
+    name: "CAR HUZY 내 예산 맞춤 자동차 추천 계산기",
+    description:
+      "내 월 소득과 가용 현금, 월 유지비 한도에 딱 맞는 신차 및 중고차를 맞춤 추천해 드리는 스마트 자동차 예산 플래너",
+    breadcrumbs: [
+      { name: "홈", url: "https://car.huzy.net" },
+      { name: "자동차 계산기", url: "https://car.huzy.net/calculator" },
+      { name: "내 예산 맞춤 추천 계산기", url: "https://car.huzy.net/calculator/budget" },
+    ],
+  });
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      {children}
+    </>
+  );
 }

@@ -3,6 +3,7 @@ import Link from "next/link";
 import AdBanner from "@/components/ads/ad-banner";
 import { IntegratedCarCalculator } from "@/components/calculator/integrated-car-calculator";
 import { DEFAULT_OG_IMAGE } from "@/lib/metadata";
+import { buildCalculatorJsonLd } from "@/lib/seo-jsonld";
 
 export const metadata: Metadata = {
   title: "2026 자동차 통합 계산기 | 취등록세·자동차세·할부 원스톱 시뮬레이터 - CAR HUZY",
@@ -41,61 +42,39 @@ export const metadata: Metadata = {
 };
 
 export default function CalculatorHubPage() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
+  const jsonLd = buildCalculatorJsonLd({
+    url: "https://car.huzy.net/calculator",
     name: "CAR HUZY 자동차 통합 세금 및 할부 계산기",
-    operatingSystem: "All",
-    applicationCategory: "FinanceApplication",
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "KRW",
-    },
     description:
       "2026년 최신 세법 기준 승용차/경차/전기차 취등록세, 연간 자동차세, 월 할부 원리금 통합 시뮬레이터",
-  };
-
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: [
+    breadcrumbs: [
+      { name: "홈", url: "https://car.huzy.net" },
+      { name: "자동차 계산기", url: "https://car.huzy.net/calculator" },
+    ],
+    faqs: [
       {
-        "@type": "Question",
-        name: "승용차 취등록세 세율과 감면 혜택은 어떻게 되나요?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "일반 승용차의 취등록세는 차량 공급가액의 7%입니다. 경차는 최대 75만원까지 감면(세율 4%), 하이브리드 차량은 40만원, 전기차 및 수소차는 최대 140만원의 취득세 감면 혜택이 적용됩니다.",
-        },
+        question: "승용차 취등록세 세율과 감면 혜택은 어떻게 되나요?",
+        answer:
+          "일반 승용차의 취등록세는 차량 공급가액의 7%입니다. 경차는 최대 75만원까지 감면(세율 4%), 하이브리드 차량은 40만원, 전기차 및 수소차는 최대 140만원의 취득세 감면 혜택이 적용됩니다.",
       },
       {
-        "@type": "Question",
-        name: "자동차세 연납 제도는 무엇이며 할인은 얼마나 되나요?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "자동차세는 매년 6월과 12월 2회에 걸쳐 부과되지만, 1월에 1년 치 세금을 미리 일시납부하면 2~12월분 세액의 약 5% 수준(연간 약 4.57%)을 공제받을 수 있습니다.",
-        },
+        question: "자동차세 연납 제도는 무엇이며 할인은 얼마나 되나요?",
+        answer:
+          "자동차세는 매년 6월과 12월 2회에 걸쳐 부과되지만, 1월에 1년 치 세금을 미리 일시납부하면 2~12월분 세액의 약 5% 수준(연간 약 4.57%)을 공제받을 수 있습니다.",
       },
       {
-        "@type": "Question",
-        name: "신차 출고 시 차량 가격 외에 추가로 준비해야 할 현금은 얼마인가요?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "취등록세(차량가의 약 7%), 지자체 공채 매입/할인 비용(차량가의 1~3%), 증지/인지대 및 번호판 대행 수수료(약 7~10만원), 그리고 의무 가입인 자동차 책임보험료가 추가로 소요됩니다.",
-        },
+        question: "신차 출고 시 차량 가격 외에 추가로 준비해야 할 현금은 얼마인가요?",
+        answer:
+          "취등록세(차량가의 약 7%), 지자체 공채 매입/할인 비용(차량가의 1~3%), 증지/인지대 및 번호판 대행 수수료(약 7~10만원), 그리고 의무 가입인 자동차 책임보험료가 추가로 소요됩니다.",
       },
     ],
-  };
+  });
 
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <div className="min-h-screen bg-slate-50/50 py-8 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto space-y-8">
