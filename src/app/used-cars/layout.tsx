@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: "중고차 실거래 시세표 & 감가율 분석 조회 | CAR HUZY",
@@ -22,6 +23,7 @@ export const metadata: Metadata = {
     siteName: "CAR HUZY",
     locale: "ko_KR",
     type: "website",
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 

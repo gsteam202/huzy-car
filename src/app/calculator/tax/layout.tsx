@@ -40,6 +40,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "2026 자동차세 계산기 & 취등록세 연납 할인 모의계산 | CAR HUZY",
     description: "2026년 최신 세법 기준 배기량별 자동차세와 연납 할인액을 실시간으로 확인하세요.",
+    images: ["https://car.huzy.net/icon-512.png"],
   },
 };
 

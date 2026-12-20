@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { headers } from "next/headers";
 import Script from "next/script";
 import "./globals.css";
 import { Providers } from "@/components/providers";
@@ -6,15 +7,31 @@ import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import AdsenseScript from "@/components/ads/adsense-script";
 import { AdBlockDetector } from "@/components/ads/adblock-detector";
-import { siteMetadata } from "@/lib/metadata";
+import { RSS_ALTERNATE_URL, siteMetadata } from "@/lib/metadata";
+import {
+  ADSENSE_SCRIPT_ID,
+  ADSENSE_SRC,
+  ADSENSE_STATE_BINDING,
+} from "@/lib/adsense";
 
 export const metadata: Metadata = siteMetadata;
 
-export default function RootLayout({
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#2563eb",
+};
+
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  // x-car-ads is set by src/proxy.ts from the request host and path so the
+  // adsbygoogle.js loader is part of the server HTML on public pages only.
+  const requestHeaders = await headers();
+  const renderSsrAdsense = requestHeaders.get("x-car-ads") === "1";
+
   const jsonLdWebsite = {
     "@context": "https://schema.org",
     "@graph": [
@@ -55,15 +72,32 @@ export default function RootLayout({
   return (
     <html lang="ko">
       <head>
-        <meta name="naver-site-verification" content="356ee301e0e87d7b038ae3033a166e9a994dbd51" />
-        <meta name="google-site-verification" content="XPkg0dTNT-GqQHpv36nb23ZSu2ZsN8NNQ-RhqTf531Q" />
-        <meta name="msvalidate.01" content="BE791BD749DEB6457FC7C93C8090B556" />
         <meta name="google-adsense-account" content="ca-pub-7785149213798356" />
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title="CAR HUZY RSS"
+          href={RSS_ALTERNATE_URL}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdWebsite) }}
         />
-        <AdsenseScript />
+        {renderSsrAdsense && (
+          <>
+            <script
+              id={ADSENSE_SCRIPT_ID}
+              async
+              src={ADSENSE_SRC}
+              crossOrigin="anonymous"
+              data-car-adsense="ssr"
+            />
+            <script
+              id="google-adsense-state"
+              dangerouslySetInnerHTML={{ __html: ADSENSE_STATE_BINDING }}
+            />
+          </>
+        )}
         <Script
           id="google-adsense-ad-blocking-recovery"
           async
@@ -90,6 +124,7 @@ export default function RootLayout({
           <main className="flex-1">{children}</main>
           <Footer />
           <AdBlockDetector />
+          <AdsenseScript />
         </Providers>
       </body>
     </html>

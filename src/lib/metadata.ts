@@ -16,16 +16,29 @@ export const SITE_KEYWORDS = [
   "CAR HUZY",
 ];
 
+export const DEFAULT_OG_IMAGE = {
+  url: `${SITE_URL}/icon-512.png`,
+  width: 512,
+  height: 512,
+  alt: "CAR HUZY 로고",
+};
+
+export const RSS_ALTERNATE_URL = `${SITE_URL}/rss.xml`;
+
 export const siteMetadata: Metadata = {
   title: "CAR HUZY - 대한민국 신차·중고차 가격 비교 및 예산 맞춤 추천",
   description:
     "내 보유 현금과 월 납입금으로 살 수 있는 자동차를 즉시 계산하고 추천해 드립니다. 현대, 기아, 제네시스, 수입차 신차 가격표 및 감가율 분석 중고차 실거래 시세 비교.",
+  applicationName: "CAR HUZY",
   metadataBase: new URL(SITE_URL),
+  manifest: "/manifest.webmanifest",
   alternates: {
     canonical: "./",
-    types: {
-      "application/rss+xml": "/rss.xml",
-    },
+  },
+  appleWebApp: {
+    capable: true,
+    title: "CAR HUZY",
+    statusBarStyle: "default",
   },
   keywords: SITE_KEYWORDS,
   icons: {
@@ -41,6 +54,8 @@ export const siteMetadata: Metadata = {
   verification: {
     other: {
       "naver-site-verification": "356ee301e0e87d7b038ae3033a166e9a994dbd51",
+      "google-site-verification": "XPkg0dTNT-GqQHpv36nb23ZSu2ZsN8NNQ-RhqTf531Q",
+      "msvalidate.01": "BE791BD749DEB6457FC7C93C8090B556",
     },
   },
   openGraph: {
@@ -50,14 +65,7 @@ export const siteMetadata: Metadata = {
     siteName: "CAR HUZY",
     locale: "ko_KR",
     type: "website",
-    images: [
-      {
-        url: `${SITE_URL}/icon-512.png`,
-        width: 512,
-        height: 512,
-        alt: "CAR HUZY 로고",
-      },
-    ],
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",

@@ -38,6 +38,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "자동차 할부 계산기 | 월 납입금 및 총이자 실시간 계산",
     description: "신차 및 중고차 오토론 할부 금리와 상환 계획표를 원클릭으로 확인하세요.",
+    images: ["https://car.huzy.net/icon-512.png"],
   },
 };
 

@@ -6,6 +6,7 @@ import { formatKoreanMoney } from "@/lib/finance";
 import { Car, Fuel, Zap, Leaf, Filter, ChevronRight } from "lucide-react";
 import AdBanner from "@/components/ads/ad-banner";
 import { CarImage } from "@/components/cars/car-image";
+import { DEFAULT_OG_IMAGE } from "@/lib/metadata";
 
 export const revalidate = 60;
 
@@ -15,6 +16,16 @@ export const metadata: Metadata = {
     "현대, 기아, 제네시스, 르노, KGM, 테슬라, BMW, 벤츠 등 국내외 신차 공식 가격표, 트림별 가격과 예상 할부 월 납입금을 비교하세요.",
   alternates: {
     canonical: "https://car.huzy.net/new-cars",
+  },
+  openGraph: {
+    title: "2026 대한민국 신차 가격표 · 브랜드별 트림 및 최저가 비교 | CAR HUZY",
+    description:
+      "현대, 기아, 제네시스, 르노, KGM, 테슬라, BMW, 벤츠 등 국내외 신차 공식 가격표, 트림별 가격과 예상 할부 월 납입금을 비교하세요.",
+    url: "https://car.huzy.net/new-cars",
+    siteName: "CAR HUZY",
+    locale: "ko_KR",
+    type: "website",
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 
@@ -68,8 +79,51 @@ export default async function NewCarsPage({ searchParams }: Props) {
     orderBy: { viewCount: "desc" },
   });
 
+  const pageUrl = "https://car.huzy.net/new-cars";
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "홈", item: "https://car.huzy.net" },
+          { "@type": "ListItem", position: 2, name: "신차 가격표", item: pageUrl },
+        ],
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": `${pageUrl}#webpage`,
+        name: "2026 대한민국 신차 가격표 · 브랜드별 트림 및 최저가 비교",
+        url: pageUrl,
+        inLanguage: "ko-KR",
+        isPartOf: { "@id": "https://car.huzy.net/#website" },
+        breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: "https://car.huzy.net/icon-512.png",
+        },
+        mainEntity: {
+          "@type": "ItemList",
+          name: "브랜드별 신차 가격표",
+          numberOfItems: brands.length,
+          itemListElement: brands.slice(0, 40).map((b, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            name: `${b.nameKo} 신차 가격표`,
+            url: `https://car.huzy.net/new-cars/${b.slug}`,
+          })),
+        },
+      },
+    ],
+  };
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* Top Banner */}
       <AdBanner slot="page-top-slot" compact />
 

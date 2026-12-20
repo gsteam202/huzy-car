@@ -6,6 +6,7 @@ import { formatKoreanMoney } from "@/lib/finance";
 import { PriceTrendChart } from "@/components/used-cars/price-trend-chart";
 import AdBanner from "@/components/ads/ad-banner";
 import { CarImage } from "@/components/cars/car-image";
+import { DEFAULT_OG_IMAGE } from "@/lib/metadata";
 import {
   Car,
   ChevronRight,
@@ -55,13 +56,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title,
       description,
       url,
-      images: model.imageUrl ? [{ url: model.imageUrl, alt: `${model.brand.nameKo} ${model.nameKo}` }] : [],
+      siteName: "CAR HUZY",
+      locale: "ko_KR",
+      type: "article",
+      images: model.imageUrl ? [{ url: model.imageUrl, alt: `${model.brand.nameKo} ${model.nameKo}` }] : [DEFAULT_OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: model.imageUrl ? [model.imageUrl] : [],
+      images: model.imageUrl ? [model.imageUrl] : [DEFAULT_OG_IMAGE.url],
     },
   };
 }
@@ -107,6 +111,21 @@ export default async function UsedCarModelTrendsPage({ params }: Props) {
   }));
 
   const latestStat = model.marketStats[0];
+  const offerLowPrice = latestStat && latestStat.minPrice > 0 ? Math.round(latestStat.minPrice) : model.minPrice;
+  const offerHighPrice = latestStat && latestStat.maxPrice > 0 ? Math.round(latestStat.maxPrice) : model.maxPrice;
+  const usedCarOffers =
+    offerLowPrice > 0
+      ? {
+          "@type": "AggregateOffer",
+          priceCurrency: "KRW",
+          lowPrice: offerLowPrice,
+          highPrice: offerHighPrice > 0 ? offerHighPrice : offerLowPrice,
+          offerCount: Math.max(1, model.marketStats.length),
+          itemCondition: "https://schema.org/UsedCondition",
+          availability: "https://schema.org/InStock",
+          url: `https://car.huzy.net/used-cars/${model.brand.slug}/${model.slug}`,
+        }
+      : undefined;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -120,7 +139,7 @@ export default async function UsedCarModelTrendsPage({ params }: Props) {
             "@type": "ListItem",
             position: 3,
             name: model.brand.nameKo,
-            item: `https://car.huzy.net/used-cars?brand=${model.brand.slug}`,
+            item: `https://car.huzy.net/used-cars/${model.brand.slug}`,
           },
           {
             "@type": "ListItem",
@@ -133,10 +152,12 @@ export default async function UsedCarModelTrendsPage({ params }: Props) {
       {
         "@type": "Product",
         name: `${model.brand.nameKo} ${model.nameKo} 중고차`,
-        image: model.imageUrl || undefined,
+        url: `https://car.huzy.net/used-cars/${model.brand.slug}/${model.slug}`,
+        image: model.imageUrl || "https://car.huzy.net/icon-512.png",
         brand: { "@type": "Brand", name: model.brand.nameKo },
         model: model.nameKo,
         description: `${model.nameKo} 연식별 중고차 실거래 시세 및 감가율 통계`,
+        ...(usedCarOffers ? { offers: usedCarOffers } : {}),
       },
     ],
   };
@@ -160,7 +181,7 @@ export default async function UsedCarModelTrendsPage({ params }: Props) {
           중고차
         </Link>
         <ChevronRight className="w-3.5 h-3.5" />
-        <Link href={`/used-cars?brand=${model.brand.slug}`} className="hover:text-blue-600">
+        <Link href={`/used-cars/${model.brand.slug}`} className="hover:text-blue-600">
           {model.brand.nameKo}
         </Link>
         <ChevronRight className="w-3.5 h-3.5" />

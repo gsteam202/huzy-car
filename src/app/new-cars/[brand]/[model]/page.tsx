@@ -7,6 +7,7 @@ import AdBanner from "@/components/ads/ad-banner";
 import CarNaverReviews from "@/components/cars/CarNaverReviews";
 import { CarImage } from "@/components/cars/car-image";
 import { getOfficialAttribution } from "@/lib/official-car-images";
+import { DEFAULT_OG_IMAGE } from "@/lib/metadata";
 import {
   Car,
   Fuel,
@@ -60,13 +61,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title,
       description,
       url,
-      images: model.imageUrl ? [{ url: model.imageUrl, alt: `${model.brand.nameKo} ${model.nameKo}` }] : [],
+      siteName: "CAR HUZY",
+      locale: "ko_KR",
+      type: "website",
+      images: model.imageUrl ? [{ url: model.imageUrl, alt: `${model.brand.nameKo} ${model.nameKo}` }] : [DEFAULT_OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: model.imageUrl ? [model.imageUrl] : [],
+      images: model.imageUrl ? [model.imageUrl] : [DEFAULT_OG_IMAGE.url],
     },
   };
 }
@@ -138,7 +142,7 @@ export default async function CarDetailPage({ params }: Props) {
             "@type": "ListItem",
             position: 3,
             name: model.brand.nameKo,
-            item: `https://car.huzy.net/new-cars?brand=${model.brand.slug}`,
+            item: `https://car.huzy.net/new-cars/${model.brand.slug}`,
           },
           {
             "@type": "ListItem",
@@ -151,9 +155,11 @@ export default async function CarDetailPage({ params }: Props) {
       {
         "@type": "Car",
         name: `${model.brand.nameKo} ${model.nameKo}`,
-        image: model.imageUrl || undefined,
+        url: `https://car.huzy.net/new-cars/${model.brand.slug}/${model.slug}`,
+        image: model.imageUrl || "https://car.huzy.net/icon-512.png",
         brand: { "@type": "Brand", name: model.brand.nameKo },
         model: model.nameKo,
+        itemCondition: "https://schema.org/NewCondition",
         offers: {
           "@type": "AggregateOffer",
           priceCurrency: "KRW",
@@ -185,7 +191,7 @@ export default async function CarDetailPage({ params }: Props) {
           신차
         </Link>
         <ChevronRight className="w-3.5 h-3.5" />
-        <Link href={`/new-cars?brand=${model.brand.slug}`} className="hover:text-blue-600">
+        <Link href={`/new-cars/${model.brand.slug}`} className="hover:text-blue-600">
           {model.brand.nameKo}
         </Link>
         <ChevronRight className="w-3.5 h-3.5" />

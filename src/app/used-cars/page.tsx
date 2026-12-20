@@ -44,7 +44,30 @@ const loadCatalog = unstable_cache(async (where: any, page: number) => {
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
   const { brand, model, q, fuel, maxPrice, page: rawPage } = await searchParams;
   const page = catalogPage(rawPage); if (page === null) notFound();
-  return { title: `중고차 목록${page > 1 ? ' · ' + page + '페이지' : ''} | CAR HUZY`, alternates: { canonical: 'https://car.huzy.net' + catalogPageHref('/used-cars', page, { brand, model, q, fuel, maxPrice }) }, robots: { index: !(brand || model || q || fuel || maxPrice), follow: true } };
+  const filtered = Boolean(brand || model || q || fuel || maxPrice);
+  const canonical = 'https://car.huzy.net' + catalogPageHref('/used-cars', page, { brand, model, q, fuel, maxPrice });
+  const title = filtered
+    ? `중고차 매물 검색${page > 1 ? ' · ' + page + '페이지' : ''} | CAR HUZY`
+    : page > 1
+      ? `중고차 실거래 시세표 · ${page}페이지 | CAR HUZY`
+      : "중고차 실거래 시세표 & 감가율 분석 조회 | CAR HUZY";
+  return {
+    title,
+    description: filtered
+      ? "브랜드·모델·연료·가격 조건으로 CAR HUZY 중고차 실매물과 적정 시세를 검색해 보세요."
+      : "빅데이터 기반 연식별, 주행거리별 중고차 실거래 시세 및 감가율 분석, 침수/사고 이력 확인 팁.",
+    alternates: { canonical },
+    openGraph: {
+      title,
+      description: "실제 거래 데이터 기반 중고차 적정 시세와 잔존가치 감가율을 확인하세요.",
+      url: canonical,
+      siteName: "CAR HUZY",
+      locale: "ko_KR",
+      type: "website",
+      images: [{ url: "https://car.huzy.net/icon-512.png", width: 512, height: 512, alt: "CAR HUZY 로고" }],
+    },
+    robots: { index: !filtered, follow: true },
+  };
 }
 
 export default async function UsedCarsPage({ searchParams }: Props) {
@@ -72,8 +95,70 @@ export default async function UsedCarsPage({ searchParams }: Props) {
   const { total, listings } = await loadCatalog(where, page);
   if (page > Math.max(1, Math.ceil(total / 30))) notFound();
 
+  const pageUrl = `https://car.huzy.net/used-cars${page > 1 ? `?page=${page}` : ""}`;
+  const seenModels = new Set<string>();
+  const modelItems: { name: string; url: string }[] = [];
+  for (const listing of listings as Array<{
+    brand: { slug: string; nameKo: string };
+    model: { slug: string; nameKo: string };
+  }>) {
+    const key = `${listing.brand.slug}/${listing.model.slug}`;
+    if (seenModels.has(key)) continue;
+    seenModels.add(key);
+    modelItems.push({
+      name: `${listing.brand.nameKo} ${listing.model.nameKo} 중고차 시세`,
+      url: `https://car.huzy.net/used-cars/${key}`,
+    });
+    if (modelItems.length >= 20) break;
+  }
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "홈", item: "https://car.huzy.net" },
+          { "@type": "ListItem", position: 2, name: "중고차 시세", item: pageUrl },
+        ],
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": `${pageUrl}#webpage`,
+        name: "중고차 실거래 시세표 & 감가율 분석 조회",
+        url: pageUrl,
+        inLanguage: "ko-KR",
+        isPartOf: { "@id": "https://car.huzy.net/#website" },
+        breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: "https://car.huzy.net/icon-512.png",
+        },
+        ...(modelItems.length > 0
+          ? {
+              mainEntity: {
+                "@type": "ItemList",
+                name: "중고차 모델별 시세",
+                numberOfItems: total,
+                itemListElement: modelItems.map((item, index) => ({
+                  "@type": "ListItem",
+                  position: index + 1,
+                  name: item.name,
+                  url: item.url,
+                })),
+              },
+            }
+          : {}),
+      },
+    ],
+  };
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* Top Banner */}
       <AdBanner slot="page-top-slot" compact />
 
