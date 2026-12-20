@@ -59,30 +59,31 @@ export function HeroBudgetFinder() {
         </div>
 
         {/* Interactive Calculator Card */}
-        <div className="bg-white text-slate-900 rounded-3xl p-6 sm:p-8 shadow-2xl shadow-blue-950/50 border border-slate-100 max-w-4xl mx-auto">
+        <div className="bg-white text-slate-900 rounded-3xl p-5 sm:p-8 shadow-2xl shadow-blue-950/50 border border-slate-100 max-w-4xl mx-auto">
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {/* 1. Cash Available */}
               <div className="space-y-2">
-                <div className="flex items-center justify-between">
-                  <label className="text-xs font-bold text-slate-600 uppercase tracking-wider">
+                <div className="flex items-center justify-between gap-2">
+                  <label htmlFor="hero-budget-cash" className="text-xs font-bold text-slate-600 uppercase tracking-wider">
                     현재 보유 자금 (선납금)
                   </label>
-                  <span className="text-sm font-extrabold text-blue-600">
+                  <span className="text-sm font-extrabold text-blue-600 tabular-nums whitespace-nowrap">
                     {formatKoreanMoney(cashManwon * 10000)}
                   </span>
                 </div>
                 <div className="relative">
                   <input
+                    id="hero-budget-cash"
                     type="range"
                     min={0}
                     max={5000}
                     step={100}
                     value={cashManwon}
                     onChange={(e) => setCashManwon(Number(e.target.value))}
-                    className="w-full accent-blue-600 cursor-pointer"
+                    className="w-full min-h-[28px] accent-blue-600 cursor-pointer rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
                   />
-                  <div className="flex justify-between text-[11px] text-slate-400 font-medium mt-1">
+                  <div className="flex justify-between text-[11px] text-slate-400 font-medium mt-1 tabular-nums">
                     <span>0원</span>
                     <span>2,500만원</span>
                     <span>5,000만원+</span>
@@ -92,25 +93,26 @@ export function HeroBudgetFinder() {
 
               {/* 2. Monthly Budget */}
               <div className="space-y-2">
-                <div className="flex items-center justify-between">
-                  <label className="text-xs font-bold text-slate-600 uppercase tracking-wider">
+                <div className="flex items-center justify-between gap-2">
+                  <label htmlFor="hero-budget-monthly" className="text-xs font-bold text-slate-600 uppercase tracking-wider">
                     월 최대 납입 가능액
                   </label>
-                  <span className="text-sm font-extrabold text-blue-600">
+                  <span className="text-sm font-extrabold text-blue-600 tabular-nums whitespace-nowrap">
                     월 {formatKoreanMoney(monthlyManwon * 10000)}
                   </span>
                 </div>
                 <div className="relative">
                   <input
+                    id="hero-budget-monthly"
                     type="range"
                     min={10}
                     max={200}
                     step={5}
                     value={monthlyManwon}
                     onChange={(e) => setMonthlyManwon(Number(e.target.value))}
-                    className="w-full accent-blue-600 cursor-pointer"
+                    className="w-full min-h-[28px] accent-blue-600 cursor-pointer rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
                   />
-                  <div className="flex justify-between text-[11px] text-slate-400 font-medium mt-1">
+                  <div className="flex justify-between text-[11px] text-slate-400 font-medium mt-1 tabular-nums">
                     <span>월 10만</span>
                     <span>월 100만</span>
                     <span>월 200만원</span>
@@ -120,16 +122,17 @@ export function HeroBudgetFinder() {
 
               {/* 3. Installment Term & Car Type */}
               <div className="space-y-2 sm:col-span-2 lg:col-span-1">
-                <label className="text-xs font-bold text-slate-600 uppercase tracking-wider block">
+                <span className="text-xs font-bold text-slate-600 uppercase tracking-wider block">
                   할부 기간 & 조건
-                </label>
-                <div className="grid grid-cols-3 gap-1.5 p-1 bg-slate-100 rounded-xl">
+                </span>
+                <div role="group" aria-label="할부 기간 선택" className="grid grid-cols-3 gap-1.5 p-1 bg-slate-100 rounded-xl">
                   {[36, 48, 60].map((t) => (
                     <button
                       key={t}
                       type="button"
+                      aria-pressed={termMonths === t}
                       onClick={() => setTermMonths(t)}
-                      className={`py-1.5 text-xs font-bold rounded-lg transition-all ${
+                      className={`min-h-[40px] py-2 text-xs font-bold rounded-lg tabular-nums transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1 ${
                         termMonths === t
                           ? "bg-white text-blue-700 shadow-sm"
                           : "text-slate-600 hover:text-slate-900"
@@ -139,7 +142,7 @@ export function HeroBudgetFinder() {
                     </button>
                   ))}
                 </div>
-                <div className="grid grid-cols-3 gap-1.5 p-1 bg-slate-100 rounded-xl mt-1">
+                <div role="group" aria-label="차량 구분 선택" className="grid grid-cols-3 gap-1.5 p-1 bg-slate-100 rounded-xl mt-1">
                   {[
                     { key: "ALL", label: "신차+중고차" },
                     { key: "NEW", label: "신차만" },
@@ -148,8 +151,9 @@ export function HeroBudgetFinder() {
                     <button
                       key={c.key}
                       type="button"
+                      aria-pressed={carType === c.key}
                       onClick={() => setCarType(c.key as any)}
-                      className={`py-1.5 text-xs font-bold rounded-lg transition-all ${
+                      className={`min-h-[40px] py-2 px-1 text-xs font-bold rounded-lg transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1 ${
                         carType === c.key
                           ? "bg-blue-600 text-white shadow-sm"
                           : "text-slate-600 hover:text-slate-900"
@@ -164,15 +168,15 @@ export function HeroBudgetFinder() {
 
             {/* Estimated Purchasing Power Summary Bar */}
             <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4 bg-slate-50 p-4 rounded-2xl">
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3 w-full sm:w-auto">
                 <div className="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
-                  <TrendingUp className="w-5 h-5" />
+                  <TrendingUp className="w-5 h-5" aria-hidden="true" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <div className="text-xs text-slate-500 font-medium">취등록세·부대비용을 제외한</div>
                   <div className="text-base sm:text-lg font-black text-slate-900">
                     구매 가능 차량가 상한:{" "}
-                    <span className="text-blue-600">
+                    <span className="text-blue-600 tabular-nums whitespace-nowrap">
                       약 {formatKoreanMoney(limits.maxVehiclePrice)}
                     </span>
                   </div>
@@ -181,26 +185,26 @@ export function HeroBudgetFinder() {
 
               <button
                 type="submit"
-                className="w-full sm:w-auto px-6 py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-lg shadow-blue-600/30 hover:shadow-xl transition-all flex items-center justify-center gap-2 group shrink-0"
+                className="w-full sm:w-auto min-h-[48px] px-6 py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-lg shadow-blue-600/30 hover:shadow-xl transition-all flex items-center justify-center gap-2 group shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
               >
                 <span>내 예산 추천 차량 찾기</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
               </button>
             </div>
           </form>
 
           {/* Value Badges */}
-          <div className="mt-6 pt-4 border-t border-slate-100 grid grid-cols-3 gap-2 text-center text-xs text-slate-500 font-medium">
+          <div className="mt-6 pt-4 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-2 text-center text-xs text-slate-500 font-medium">
             <div className="flex items-center justify-center gap-1">
-              <ShieldCheck className="w-4 h-4 text-emerald-600" />
+              <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" aria-hidden="true" />
               <span>취등록세 7% 자동 차감</span>
             </div>
             <div className="flex items-center justify-center gap-1">
-              <Calculator className="w-4 h-4 text-blue-600" />
+              <Calculator className="w-4 h-4 text-blue-600 shrink-0" aria-hidden="true" />
               <span>원리금균등 역산 알고리즘</span>
             </div>
             <div className="flex items-center justify-center gap-1">
-              <Sparkles className="w-4 h-4 text-amber-500" />
+              <Sparkles className="w-4 h-4 text-amber-500 shrink-0" aria-hidden="true" />
               <span>맞춤형 가성비 랭킹</span>
             </div>
           </div>

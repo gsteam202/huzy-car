@@ -153,10 +153,10 @@ function BudgetCalculatorContent() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-6">
         <div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold mb-2">
-            <Sparkles className="w-3.5 h-3.5" />
+            <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
             <span>CAR HUZY 시그니처 엔진</span>
           </div>
-          <h1 className="text-3xl font-black text-slate-900 tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
             내 예산으로 구매 가능한 자동차 찾기
           </h1>
           <p className="text-sm text-slate-500 mt-1">
@@ -164,19 +164,21 @@ function BudgetCalculatorContent() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
+            type="button"
             onClick={handleShare}
-            className="px-4 py-2 bg-white border border-slate-200 hover:bg-slate-50 rounded-xl text-xs font-bold text-slate-700 flex items-center gap-1.5 shadow-sm transition-all"
+            className="min-h-[44px] px-4 py-2 bg-white border border-slate-200 hover:bg-slate-50 rounded-xl text-xs font-bold text-slate-700 flex items-center gap-1.5 shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
           >
-            <Share2 className="w-3.5 h-3.5" />
+            <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
             <span>{copied ? "URL 복사완료!" : "조건 공유"}</span>
           </button>
           <button
+            type="button"
             onClick={handleSaveResult}
-            className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm shadow-blue-500/20 transition-all"
+            className="min-h-[44px] px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm shadow-blue-500/20 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
           >
-            <Bookmark className="w-3.5 h-3.5" />
+            <Bookmark className="w-3.5 h-3.5" aria-hidden="true" />
             <span>{savedSuccess ? "저장 완료!" : "결과 저장"}</span>
           </button>
         </div>
@@ -185,88 +187,92 @@ function BudgetCalculatorContent() {
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
         {/* Left Filter & Input Sidebar */}
         <div className="lg:col-span-1 space-y-6">
-          <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
+          <div className="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
             <div className="flex items-center gap-2 font-bold text-slate-900 pb-3 border-b border-slate-100">
-              <Filter className="w-4 h-4 text-blue-600" />
+              <Filter className="w-4 h-4 text-blue-600" aria-hidden="true" />
               <span>예산 및 조건 설정</span>
             </div>
 
             {/* 1. Cash Available */}
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-600">
+              <label htmlFor="budget-cash-input" className="block text-xs font-bold text-slate-600">
                 현재 보유 현금:{" "}
-                <span className="text-blue-600">{formatKoreanMoney(cash)}</span>
+                <span className="text-blue-600 tabular-nums">{formatKoreanMoney(cash)}</span>
               </label>
               <input
+                id="budget-cash-input"
                 type="range"
                 min={0}
                 max={50000000}
                 step={1000000}
                 value={cash}
                 onChange={(e) => setCash(Number(e.target.value))}
-                className="w-full accent-blue-600"
+                className="w-full min-h-[28px] accent-blue-600 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
               />
             </div>
 
             {/* 2. Emergency Reserve */}
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-600">
+              <label htmlFor="budget-reserve-input" className="block text-xs font-bold text-slate-600">
                 유지할 비상자금:{" "}
-                <span className="text-slate-700">{formatKoreanMoney(reserveCash)}</span>
+                <span className="text-slate-700 tabular-nums">{formatKoreanMoney(reserveCash)}</span>
               </label>
               <input
+                id="budget-reserve-input"
                 type="range"
                 min={0}
                 max={20000000}
                 step={500000}
                 value={reserveCash}
                 onChange={(e) => setReserveCash(Number(e.target.value))}
-                className="w-full accent-slate-500"
+                className="w-full min-h-[28px] accent-slate-500 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
               />
             </div>
 
             {/* 3. Monthly Budget */}
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-600">
+              <label htmlFor="budget-monthly-input" className="block text-xs font-bold text-slate-600">
                 월 최대 납입금:{" "}
-                <span className="text-blue-600">{formatKoreanMoney(monthlyBudget)}</span>
+                <span className="text-blue-600 tabular-nums">{formatKoreanMoney(monthlyBudget)}</span>
               </label>
               <input
+                id="budget-monthly-input"
                 type="range"
                 min={100000}
                 max={2000000}
                 step={50000}
                 value={monthlyBudget}
                 onChange={(e) => setMonthlyBudget(Number(e.target.value))}
-                className="w-full accent-blue-600"
+                className="w-full min-h-[28px] accent-blue-600 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
               />
             </div>
 
             {/* 4. Term Months */}
-            <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-600">할부 기간</label>
-              <div className="grid grid-cols-3 gap-1">
+            <fieldset className="space-y-1.5">
+              <legend className="text-xs font-bold text-slate-600">할부 기간</legend>
+              <div className="grid grid-cols-3 gap-1.5">
                 {[24, 36, 48, 60, 72].map((t) => (
                   <button
                     key={t}
                     type="button"
+                    aria-pressed={termMonths === t}
                     onClick={() => setTermMonths(t)}
-                    className={`py-1.5 text-xs font-bold rounded-lg border ${
+                    className={`min-h-[40px] py-2 text-xs font-bold rounded-lg border tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1 ${
                       termMonths === t
                         ? "bg-blue-600 text-white border-blue-600"
-                        : "bg-white text-slate-600 border-slate-200"
+                        : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
                     }`}
                   >
                     {t}개월
                   </button>
                 ))}
               </div>
-            </div>
+            </fieldset>
 
             {/* 5. Car Type */}
-            <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-600">구분</label>
-              <div className="grid grid-cols-3 gap-1">
+            <fieldset className="space-y-1.5">
+              <legend className="text-xs font-bold text-slate-600">구분</legend>
+              <div className="grid grid-cols-3 gap-1.5">
                 {[
                   { key: "ALL", label: "전체" },
                   { key: "NEW", label: "신차만" },
@@ -275,22 +281,23 @@ function BudgetCalculatorContent() {
                   <button
                     key={c.key}
                     type="button"
+                    aria-pressed={carType === c.key}
                     onClick={() => setCarType(c.key as any)}
-                    className={`py-1.5 text-xs font-bold rounded-lg border ${
+                    className={`min-h-[40px] py-2 text-xs font-bold rounded-lg border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1 ${
                       carType === c.key
                         ? "bg-blue-600 text-white border-blue-600"
-                        : "bg-white text-slate-600 border-slate-200"
+                        : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
                     }`}
                   >
                     {c.label}
                   </button>
                 ))}
               </div>
-            </div>
+            </fieldset>
 
             {/* 6. Fuel Type */}
-            <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-600">선호 연료</label>
+            <fieldset className="space-y-1.5">
+              <legend className="text-xs font-bold text-slate-600">선호 연료</legend>
               <div className="grid grid-cols-2 gap-1.5">
                 {[
                   { key: "GASOLINE", label: "가솔린" },
@@ -303,6 +310,7 @@ function BudgetCalculatorContent() {
                     <button
                       key={f.key}
                       type="button"
+                      aria-pressed={selected}
                       onClick={() => {
                         if (selected) {
                           setFuelTypes(fuelTypes.filter((x) => x !== f.key));
@@ -310,10 +318,10 @@ function BudgetCalculatorContent() {
                           setFuelTypes([...fuelTypes, f.key]);
                         }
                       }}
-                      className={`py-1.5 px-2 text-xs font-bold rounded-lg border text-left ${
+                      className={`min-h-[40px] py-2 px-2.5 text-xs font-bold rounded-lg border text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1 ${
                         selected
                           ? "bg-blue-50 text-blue-700 border-blue-400"
-                          : "bg-white text-slate-600 border-slate-200"
+                          : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
                       }`}
                     >
                       {f.label}
@@ -321,7 +329,7 @@ function BudgetCalculatorContent() {
                   );
                 })}
               </div>
-            </div>
+            </fieldset>
           </div>
 
           {/* Budget Limits Calculation Card */}
@@ -331,21 +339,21 @@ function BudgetCalculatorContent() {
                 예산 계산 분석표
               </div>
               <div className="space-y-2 text-xs">
-                <div className="flex justify-between py-1 border-b border-white/10">
+                <div className="flex justify-between gap-2 py-1 border-b border-white/10">
                   <span className="text-slate-400">차량 가용 현금</span>
-                  <span className="font-bold">{formatKoreanMoney(limits.usableCash)}</span>
+                  <span className="font-bold tabular-nums">{formatKoreanMoney(limits.usableCash)}</span>
                 </div>
-                <div className="flex justify-between py-1 border-b border-white/10">
+                <div className="flex justify-between gap-2 py-1 border-b border-white/10">
                   <span className="text-slate-400">최대 대출 원금</span>
-                  <span className="font-bold">{formatKoreanMoney(limits.maxLoanPrincipal)}</span>
+                  <span className="font-bold tabular-nums">{formatKoreanMoney(limits.maxLoanPrincipal)}</span>
                 </div>
-                <div className="flex justify-between py-1 border-b border-white/10">
+                <div className="flex justify-between gap-2 py-1 border-b border-white/10">
                   <span className="text-slate-400">취등록세/부대비용 고려</span>
                   <span className="font-bold text-emerald-400">약 7% 자동 차감</span>
                 </div>
                 <div className="pt-2">
                   <div className="text-[11px] text-slate-400">구매 가능 차량 가격 상한</div>
-                  <div className="text-xl font-black text-blue-400">
+                  <div className="text-xl font-black text-blue-400 tabular-nums">
                     약 {formatKoreanMoney(limits.maxVehiclePrice)}
                   </div>
                 </div>
@@ -357,17 +365,21 @@ function BudgetCalculatorContent() {
         {/* Right Recommended Car Results */}
         <div className="lg:col-span-3 space-y-6">
           {/* Header Controls */}
-          <div className="bg-white p-4 rounded-2xl border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
+          <div className="bg-white p-4 rounded-2xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
             <div className="flex items-center gap-2">
               <span className="font-bold text-slate-900 text-sm">추천 차량</span>
-              <span className="px-2 py-0.5 text-xs font-extrabold bg-blue-100 text-blue-700 rounded-full">
+              <span className="px-2 py-0.5 text-xs font-extrabold bg-blue-100 text-blue-700 rounded-full tabular-nums">
                 {current?.status === "success" ? `${recommendations.length}대` : "—"}
               </span>
             </div>
 
-            <div className="flex items-center gap-2">
-              <span className="text-xs text-slate-400 font-medium">정렬:</span>
-              <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 w-full sm:w-auto">
+              <span id="budget-sort-label" className="text-xs text-slate-500 font-medium">정렬:</span>
+              <div
+                role="group"
+                aria-labelledby="budget-sort-label"
+                className="flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-xl"
+              >
                 {[
                   { key: "surplus", label: "예산 여유순" },
                   { key: "monthly", label: "월 납입금 낮은순" },
@@ -376,8 +388,9 @@ function BudgetCalculatorContent() {
                   <button
                     key={s.key}
                     type="button"
+                    aria-pressed={sortBy === s.key}
                     onClick={() => setSortBy(s.key as any)}
-                    className={`px-3 py-1 text-xs font-bold rounded-lg transition-colors ${
+                    className={`min-h-[40px] flex-1 sm:flex-initial px-2.5 sm:px-3 py-2 text-xs font-bold rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1 ${
                       sortBy === s.key
                         ? "bg-white text-slate-900 shadow-sm"
                         : "text-slate-700 hover:text-slate-900"
@@ -456,13 +469,13 @@ function BudgetCalculatorContent() {
                       </div>
 
                       {/* Content */}
-                      <div className="p-5 space-y-4">
+                      <div className="p-4 sm:p-5 space-y-4">
                         <div>
-                          <div className="flex items-center justify-between">
-                            <h3 className="font-extrabold text-lg text-slate-900">
+                          <div className="flex items-start justify-between gap-2">
+                            <h3 className="font-extrabold text-base sm:text-lg text-slate-900 min-w-0 break-keep">
                               {car.modelNameKo}
                             </h3>
-                            <span className="text-base font-black text-slate-900">
+                            <span className="text-sm sm:text-base font-black text-slate-900 tabular-nums whitespace-nowrap shrink-0">
                               {formatKoreanMoney(car.price)}
                             </span>
                           </div>
@@ -473,33 +486,33 @@ function BudgetCalculatorContent() {
 
                         {/* Recommendation Reason Callout */}
                         <div className="p-3 bg-blue-50/60 rounded-xl text-xs text-blue-900 font-medium leading-relaxed flex items-start gap-2">
-                          <Sparkles className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+                          <Sparkles className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" aria-hidden="true" />
                           <span>{car.recommendationReason}</span>
                         </div>
 
                         {/* Cost Grid */}
                         <div className="grid grid-cols-2 gap-2 text-xs bg-slate-50 p-3 rounded-xl border border-slate-100">
                           <div>
-                            <span className="text-slate-400">초기 필요 현금</span>
-                            <div className="font-bold text-slate-800">
+                            <span className="text-slate-500">초기 필요 현금</span>
+                            <div className="font-bold text-slate-800 tabular-nums">
                               {formatKoreanMoney(car.initialCashRequired)}
                             </div>
                           </div>
                           <div>
-                            <span className="text-slate-400">예상 월 할부금</span>
-                            <div className="font-extrabold text-blue-600 text-sm">
+                            <span className="text-slate-500">예상 월 할부금</span>
+                            <div className="font-extrabold text-blue-600 text-sm tabular-nums">
                               월 {formatKoreanMoney(car.monthlyPayment)}
                             </div>
                           </div>
                           <div className="pt-1 border-t border-slate-200/60">
-                            <span className="text-slate-400">총 구매비용</span>
-                            <div className="font-medium text-slate-700">
+                            <span className="text-slate-500">총 구매비용</span>
+                            <div className="font-medium text-slate-700 tabular-nums">
                               {formatKoreanMoney(car.totalAcquisitionCost)}
                             </div>
                           </div>
                           <div className="pt-1 border-t border-slate-200/60">
-                            <span className="text-slate-400">월 예산 대비 여유</span>
-                            <div className="font-bold text-emerald-600">
+                            <span className="text-slate-500">월 예산 대비 여유</span>
+                            <div className="font-bold text-emerald-600 tabular-nums">
                               +월 {formatKoreanMoney(car.budgetSurplusMonthly)}
                             </div>
                           </div>
@@ -508,20 +521,21 @@ function BudgetCalculatorContent() {
                     </div>
 
                     {/* Bottom Actions */}
-                    <div className="p-5 pt-0 flex items-center gap-2">
+                    <div className="p-4 sm:p-5 pt-0 flex items-center gap-2">
                       <Link
                         href={car.detailUrl}
-                        className="flex-1 py-2.5 bg-slate-900 hover:bg-blue-600 text-white rounded-xl text-center text-xs font-bold transition-colors flex items-center justify-center gap-1.5"
+                        className="flex-1 min-h-[44px] py-2.5 px-3 bg-slate-900 hover:bg-blue-600 text-white rounded-xl text-center text-xs font-bold transition-colors flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
                       >
                         <span>차량 상세 & 견적 보기</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
+                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                       </Link>
                       <Link
                         href={`/compare?car1=${encodeURIComponent(car.id)}`}
-                        className="p-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition-colors"
+                        aria-label={`${car.modelNameKo} 차량 비교하기`}
+                        className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
                         title="비교함에 추가"
                       >
-                        <Layers className="w-4 h-4" />
+                        <Layers className="w-4 h-4" aria-hidden="true" />
                       </Link>
                     </div>
                   </div>
@@ -533,11 +547,11 @@ function BudgetCalculatorContent() {
       </div>
 
       <section className="max-w-7xl mx-auto px-4 pb-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <Link href="/guide/installment-vs-lease" className="p-4 bg-white border border-slate-200 hover:border-indigo-400 rounded-2xl text-left transition-all group">
+        <Link href="/guide/installment-vs-lease" className="p-4 bg-white border border-slate-200 hover:border-indigo-400 rounded-2xl text-left transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">
           <div className="text-sm font-bold text-slate-800 group-hover:text-indigo-600">할부 vs 리스·장기렌트 가이드</div>
           <div className="text-xs text-slate-500 mt-0.5">추천 차종의 구매 방식별 총비용 비교</div>
         </Link>
-        <Link href="/guide/car-tax-table" className="p-4 bg-white border border-slate-200 hover:border-indigo-400 rounded-2xl text-left transition-all group">
+        <Link href="/guide/car-tax-table" className="p-4 bg-white border border-slate-200 hover:border-indigo-400 rounded-2xl text-left transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">
           <div className="text-sm font-bold text-slate-800 group-hover:text-indigo-600">자동차세·취등록세 가이드</div>
           <div className="text-xs text-slate-500 mt-0.5">차량 가격 외에 드는 세금까지 예산에 반영</div>
         </Link>

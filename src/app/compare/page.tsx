@@ -114,8 +114,8 @@ export default async function CarComparePage({ searchParams }: Props) {
       <AdBanner slot="page-top-slot" compact />
 
       <nav className="flex items-center gap-1.5 text-xs text-slate-500" aria-label="이동 경로">
-        <Link href="/" className="hover:text-slate-900">홈</Link>
-        <span>›</span>
+        <Link href="/" className="hover:text-slate-900 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">홈</Link>
+        <span aria-hidden="true">›</span>
         <span className="font-bold text-slate-900">차량 비교</span>
       </nav>
 
@@ -125,7 +125,7 @@ export default async function CarComparePage({ searchParams }: Props) {
           <Layers className="w-4 h-4" />
           <span>VEHICLE COMPARISON MATRIX</span>
         </div>
-        <h1 className="text-3xl font-black text-slate-900 tracking-tight">
+        <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
           자동차 1:1 제원 & 총비용 정밀 비교
         </h1>
         <p className="text-sm text-slate-500">
@@ -152,20 +152,28 @@ export default async function CarComparePage({ searchParams }: Props) {
 
       {/* Comparison Table with Mobile Horizontal Scroll */}
       <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-xs text-left min-w-[640px]">
+        <p className="md:hidden px-4 pt-3 pb-1 text-[11px] font-semibold text-slate-500">
+          좌우로 스크롤하여 전체 비교 항목을 확인하세요.
+        </p>
+        <div
+          className="overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500"
+          tabIndex={0}
+          role="region"
+          aria-label="차량 제원 및 총비용 비교표"
+        >
+          <table className="w-full text-xs text-left min-w-[600px]">
             {/* Table Header: Car Names & Images */}
             <thead>
               <tr className="border-b border-slate-200 bg-slate-50">
-                <th className="py-6 px-6 w-1/4 font-extrabold text-slate-600 uppercase tracking-wider">
+                <th scope="col" className="sticky left-0 z-20 bg-slate-50 py-5 px-3 sm:py-6 sm:px-6 w-[132px] sm:w-1/4 font-extrabold text-slate-600 uppercase tracking-wider border-r border-slate-200/80">
                   비교 항목
                 </th>
                 {selectedCars.map((car) => {
                   const baseTrim = car.generations[0]?.modelYears[0]?.trims[0];
                   return (
-                    <th key={car.id} className="py-6 px-6 w-1/4 align-top">
+                    <th key={car.id} scope="col" className="py-5 px-3 sm:py-6 sm:px-6 w-1/4 align-top">
                       <div className="space-y-3">
-                        <div className="h-32 bg-slate-100 rounded-xl overflow-hidden relative">
+                        <div className="h-28 sm:h-32 bg-slate-100 rounded-xl overflow-hidden relative">
                           <CarImage
                             src={car.imageUrl}
                             alt={car.nameKo}
@@ -177,7 +185,7 @@ export default async function CarComparePage({ searchParams }: Props) {
                           </span>
                         </div>
                         <div>
-                          <h3 className="font-black text-base text-slate-900">{car.nameKo}</h3>
+                          <h3 className="font-black text-sm sm:text-base text-slate-900">{car.nameKo}</h3>
                           <p className="text-[11px] text-slate-400">{car.vehicleType}</p>
                         </div>
                       </div>
@@ -190,9 +198,9 @@ export default async function CarComparePage({ searchParams }: Props) {
             <tbody className="divide-y divide-slate-100 text-slate-700">
               {/* 1. Price */}
               <tr className="bg-blue-50/30">
-                <td className="py-4 px-6 font-bold text-slate-900">신차 판매 가격</td>
+                <th scope="row" className="sticky left-0 z-10 bg-blue-50/95 backdrop-blur-xs py-4 px-3 sm:px-6 font-bold text-slate-900 border-r border-slate-200/60">신차 판매 가격</th>
                 {selectedCars.map((car) => (
-                  <td key={car.id} className="py-4 px-6 font-black text-base text-slate-900">
+                  <td key={car.id} className="py-4 px-3 sm:px-6 font-black text-sm sm:text-base text-slate-900 tabular-nums whitespace-nowrap">
                     {formatKoreanMoney(car.minPrice)} ~
                   </td>
                 ))}
@@ -200,12 +208,12 @@ export default async function CarComparePage({ searchParams }: Props) {
 
               {/* 2. Monthly Installment (48m, 20% down) */}
               <tr>
-                <td className="py-4 px-6 font-bold text-slate-900">
+                <th scope="row" className="sticky left-0 z-10 bg-white py-4 px-3 sm:px-6 font-bold text-slate-900 border-r border-slate-200/60">
                   예상 월 납입금 (48개월)
                   <span className="block text-[10px] font-normal text-slate-400">
                     선납금 20%, 연 5.5% 기준
                   </span>
-                </td>
+                </th>
                 {selectedCars.map((car) => {
                   const finance = calculateInstallment({
                     vehiclePrice: car.minPrice,
@@ -215,7 +223,7 @@ export default async function CarComparePage({ searchParams }: Props) {
                     skipComparisons: true,
                   });
                   return (
-                    <td key={car.id} className="py-4 px-6 font-black text-blue-600 text-sm">
+                    <td key={car.id} className="py-4 px-3 sm:px-6 font-black text-blue-600 text-sm tabular-nums whitespace-nowrap">
                       월 {formatKoreanMoney(finance.monthlyPayment)}
                     </td>
                   );
@@ -224,13 +232,13 @@ export default async function CarComparePage({ searchParams }: Props) {
 
               {/* 3. Fuel & Displacement */}
               <tr>
-                <td className="py-4 px-6 font-bold text-slate-900">연료 / 배기량</td>
+                <th scope="row" className="sticky left-0 z-10 bg-white py-4 px-3 sm:px-6 font-bold text-slate-900 border-r border-slate-200/60">연료 / 배기량</th>
                 {selectedCars.map((car) => {
                   const trim = car.generations[0]?.modelYears[0]?.trims[0];
                   return (
-                    <td key={car.id} className="py-4 px-6 font-semibold">
+                    <td key={car.id} className="py-4 px-3 sm:px-6 font-semibold tabular-nums">
                       {trim?.fuelType || "가솔린"} (
-                      {trim?.engineDisplacement ? `${trim.engineDisplacement}cc` : "전기모터"})
+                      {trim?.engineDisplacement ? `${trim.engineDisplacement.toLocaleString()} cc` : "전기모터"})
                     </td>
                   );
                 })}
@@ -238,11 +246,11 @@ export default async function CarComparePage({ searchParams }: Props) {
 
               {/* 4. Combined Fuel Efficiency */}
               <tr>
-                <td className="py-4 px-6 font-bold text-slate-900">복합 연비</td>
+                <th scope="row" className="sticky left-0 z-10 bg-white py-4 px-3 sm:px-6 font-bold text-slate-900 border-r border-slate-200/60">복합 연비</th>
                 {selectedCars.map((car) => {
                   const trim = car.generations[0]?.modelYears[0]?.trims[0];
                   return (
-                    <td key={car.id} className="py-4 px-6 font-bold text-slate-800">
+                    <td key={car.id} className="py-4 px-3 sm:px-6 font-bold text-slate-800 tabular-nums whitespace-nowrap">
                       {trim?.fuelEfficiencyCombined
                         ? `${trim.fuelEfficiencyCombined} km/L`
                         : trim?.electricEfficiencyCombined
@@ -255,16 +263,16 @@ export default async function CarComparePage({ searchParams }: Props) {
 
               {/* 5. Dimensions */}
               <tr>
-                <td className="py-4 px-6 font-bold text-slate-900">
+                <th scope="row" className="sticky left-0 z-10 bg-white py-4 px-3 sm:px-6 font-bold text-slate-900 border-r border-slate-200/60">
                   전장 × 전폭 × 전고
                   <span className="block text-[10px] font-normal text-slate-400">mm 단위</span>
-                </td>
+                </th>
                 {selectedCars.map((car) => {
                   const spec = car.generations[0]?.modelYears[0]?.trims[0]?.specs;
                   return (
-                    <td key={car.id} className="py-4 px-6">
+                    <td key={car.id} className="py-4 px-3 sm:px-6 tabular-nums whitespace-nowrap">
                       {spec?.lengthMm && spec?.widthMm && spec?.heightMm
-                        ? `${spec.lengthMm} × ${spec.widthMm} × ${spec.heightMm}`
+                        ? `${spec.lengthMm.toLocaleString()} × ${spec.widthMm.toLocaleString()} × ${spec.heightMm.toLocaleString()} mm`
                         : "제원 정보 준비중"}
                     </td>
                   );
@@ -273,11 +281,11 @@ export default async function CarComparePage({ searchParams }: Props) {
 
               {/* 6. Seating Capacity */}
               <tr>
-                <td className="py-4 px-6 font-bold text-slate-900">승차 정원</td>
+                <th scope="row" className="sticky left-0 z-10 bg-white py-4 px-3 sm:px-6 font-bold text-slate-900 border-r border-slate-200/60">승차 정원</th>
                 {selectedCars.map((car) => {
                   const trim = car.generations[0]?.modelYears[0]?.trims[0];
                   return (
-                    <td key={car.id} className="py-4 px-6 font-bold">
+                    <td key={car.id} className="py-4 px-3 sm:px-6 font-bold tabular-nums whitespace-nowrap">
                       {trim?.seatingCapacity || 5}인승
                     </td>
                   );
@@ -286,12 +294,12 @@ export default async function CarComparePage({ searchParams }: Props) {
 
               {/* 7. Estimated Monthly Maintenance */}
               <tr>
-                <td className="py-4 px-6 font-bold text-slate-900">
+                <th scope="row" className="sticky left-0 z-10 bg-white py-4 px-3 sm:px-6 font-bold text-slate-900 border-r border-slate-200/60">
                   월 예상 유지비
                   <span className="block text-[10px] font-normal text-slate-400">
                     유류비 + 자동차세 + 보험료
                   </span>
-                </td>
+                </th>
                 {selectedCars.map((car) => {
                   const trim = car.generations[0]?.modelYears[0]?.trims[0];
                   const maint = estimateMonthlyMaintenance(
@@ -300,7 +308,7 @@ export default async function CarComparePage({ searchParams }: Props) {
                     trim?.fuelEfficiencyCombined || 12.0
                   );
                   return (
-                    <td key={car.id} className="py-4 px-6 font-bold text-emerald-700">
+                    <td key={car.id} className="py-4 px-3 sm:px-6 font-bold text-emerald-700 tabular-nums whitespace-nowrap">
                       월 {formatKoreanMoney(maint)}
                     </td>
                   );
@@ -309,16 +317,16 @@ export default async function CarComparePage({ searchParams }: Props) {
 
               {/* 8. 3-Year Depreciation Rate */}
               <tr>
-                <td className="py-4 px-6 font-bold text-slate-900">
+                <th scope="row" className="sticky left-0 z-10 bg-white py-4 px-3 sm:px-6 font-bold text-slate-900 border-r border-slate-200/60">
                   중고차 평균 감가율
                   <span className="block text-[10px] font-normal text-slate-400">
                     출고 2~3년차 평균
                   </span>
-                </td>
+                </th>
                 {selectedCars.map((car) => {
                   const stat = car.marketStats[0];
                   return (
-                    <td key={car.id} className="py-4 px-6 font-extrabold text-amber-600">
+                    <td key={car.id} className="py-4 px-3 sm:px-6 font-extrabold text-amber-600 tabular-nums whitespace-nowrap">
                       {stat ? `-${stat.depreciationRate}% 감가` : "표본 수집중"}
                     </td>
                   );
@@ -327,20 +335,20 @@ export default async function CarComparePage({ searchParams }: Props) {
 
               {/* Actions Row */}
               <tr className="bg-slate-50/50">
-                <td className="py-6 px-6 font-bold text-slate-900">상세 확인</td>
+                <th scope="row" className="sticky left-0 z-10 bg-slate-50 py-5 px-3 sm:py-6 sm:px-6 font-bold text-slate-900 border-r border-slate-200/60">상세 확인</th>
                 {selectedCars.map((car) => (
-                  <td key={car.id} className="py-6 px-6">
-                    <div className="flex flex-col gap-2 items-start">
+                  <td key={car.id} className="py-5 px-3 sm:py-6 sm:px-6">
+                    <div className="flex flex-col gap-1.5 items-start">
                       <Link
                         href={`/new-cars/${car.brand.slug}/${car.slug}`}
-                        className="px-4 py-2.5 bg-slate-900 hover:bg-blue-600 text-white font-bold rounded-xl text-xs transition-colors inline-flex items-center gap-1.5"
+                        className="min-h-[44px] px-4 py-2.5 bg-slate-900 hover:bg-blue-600 text-white font-bold rounded-xl text-xs transition-colors inline-flex items-center gap-1.5 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
                       >
                         <span>가격표 & 트림</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
+                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                       </Link>
                       <Link
                         href={`/new-cars/${car.brand.slug}`}
-                        className="text-[11px] font-bold text-blue-600 hover:underline"
+                        className="min-h-[40px] px-1 inline-flex items-center text-xs font-bold text-blue-600 hover:underline rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 whitespace-nowrap"
                       >
                         {car.brand.nameKo} 전 모델 보기 →
                       </Link>
@@ -354,16 +362,16 @@ export default async function CarComparePage({ searchParams }: Props) {
       </div>
 
       {/* Internal links to hubs and calculators */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 space-y-3">
+      <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-3">
         <h2 className="text-base font-bold text-slate-900">비교 전 확인하면 좋은 가격표·계산기</h2>
-        <div className="flex flex-wrap gap-2.5 text-xs font-bold">
-          <Link href="/new-cars" className="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-blue-50 hover:text-blue-700">신차 가격표 전체</Link>
-          <Link href="/used-cars" className="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-blue-50 hover:text-blue-700">중고차 실거래 시세</Link>
-          <Link href="/calculator/installment" className="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-blue-50 hover:text-blue-700">할부 월 납입금 계산</Link>
-          <Link href="/calculator/tax" className="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-blue-50 hover:text-blue-700">취등록세·자동차세 계산</Link>
-          <Link href="/calculator/budget" className="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-blue-50 hover:text-blue-700">예산별 추천 차종</Link>
-          <Link href="/lookup" className="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-blue-50 hover:text-blue-700">내 차 시세 조회</Link>
-          <Link href="/guide" className="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-blue-50 hover:text-blue-700">자동차 구매 가이드</Link>
+        <div className="flex flex-wrap gap-2 text-xs font-bold">
+          <Link href="/new-cars" className="min-h-[40px] inline-flex items-center px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">신차 가격표 전체</Link>
+          <Link href="/used-cars" className="min-h-[40px] inline-flex items-center px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">중고차 실거래 시세</Link>
+          <Link href="/calculator/installment" className="min-h-[40px] inline-flex items-center px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">할부 월 납입금 계산</Link>
+          <Link href="/calculator/tax" className="min-h-[40px] inline-flex items-center px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">취등록세·자동차세 계산</Link>
+          <Link href="/calculator/budget" className="min-h-[40px] inline-flex items-center px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">예산별 추천 차종</Link>
+          <Link href="/lookup" className="min-h-[40px] inline-flex items-center px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">내 차 시세 조회</Link>
+          <Link href="/guide" className="min-h-[40px] inline-flex items-center px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">자동차 구매 가이드</Link>
         </div>
       </section>
 
