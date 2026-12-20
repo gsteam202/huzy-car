@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       select: { slug: true },
     });
     if (brand) {
-      permanentRedirect(`/new-cars?brand=${brand.slug}`);
+      permanentRedirect(`/new-cars/${brand.slug}`);
     }
     permanentRedirect("/new-cars");
   }
@@ -117,7 +117,7 @@ export default async function CarDetailPage({ params }: Props) {
       select: { slug: true },
     });
     if (brand) {
-      permanentRedirect(`/new-cars?brand=${brand.slug}`);
+      permanentRedirect(`/new-cars/${brand.slug}`);
     }
     permanentRedirect("/new-cars");
   }

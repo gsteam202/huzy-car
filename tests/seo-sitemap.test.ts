@@ -65,6 +65,14 @@ describe("SEO & Sitemap & Favicon Verification", () => {
     assert.ok(urls.includes("https://car.huzy.net"), "Must include home");
     assert.ok(urls.includes("https://car.huzy.net/new-cars"), "Must include new-cars");
     assert.ok(urls.includes("https://car.huzy.net/used-cars"), "Must include used-cars");
+    assert.ok(
+      urls.some((u) => /^https:\/\/car\.huzy\.net\/new-cars\/[^/]+$/.test(u)),
+      "Must include indexable brand new-car hubs",
+    );
+    assert.ok(
+      urls.some((u) => /^https:\/\/car\.huzy\.net\/used-cars\/[^/]+$/.test(u)),
+      "Must include indexable brand used-car hubs",
+    );
     assert.ok(urls.includes("https://car.huzy.net/calculator/budget"), "Must include budget calculator");
     assert.ok(urls.includes("https://car.huzy.net/compare"), "Must include compare");
     assert.ok(urls.includes("https://car.huzy.net/community"), "Must include community");
@@ -72,6 +80,8 @@ describe("SEO & Sitemap & Favicon Verification", () => {
     // Verify core calculator routes and exclusion of query-parameter filter variants
     assert.ok(urls.includes("https://car.huzy.net/calculator/tax"), "Must include tax calculator");
     assert.ok(urls.includes("https://car.huzy.net/calculator/installment"), "Must include installment calculator");
+    assert.ok(urls.includes("https://car.huzy.net/guide"), "Must include car buying guides hub");
+    assert.ok(urls.includes("https://car.huzy.net/guide/ev-subsidy"), "Must include EV subsidy guide");
     assert.ok(urls.every((u) => !u.includes("?")), "Sitemap must exclude query-parameterized filter URLs");
 
     // Verify each entry has valid properties

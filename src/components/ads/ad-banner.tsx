@@ -105,14 +105,16 @@ const GoogleUnit = memo(function GoogleUnit({
         pushed.current = true;
         reportAdRequest({ slot, placement, format: configuration.format }, measurement.current);
       } catch (error) {
+        if (/All 'ins' elements in the DOM.*already have ads/i.test(String(error))) { pushed.current = true; return; }
         if (
-          /availableWidth\s*=\s*0|No slot size|All 'ins' elements in the DOM/i.test(
+          /availableWidth\s*=\s*0|No slot size/i.test(
             error instanceof Error ? error.message : String(error)
           ) &&
           ++attempts < maxAttempts
         ) {
           timer = setTimeout(push, 200);
         } else {
+          pushed.current = true;
           statusCallback.current("failed");
         }
       }
@@ -190,16 +192,14 @@ function AdSlotContent({
   const isDefaultTopSlot =
     slot === "page-top-slot" || slot === "car_lookup_top_banner" || compact;
   const desktopFormat: AdFormat =
-    format && !(isDefaultBottomSlot && format === "auto")
+    format && format !== "autorelaxed" && !(isDefaultBottomSlot && format === "auto")
       ? format
-      : isDefaultBottomSlot
-        ? "autorelaxed"
-        : isDefaultTopSlot
-          ? "horizontal"
-          : "auto";
-  const baseSlotId = SLOTS[slot] || (/^\d{10}$/.test(slot) ? slot : "1689592358");
-  const multiplexSlotId =
-    process.env.NEXT_PUBLIC_ADSENSE_MULTIPLEX_SLOT || "9026464463";
+      : isDefaultTopSlot
+        ? "horizontal"
+        : "auto";
+  const baseSlotId = SLOTS[slot] || (/^\d{10}$/.test(slot) && slot !== "9026464463" ? slot : "1689592358");
+  const bottomSlotId =
+    process.env.NEXT_PUBLIC_ADSENSE_BOTTOM_SLOT || "4672697540";
 
   const [configuration, setConfiguration] = useState<Configuration | null>(null);
   const isInitialInView = Boolean(
@@ -220,10 +220,20 @@ function AdSlotContent({
     subscribeNoop,
     () => {
       if (typeof window === "undefined") return false;
-      return (
-        ["localhost", "127.0.0.1"].includes(window.location.hostname) &&
-        process.env.NEXT_PUBLIC_ADSENSE_FORCE_LIVE !== "true"
-      );
+      const h = window.location.hostname.toLowerCase();
+      const disallowed =
+        h === "localhost" ||
+        h === "127.0.0.1" ||
+        h.endsWith(".localhost") ||
+        h.endsWith(".local") ||
+        /^\d{1,3}(?:\.\d{1,3}){3}$/.test(h) ||
+        h.includes(":") ||
+        h.startsWith("cdn-") ||
+        h.startsWith("cdn.") ||
+        h.includes(".cdn.") ||
+        h.startsWith("err.") ||
+        h === "err.huzy.net";
+      return disallowed && process.env.NEXT_PUBLIC_ADSENSE_FORCE_LIVE !== "true";
     },
     () => false
   );
@@ -232,10 +242,9 @@ function AdSlotContent({
     const node = ref.current;
     if (!node || local) return;
 
-    // Mobile slots initialize once at usable width, without waiting for scroll.
+    // Top-of-page slots initialize immediately; below-fold mobile and desktop slots wait for viewport intersection.
     let near =
       isInitialInView ||
-      window.matchMedia("(max-width:1024px)").matches ||
       !("IntersectionObserver" in window);
 
     const fallback = near ? setTimeout(() => setInView(true), 0) : undefined;
@@ -328,7 +337,7 @@ function AdSlotContent({
     : desktopFormat === "horizontal";
   const activeFormat = configuration?.format ?? desktopFormat;
   const resolvedSlotId =
-    activeFormat === "autorelaxed" ? multiplexSlotId : baseSlotId;
+    isDefaultBottomSlot || format === "autorelaxed" || slot === "9026464463" ? bottomSlotId : baseSlotId;
   const desktopMinHeight =
     activeFormat === "autorelaxed" ? 280 : activeFormat === "auto" ? 250 : mobileHeight;
 

@@ -106,7 +106,7 @@ export default async function UsedCarsPage({ searchParams }: Props) {
         {brands.map((b) => (
           <Link
             key={b.slug}
-            href={`/used-cars?brand=${b.slug}`}
+            href={`/used-cars/${b.slug}`}
             className={`px-4 py-2 rounded-xl text-xs font-bold shrink-0 transition-all ${
               brand === b.slug
                 ? "bg-amber-500 text-white shadow-sm shadow-amber-500/20"
@@ -122,7 +122,7 @@ export default async function UsedCarsPage({ searchParams }: Props) {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
         {listings.map((u, idx) => (
           <Fragment key={u.id}>
-            {idx === 5 && listings.length >= 8 && (
+            {(idx === 5 || (idx > 5 && (idx - 5) % 12 === 0)) && listings.length - idx > 3 && (
               <div className="col-span-1 sm:col-span-2 lg:col-span-3 xl:col-span-4 py-2">
                 <AdBanner slot="content-mid-slot" />
               </div>

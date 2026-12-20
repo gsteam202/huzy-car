@@ -25,44 +25,47 @@ interface Props {
 
 export default async function CarComparePage({ searchParams }: Props) {
   const { car1, car2, car3 } = await searchParams;
+  const requestedKeys = [car1, car2, car3].filter((v): v is string => Boolean(v && v.trim()));
 
-  const allModels = await prisma.carModel.findMany({
-    include: {
-      brand: true,
-      generations: {
-        where: { isCurrent: true },
-        take: 1,
-        include: {
-          modelYears: {
-            take: 1,
-            include: {
-              trims: {
-                take: 1,
-                orderBy: { price: "asc" },
-                include: { specs: true },
-              },
+  const includeSpec = {
+    brand: true,
+    generations: {
+      where: { isCurrent: true },
+      take: 1,
+      include: {
+        modelYears: {
+          take: 1,
+          include: {
+            trims: {
+              take: 1,
+              orderBy: { price: "asc" as const },
+              omit: { standardFeaturesJson: true as const },
+              include: { specs: true },
             },
           },
         },
       },
-      marketStats: {
-        orderBy: { year: "desc" },
-        take: 1,
-      },
     },
+    marketStats: {
+      orderBy: { year: "desc" as const },
+      take: 1,
+    },
+  };
+
+  const candidateModels = await prisma.carModel.findMany({
+    where: requestedKeys.length > 0
+      ? { OR: [{ id: { in: requestedKeys } }, { slug: { in: requestedKeys } }] }
+      : undefined,
+    include: includeSpec,
     orderBy: { viewCount: "desc" },
+    take: requestedKeys.length > 0 ? Math.max(3, requestedKeys.length * 2) : 3,
   });
 
-  // Default comparison if none selected
-  const defaultSelection = [
-    car1 || allModels[0]?.id,
-    car2 || allModels[1]?.id,
-    car3 || allModels[2]?.id,
-  ].filter(Boolean);
-
-  const selectedCars = defaultSelection.map((id) => {
-    return allModels.find((m) => m.id === id || m.slug === id);
-  }).filter(Boolean) as (typeof allModels[0])[];
+  const selectedCars = (requestedKeys.length > 0
+    ? requestedKeys
+        .map((key) => candidateModels.find((m) => m.id === key || m.slug === key))
+        .filter((m): m is typeof candidateModels[0] => Boolean(m))
+    : candidateModels.slice(0, 3));
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">

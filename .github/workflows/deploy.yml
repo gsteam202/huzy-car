@@ -1,0 +1,66 @@
+name: Deploy Huzy Car
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-huzy-car-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy Huzy Car on Shushu
+    runs-on: [self-hosted, Linux, ARM64, shushu]
+    timeout-minutes: 30
+    env:
+      PATH: /storage/toolchains/current/bin:/usr/local/bin:/usr/bin:/bin
+      PROJECT_DIR: /storage/apps/huzy-car
+      GLOBAL_DEPLOY_LOCK: /storage/ci/build.lock
+      DEPLOY_SERVICE_NAME: huzy-car-app.service
+      APP_PORT: 5470
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Preflight Check
+        run: |
+          /storage/toolchains/current/bin/node --version
+          pnpm --version
+          command -v rsync
+          command -v flock
+          test -x /usr/bin/systemctl
+          test -s "$PROJECT_DIR/.env"
+
+      - name: Sync project files
+        run: |
+          rsync -a --no-owner --no-group --delete \
+            --exclude .git \
+            --exclude .deployed-revision \
+            --exclude '.env*' \
+            --exclude '**/.env*' \
+            --exclude node_modules \
+            --exclude .next \
+            "$GITHUB_WORKSPACE/" "$PROJECT_DIR/"
+
+      - name: Deploy
+        working-directory: /storage/apps/huzy-car
+        run: |
+          chmod +x ./deploy.sh
+          ./deploy.sh
+      - name: Verify and record deployed revision
+        run: |
+          systemctl is-active --quiet "$DEPLOY_SERVICE_NAME"
+          curl --fail --silent --show-error --retry 5 --retry-connrefused --max-time 15 -o /dev/null "http://127.0.0.1:$APP_PORT/"
+          revision_file=$(mktemp "$PROJECT_DIR/.deployed-revision.XXXXXX")
+          printf '%s\n' "$GITHUB_SHA" > "$revision_file"
+          mv -f "$revision_file" "$PROJECT_DIR/.deployed-revision"

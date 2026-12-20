@@ -36,7 +36,7 @@ function createPrismaClient(): PrismaClient {
     connectionLimit: Number(process.env.DB_CONNECTION_LIMIT || 5),
     connectTimeout: 5000,
     idleTimeout: Number(process.env.DB_IDLE_TIMEOUT_SECONDS || 60),
-    minimumIdle: Number(process.env.DB_MINIMUM_IDLE || 0),
+    minimumIdle: Number(process.env.DB_MINIMUM_IDLE || 1),
   });
 
   return new PrismaClient({

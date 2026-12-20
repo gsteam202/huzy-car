@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 import Link from "next/link";
+import type { Metadata } from "next";
 import { prisma } from "@/lib/db";
 import { formatKoreanMoney } from "@/lib/finance";
 import { Car, Fuel, Zap, Leaf, Filter, ChevronRight } from "lucide-react";
@@ -7,6 +8,15 @@ import AdBanner from "@/components/ads/ad-banner";
 import { CarImage } from "@/components/cars/car-image";
 
 export const revalidate = 60;
+
+export const metadata: Metadata = {
+  title: "2026 대한민국 신차 가격표 · 브랜드별 트림 및 최저가 비교 | CAR HUZY",
+  description:
+    "현대, 기아, 제네시스, 르노, KGM, 테슬라, BMW, 벤츠 등 국내외 신차 공식 가격표, 트림별 가격과 예상 할부 월 납입금을 비교하세요.",
+  alternates: {
+    canonical: "https://car.huzy.net/new-cars",
+  },
+};
 
 interface Props {
   searchParams: Promise<{
@@ -88,7 +98,7 @@ export default async function NewCarsPage({ searchParams }: Props) {
         {brands.map((b) => (
           <Link
             key={b.slug}
-            href={`/new-cars?brand=${b.slug}`}
+            href={`/new-cars/${b.slug}`}
             className={`px-4 py-2 rounded-xl text-xs font-bold shrink-0 transition-all ${
               brand === b.slug
                 ? "bg-blue-600 text-white shadow-sm shadow-blue-500/20"
@@ -132,7 +142,7 @@ export default async function NewCarsPage({ searchParams }: Props) {
 
           return (
             <Fragment key={m.id}>
-              {idx === 5 && models.length >= 8 && (
+              {(idx === 5 || (idx > 5 && (idx - 5) % 12 === 0)) && models.length - idx > 3 && (
                 <div className="col-span-1 sm:col-span-2 lg:col-span-3 py-2">
                   <AdBanner slot="content-mid-slot" />
                 </div>

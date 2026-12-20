@@ -71,8 +71,23 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/calculator/tax" className="hover:text-white transition-colors">
+                  취등록세·자동차세 계산기
+                </Link>
+              </li>
+              <li>
                 <Link href="/calculator/installment" className="hover:text-white transition-colors">
                   원리금균등 할부 계산기
+                </Link>
+              </li>
+              <li>
+                <Link href="/guide" className="hover:text-white transition-colors">
+                  자동차 구매·세금 가이드
+                </Link>
+              </li>
+              <li>
+                <Link href="/guide/ev-subsidy" className="hover:text-white transition-colors">
+                  2026 전기차 보조금 정리
                 </Link>
               </li>
               <li>
@@ -102,6 +117,26 @@ export function Footer() {
           </div>
         </div>
 
+        <nav aria-label="HUZY Family Sites" className="pt-6 pb-6 border-t border-slate-800 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-400">
+          <span className="font-bold text-slate-200">HUZY Family:</span>
+          <a href="https://huzy.net" target="_blank" rel="noopener noreferrer" className="hover:text-white">Huzy Portal</a>
+          <a href="https://land.huzy.net" target="_blank" rel="noopener noreferrer" className="hover:text-white">HUZY LAND</a>
+          <a href="https://care.huzy.net" target="_blank" rel="noopener noreferrer" className="hover:text-white">Huzy Care</a>
+          <a href="https://medimap.huzy.net" target="_blank" rel="noopener noreferrer" className="hover:text-white">MediMap</a>
+          <a href="https://kidsmap.huzy.net" target="_blank" rel="noopener noreferrer" className="hover:text-white">KidsMap</a>
+          <a href="https://pet.huzy.net" target="_blank" rel="noopener noreferrer" className="hover:text-white">PetJari</a>
+          <a href="https://foodmap.huzy.net" target="_blank" rel="noopener noreferrer" className="hover:text-white">FoodMap</a>
+          <a href="https://dayoffly.huzy.net" target="_blank" rel="noopener noreferrer" className="hover:text-white">Dayoffly</a>
+          <a href="https://terrapulse.huzy.net" target="_blank" rel="noopener noreferrer" className="hover:text-white">TerraPulse</a>
+          <a href="https://tour.huzy.net" target="_blank" rel="noopener noreferrer" className="hover:text-white">Huzy Tour</a>
+          <a href="https://saju.huzy.net" target="_blank" rel="noopener noreferrer" className="hover:text-white">Huzy Saju</a>
+          <a href="https://yori.huzy.net" target="_blank" rel="noopener noreferrer" className="hover:text-white">요리나라</a>
+          <a href="https://tools.huzy.net" target="_blank" rel="noopener noreferrer" className="hover:text-white">Huzy Tools</a>
+          <a href="https://star.huzy.net" target="_blank" rel="noopener noreferrer" className="hover:text-white">StarCraft HUZY</a>
+          <a href="https://wowndde.huzy.net" target="_blank" rel="noopener noreferrer" className="hover:text-white">와우내또이</a>
+          <a href="https://adm.huzy.net" target="_blank" rel="noopener noreferrer" className="hover:text-white">HUZY AD</a>
+          <a href="https://chat.huzy.net" target="_blank" rel="noopener noreferrer" className="hover:text-white">Huzy Chat</a>
+        </nav>
         <div className="pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
           <p>© {currentYear} CAR HUZY (car.huzy.net). All rights reserved.</p>
           <div className="flex items-center gap-6">

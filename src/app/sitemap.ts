@@ -1,5 +1,8 @@
 import { MetadataRoute } from "next";
 import { prisma } from "@/lib/db";
+import { CAR_GUIDES } from "@/lib/car-guides";
+
+export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://car.huzy.net";
@@ -13,6 +16,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/calculator/budget`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/calculator/tax`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/calculator/installment`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
+    { url: `${baseUrl}/guide`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
+    ...CAR_GUIDES.map((g) => ({
+      url: `${baseUrl}/guide/${g.slug}`,
+      lastModified: new Date(g.updatedAt),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
     { url: `${baseUrl}/compare`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
     { url: `${baseUrl}/lookup`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
     { url: `${baseUrl}/community`, lastModified: now, changeFrequency: "hourly", priority: 0.8 },
@@ -33,6 +43,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         select: { id: true, updatedAt: true },
       }),
     ]);
+
+    const brands = await prisma.carBrand.findMany({
+      where: { isActive: true },
+      select: { slug: true, updatedAt: true },
+    });
+
+    const brandNewRoutes: MetadataRoute.Sitemap = brands.map((b) => ({
+      url: `${baseUrl}/new-cars/${b.slug}`,
+      lastModified: b.updatedAt || now,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    }));
+
+    const brandUsedRoutes: MetadataRoute.Sitemap = brands.map((b) => ({
+      url: `${baseUrl}/used-cars/${b.slug}`,
+      lastModified: b.updatedAt || now,
+      changeFrequency: "daily",
+      priority: 0.9,
+    }));
 
     const modelNewRoutes: MetadataRoute.Sitemap = models.map((m) => ({
       url: `${baseUrl}/new-cars/${m.brand.slug}/${m.slug}`,
@@ -57,6 +86,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     return [
       ...staticRoutes,
+      ...brandNewRoutes,
+      ...brandUsedRoutes,
       ...modelNewRoutes,
       ...modelUsedRoutes,
       ...postRoutes,

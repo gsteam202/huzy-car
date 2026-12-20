@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useTransition, Suspense } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { formatKoreanMoney } from "@/lib/finance";
@@ -25,7 +25,6 @@ import {
 
 function BudgetCalculatorContent() {
   const searchParams = useSearchParams();
-  const [isPending, startTransition] = useTransition();
 
   // Inputs
   const [cash, setCash] = useState<number>(
@@ -51,45 +50,48 @@ function BudgetCalculatorContent() {
   const [vehicleTypes, setVehicleTypes] = useState<string[]>([]);
   const [sortBy, setSortBy] = useState<"surplus" | "monthly" | "totalCost">("surplus");
 
-  // Output
-  const [recommendations, setRecommendations] = useState<BudgetRecommendationItem[]>([]);
-  const [limits, setLimits] = useState<any>(null);
+  type Limits = { usableCash: number; maxLoanPrincipal: number; maxVehiclePrice: number };
+  type Result = { key: string; status: "success"; items: BudgetRecommendationItem[]; limits: Limits | null }
+    | { key: string; status: "error" };
+  const [result, setResult] = useState<Result | null>(null);
+  const [retry, setRetry] = useState(0);
   const [savedSuccess, setSavedSuccess] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  // Fetch recommendations
-  const fetchRecommendations = () => {
-    startTransition(async () => {
+  const requestBody = JSON.stringify({
+    cashAvailable: cash, reserveCash, tradeInValue, monthlyBudget,
+    annualRatePct, termMonths, carType,
+    fuelTypes: fuelTypes.length > 0 ? fuelTypes : undefined,
+    vehicleTypes: vehicleTypes.length > 0 ? vehicleTypes : undefined,
+  });
+  const requestKey = retry + ":" + requestBody;
+  useEffect(() => {
+    const request = new AbortController();
+    void (async () => {
       try {
-        const res = await fetch("/api/budget/recommend", {
+        const response = await fetch("/api/budget/recommend", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            cashAvailable: cash,
-            reserveCash,
-            tradeInValue,
-            monthlyBudget,
-            annualRatePct,
-            termMonths,
-            carType,
-            fuelTypes: fuelTypes.length > 0 ? fuelTypes : undefined,
-            vehicleTypes: vehicleTypes.length > 0 ? vehicleTypes : undefined,
-          }),
+          body: requestBody,
+          signal: request.signal,
         });
-        const data = await res.json();
-        if (data.success) {
-          setRecommendations(data.data.items);
-          setLimits(data.data.limits);
+        const data = await response.json();
+        if (!response.ok || !data?.success || !Array.isArray(data.data?.items)) {
+          throw new Error("Recommendation request failed");
         }
-      } catch (e) {
-        console.error("Failed to fetch recommendations:", e);
+        if (!request.signal.aborted) {
+          setResult({ key: requestKey, status: "success", items: data.data.items, limits: data.data.limits ?? null });
+        }
+      } catch {
+        if (!request.signal.aborted) setResult({ key: requestKey, status: "error" });
       }
-    });
-  };
+    })();
+    return () => request.abort();
+  }, [requestBody, requestKey]);
 
-  useEffect(() => {
-    fetchRecommendations();
-  }, [cash, reserveCash, tradeInValue, monthlyBudget, termMonths, annualRatePct, carType, fuelTypes, vehicleTypes]);
+  const current = result?.key === requestKey ? result : null;
+  const recommendations = current?.status === "success" ? current.items : [];
+  const limits = current?.status === "success" ? current.limits : null;
 
   // Sort recommendations
   const sortedItems = [...recommendations].sort((a, b) => {
@@ -359,7 +361,7 @@ function BudgetCalculatorContent() {
             <div className="flex items-center gap-2">
               <span className="font-bold text-slate-900 text-sm">추천 차량</span>
               <span className="px-2 py-0.5 text-xs font-extrabold bg-blue-100 text-blue-700 rounded-full">
-                {recommendations.length}대
+                {current?.status === "success" ? `${recommendations.length}대` : "—"}
               </span>
             </div>
 
@@ -378,7 +380,7 @@ function BudgetCalculatorContent() {
                     className={`px-3 py-1 text-xs font-bold rounded-lg transition-colors ${
                       sortBy === s.key
                         ? "bg-white text-slate-900 shadow-sm"
-                        : "text-slate-500 hover:text-slate-900"
+                        : "text-slate-700 hover:text-slate-900"
                     }`}
                   >
                     {s.label}
@@ -392,7 +394,17 @@ function BudgetCalculatorContent() {
           <AdBanner slot="content-mid-slot" />
 
           {/* Results List */}
-          {sortedItems.length === 0 ? (
+          {!current ? (
+            <p role="status" className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-700">
+              추천 차량을 불러오는 중입니다.
+            </p>
+          ) : current.status === "error" ? (
+            <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-8 text-center">
+              <p role="status" className="text-sm text-slate-700">추천 차량을 불러오지 못했습니다.</p>
+              <button type="button" className="rounded-lg bg-blue-700 px-4 py-2 text-sm font-bold text-white hover:bg-blue-800"
+                onClick={() => setRetry(value => value + 1)}>다시 시도</button>
+            </div>
+          ) : sortedItems.length === 0 ? (
             <div className="bg-white p-12 rounded-2xl border border-slate-200 text-center space-y-3">
               <div className="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
                 <Car className="w-6 h-6" />
