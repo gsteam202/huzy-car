@@ -7,6 +7,11 @@ import { Car, Fuel, Zap, Leaf, Filter, ChevronRight } from "lucide-react";
 import AdBanner from "@/components/ads/ad-banner";
 import { CarImage } from "@/components/cars/car-image";
 import { DEFAULT_OG_IMAGE } from "@/lib/metadata";
+import {
+  buildBreadcrumbListJsonLd,
+  buildCollectionPageJsonLd,
+  buildItemListJsonLd,
+} from "@/lib/seo-jsonld";
 
 export const revalidate = 60;
 
@@ -80,41 +85,25 @@ export default async function NewCarsPage({ searchParams }: Props) {
   });
 
   const pageUrl = "https://car.huzy.net/new-cars";
+  const brandItems = brands.map((b) => ({
+    name: `${b.nameKo} 신차 가격표`,
+    url: `https://car.huzy.net/new-cars/${b.slug}`,
+  }));
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${pageUrl}#breadcrumb`,
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "홈", item: "https://car.huzy.net" },
-          { "@type": "ListItem", position: 2, name: "신차 가격표", item: pageUrl },
+      buildBreadcrumbListJsonLd(
+        [
+          { name: "홈", url: "https://car.huzy.net" },
+          { name: "신차 가격표", url: pageUrl },
         ],
-      },
-      {
-        "@type": "CollectionPage",
-        "@id": `${pageUrl}#webpage`,
-        name: "2026 대한민국 신차 가격표 · 브랜드별 트림 및 최저가 비교",
+        `${pageUrl}#breadcrumb`,
+      ),
+      buildCollectionPageJsonLd({
         url: pageUrl,
-        inLanguage: "ko-KR",
-        isPartOf: { "@id": "https://car.huzy.net/#website" },
-        breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
-        primaryImageOfPage: {
-          "@type": "ImageObject",
-          url: "https://car.huzy.net/icon-512.png",
-        },
-        mainEntity: {
-          "@type": "ItemList",
-          name: "브랜드별 신차 가격표",
-          numberOfItems: brands.length,
-          itemListElement: brands.slice(0, 40).map((b, index) => ({
-            "@type": "ListItem",
-            position: index + 1,
-            name: `${b.nameKo} 신차 가격표`,
-            url: `https://car.huzy.net/new-cars/${b.slug}`,
-          })),
-        },
-      },
+        name: "2026 대한민국 신차 가격표 · 브랜드별 트림 및 최저가 비교",
+        mainEntity: buildItemListJsonLd("브랜드별 신차 가격표", brandItems),
+      }),
     ],
   };
 
@@ -126,6 +115,12 @@ export default async function NewCarsPage({ searchParams }: Props) {
       />
       {/* Top Banner */}
       <AdBanner slot="page-top-slot" compact />
+
+      <nav className="flex items-center gap-1.5 text-xs text-slate-500" aria-label="이동 경로">
+        <Link href="/" className="hover:text-slate-900">홈</Link>
+        <span>›</span>
+        <span className="font-bold text-slate-900">신차 가격표</span>
+      </nav>
 
       {/* Header */}
       <div className="border-b border-slate-200 pb-6 space-y-2">
@@ -258,6 +253,19 @@ export default async function NewCarsPage({ searchParams }: Props) {
         );
       })}
       </div>
+
+      {/* Internal links to calculators and sibling hubs */}
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 space-y-3">
+        <h2 className="text-base font-bold text-slate-900">신차 구매 전 꼭 확인하는 계산기·가이드</h2>
+        <div className="flex flex-wrap gap-2.5 text-xs font-bold">
+          <Link href="/used-cars" className="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-blue-50 hover:text-blue-700">중고차 실거래 시세</Link>
+          <Link href="/calculator/tax" className="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-blue-50 hover:text-blue-700">취등록세·자동차세 계산</Link>
+          <Link href="/calculator/installment" className="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-blue-50 hover:text-blue-700">월 할부금 계산</Link>
+          <Link href="/calculator/budget" className="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-blue-50 hover:text-blue-700">예산별 추천 차종</Link>
+          <Link href="/compare" className="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-blue-50 hover:text-blue-700">모델 나란히 비교</Link>
+          <Link href="/guide" className="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-blue-50 hover:text-blue-700">자동차 구매 가이드</Link>
+        </div>
+      </section>
 
       {/* Bottom Ad Banner */}
       <AdBanner slot="content-bottom-slot" />
