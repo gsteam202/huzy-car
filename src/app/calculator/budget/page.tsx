@@ -530,7 +530,7 @@ function BudgetCalculatorContent() {
                         <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                       </Link>
                       <Link
-                        href={`/compare?car1=${encodeURIComponent(car.id)}`}
+                        href={`/compare?car1=${encodeURIComponent(car.modelSlug)}`}
                         aria-label={`${car.modelNameKo} 차량 비교하기`}
                         className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
                         title="비교함에 추가"
