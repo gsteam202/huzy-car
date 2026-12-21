@@ -46,6 +46,10 @@ function BudgetCalculatorContent() {
   const [carType, setCarType] = useState<"ALL" | "NEW" | "USED">(
     (searchParams.get("carType") as any) || "ALL"
   );
+  const initialBrand = searchParams.get("brand")?.trim() || "";
+  const [preferredBrands, setPreferredBrands] = useState<string[]>(
+    initialBrand ? [initialBrand] : []
+  );
   const [fuelTypes, setFuelTypes] = useState<string[]>([]);
   const [vehicleTypes, setVehicleTypes] = useState<string[]>([]);
   const [sortBy, setSortBy] = useState<"surplus" | "monthly" | "totalCost">("surplus");
@@ -61,6 +65,7 @@ function BudgetCalculatorContent() {
   const requestBody = JSON.stringify({
     cashAvailable: cash, reserveCash, tradeInValue, monthlyBudget,
     annualRatePct, termMonths, carType,
+    preferredBrands: preferredBrands.length > 0 ? preferredBrands : undefined,
     fuelTypes: fuelTypes.length > 0 ? fuelTypes : undefined,
     vehicleTypes: vehicleTypes.length > 0 ? vehicleTypes : undefined,
   });
@@ -121,6 +126,7 @@ function BudgetCalculatorContent() {
           annualRatePct,
           termMonths,
           carType,
+          preferredBrands: preferredBrands.length > 0 ? preferredBrands : undefined,
           saveSearch: true,
         }),
       });
@@ -366,11 +372,22 @@ function BudgetCalculatorContent() {
         <div className="lg:col-span-3 space-y-6">
           {/* Header Controls */}
           <div className="bg-white p-4 rounded-2xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="font-bold text-slate-900 text-sm">추천 차량</span>
               <span className="px-2 py-0.5 text-xs font-extrabold bg-blue-100 text-blue-700 rounded-full tabular-nums">
                 {current?.status === "success" ? `${recommendations.length}대` : "—"}
               </span>
+              {preferredBrands.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setPreferredBrands([])}
+                  aria-label={`브랜드 필터(${preferredBrands.join(", ")}) 해제`}
+                  className="inline-flex min-h-[44px] items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 rounded-xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1"
+                >
+                  <span>브랜드: {preferredBrands.join(", ")}</span>
+                  <span aria-hidden="true">×</span>
+                </button>
+              )}
             </div>
 
             <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 w-full sm:w-auto">
