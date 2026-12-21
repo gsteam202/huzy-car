@@ -22,7 +22,7 @@ interface TrendPoint {
 export function PriceTrendChart({ data }: { data: TrendPoint[] }) {
   if (!data || data.length === 0) {
     return (
-      <div className="h-64 flex items-center justify-center text-xs text-slate-400">
+      <div className="h-64 min-h-[256px] flex items-center justify-center text-xs text-slate-400">
         시세 추이 데이터가 충분하지 않습니다.
       </div>
     );
@@ -32,7 +32,7 @@ export function PriceTrendChart({ data }: { data: TrendPoint[] }) {
   const sorted = [...data].reverse();
 
   return (
-    <div className="w-full h-72">
+    <div className="w-full h-72 min-h-[288px]">
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={sorted} margin={{ top: 10, right: 20, left: 0, bottom: 0 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />

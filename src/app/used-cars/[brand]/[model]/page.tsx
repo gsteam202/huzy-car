@@ -168,7 +168,7 @@ export default async function UsedCarModelTrendsPage({ params }: Props) {
       <AdBanner slot="page-top-slot" compact />
 
       {/* Breadcrumb */}
-      <nav className="flex items-center gap-2 text-xs text-slate-500">
+      <nav className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
         <Link href="/" className="hover:text-blue-600">
           홈
         </Link>
@@ -185,14 +185,21 @@ export default async function UsedCarModelTrendsPage({ params }: Props) {
       </nav>
 
       {/* Header Info */}
-      <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
-        <div className="flex items-center gap-5">
-          <div className="w-20 h-20 bg-slate-100 rounded-2xl overflow-hidden shrink-0">
-            <CarImage src={model.imageUrl} alt={model.nameKo} modelSlug={model.slug} />
+      <div className="bg-white p-5 sm:p-8 rounded-3xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="flex items-center gap-4 sm:gap-5 min-w-0">
+          <div className="w-20 h-20 aspect-square bg-slate-100 rounded-2xl overflow-hidden shrink-0">
+            <CarImage
+              src={model.imageUrl}
+              alt={model.nameKo}
+              modelSlug={model.slug}
+              priority
+              width={160}
+              height={160}
+            />
           </div>
-          <div>
+          <div className="min-w-0">
             <div className="text-xs font-bold text-amber-600">{model.brand.nameKo}</div>
-            <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+            <h1 className="text-xl sm:text-3xl font-black text-slate-900 tracking-tight break-keep">
               {model.nameKo} 중고차 시세 & 감가율 분석
             </h1>
             <p className="text-xs text-slate-400 mt-1">
@@ -201,16 +208,16 @@ export default async function UsedCarModelTrendsPage({ params }: Props) {
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
           <Link
             href={`/new-cars/${model.brand.slug}/${model.slug}`}
-            className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs transition-colors"
+            className="inline-flex min-h-[44px] items-center justify-center px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
           >
             신차 가격표 보기
           </Link>
           <Link
             href={`/calculator/budget?brand=${model.brand.slug}&carType=USED`}
-            className="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-xs shadow-sm transition-colors"
+            className="inline-flex min-h-[44px] items-center justify-center px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-xs shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
           >
             내 예산으로 조회
           </Link>
@@ -236,7 +243,9 @@ export default async function UsedCarModelTrendsPage({ params }: Props) {
             </span>
           </div>
 
-          <PriceTrendChart data={chartData} />
+          <div className="min-h-[288px]">
+            <PriceTrendChart data={chartData} />
+          </div>
 
           <div className="p-3 bg-slate-50 rounded-xl text-[11px] text-slate-500 flex items-center gap-1.5 border border-slate-100">
             <Info className="w-3.5 h-3.5 text-slate-400 shrink-0" />
@@ -311,7 +320,7 @@ export default async function UsedCarModelTrendsPage({ params }: Props) {
                 </div>
                 <Link
                   href={`/calculator/installment?price=${u.price}`}
-                  className="px-3 py-1.5 bg-slate-100 hover:bg-blue-50 hover:text-blue-600 text-slate-700 text-xs font-bold rounded-lg transition-colors"
+                  className="inline-flex min-h-[44px] items-center justify-center px-3.5 py-2 bg-slate-100 hover:bg-blue-50 hover:text-blue-600 text-slate-700 text-xs font-bold rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                 >
                   견적계산
                 </Link>
@@ -321,32 +330,41 @@ export default async function UsedCarModelTrendsPage({ params }: Props) {
         </div>
       </div>
 
-      {/* Finance & Tax Calculators Hub */}
-      <section className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-4">
-        <div className="flex items-center justify-between gap-2">
-          <h2 className="text-lg font-black text-slate-900">
-            {model.nameKo} 중고차 할부·이전비 바로 계산하기
-          </h2>
+      {/* Next-Step Finance & Competitor Recirculation */}
+      <section
+        id="next-step-recirculation"
+        aria-label={`${model.nameKo} 다음 단계 금융 계산 및 경쟁 모델 비교`}
+        className="bg-white p-5 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-4"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-lg font-black text-slate-900">
+              {model.nameKo} 다음 단계: 예산·할부·경쟁 모델 비교
+            </h2>
+            <p className="text-xs text-slate-500 mt-0.5">
+              중고차 구매 예산 점검부터 할부·이전비 계산, 동급 모델 비교까지 바로 이어가세요.
+            </p>
+          </div>
           <Link
             href="/calculator"
-            className="text-xs font-bold text-blue-600 hover:underline"
+            className="inline-flex min-h-[44px] items-center px-3 text-xs font-bold text-blue-600 hover:underline rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
           >
             통합 계산기 →
           </Link>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {[
+            { href: `/calculator/budget?brand=${model.brand.slug}&carType=USED`, title: "내 예산으로 중고차 진단", desc: "보유 현금·월 납입 한도 기준 추천" },
             { href: `/calculator/installment?price=${model.usedCars[0]?.price || model.minPrice}`, title: "중고차 할부 월납 계산", desc: "금리·기간별 총 이자 비교" },
             { href: `/calculator/tax?price=${model.usedCars[0]?.price || model.minPrice}`, title: "중고차 취등록세·이전비", desc: "7% 취득세·공채 비용 확인" },
-            { href: `/new-cars/${model.brand.slug}/${model.slug}`, title: "신차 출고가와 비교", desc: "동일 모델 신차 제원·할부 비교" },
-            { href: "/compare", title: "다른 모델 시세 비교", desc: "동급 차종 감가율·유지비 비교" },
+            { href: `/compare?car1=${encodeURIComponent(model.slug)}`, title: `${model.nameKo} 경쟁 모델 비교`, desc: "동급 차종 감가율·유지비 비교" },
             { href: `/new-cars/${model.brand.slug}`, title: `${model.brand.nameKo} 신차 가격표`, desc: "브랜드 전 모델 신차 라인업" },
             { href: `/used-cars/${model.brand.slug}`, title: `${model.brand.nameKo} 중고차 시세 전체`, desc: "브랜드 모델별 감가율·매물" },
           ].map((tool) => (
             <Link
               key={tool.href}
               href={tool.href}
-              className="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 hover:border-amber-400 hover:bg-white transition-all block"
+              className="min-w-0 min-h-[44px] p-4 rounded-2xl border border-slate-200 bg-slate-50/70 hover:border-amber-400 hover:bg-white transition-all flex flex-col justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
             >
               <div className="font-bold text-sm text-slate-900">{tool.title}</div>
               <div className="text-xs text-slate-500 mt-1">{tool.desc}</div>
@@ -355,7 +373,18 @@ export default async function UsedCarModelTrendsPage({ params }: Props) {
         </div>
       </section>
 
-      <RelatedModelsSection current={{ id: model.id, brandId: model.brandId, vehicleType: model.vehicleType, minPrice: model.minPrice, nameKo: model.nameKo }} kind="used-cars" />
+      <RelatedModelsSection
+        current={{
+          id: model.id,
+          slug: model.slug,
+          brandId: model.brandId,
+          brandSlug: model.brand.slug,
+          vehicleType: model.vehicleType,
+          minPrice: model.minPrice,
+          nameKo: model.nameKo,
+        }}
+        kind="used-cars"
+      />
 
       {/* Bottom Ad Banner */}
       <AdBanner slot="content-bottom-slot" />

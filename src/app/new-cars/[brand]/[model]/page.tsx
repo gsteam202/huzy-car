@@ -180,7 +180,7 @@ export default async function CarDetailPage({ params }: Props) {
       <AdBanner slot="page-top-slot" compact />
 
       {/* Breadcrumb */}
-      <nav className="flex items-center gap-2 text-xs text-slate-500">
+      <nav className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
         <Link href="/" className="hover:text-blue-600">
           홈
         </Link>
@@ -199,13 +199,15 @@ export default async function CarDetailPage({ params }: Props) {
       {/* Main Showcase Header */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white p-6 sm:p-10 rounded-3xl border border-slate-200 shadow-sm">
         {/* Left Image (7 cols) */}
-        <div className="lg:col-span-7 relative h-72 sm:h-96 bg-slate-100 rounded-2xl overflow-hidden">
+        <div className="lg:col-span-7 relative w-full aspect-[16/9] min-h-[200px] sm:aspect-auto sm:h-96 bg-slate-100 rounded-2xl overflow-hidden">
           <CarImage
             src={model.imageUrl}
             alt={model.nameKo}
             modelSlug={model.slug}
             showOfficialBadge
             priority
+            width={1200}
+            height={675}
           />
           <span className="absolute top-4 left-4 px-3 py-1 bg-blue-600 text-white text-xs font-bold rounded-lg shadow-sm z-10">
             {model.brand.nameKo}
@@ -266,17 +268,17 @@ export default async function CarDetailPage({ params }: Props) {
             </div>
           )}
 
-          <div className="flex gap-3 pt-2">
+          <div className="flex flex-col sm:flex-row gap-3 pt-2">
             <Link
               href={`/calculator/installment?price=${model.minPrice}`}
-              className="flex-1 py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-center text-sm shadow-lg shadow-blue-500/20 transition-all flex items-center justify-center gap-2"
+              className="flex-1 min-h-[44px] py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-center text-sm shadow-lg shadow-blue-500/20 transition-all flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
             >
               <span>할부 견적 계산</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
-              href={`/compare?car1=${encodeURIComponent(model.id)}`}
-              className="px-4 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-sm transition-colors flex items-center justify-center gap-1.5"
+              href={`/compare?car1=${encodeURIComponent(model.slug)}`}
+              className="min-h-[44px] px-4 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-sm transition-colors flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
             >
               <Layers className="w-4 h-4" />
               <span>비교하기</span>
@@ -296,7 +298,7 @@ export default async function CarDetailPage({ params }: Props) {
           </p>
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto min-h-[160px]">
           <table className="w-full text-xs text-left">
             <thead className="bg-slate-50 text-slate-700 font-bold border-b border-slate-200">
               <tr>
@@ -382,7 +384,7 @@ export default async function CarDetailPage({ params }: Props) {
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 min-h-[112px]">
           {model.marketStats.map((stat) => (
             <div
               key={stat.id}
@@ -402,32 +404,41 @@ export default async function CarDetailPage({ params }: Props) {
 
       <CarNaverReviews modelName={carDisplayName(model.brand.nameKo, model.nameKo)} />
 
-      {/* Finance & Tax Calculators Hub */}
-      <section className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-4">
-        <div className="flex items-center justify-between gap-2">
-          <h2 className="text-lg font-black text-slate-900">
-            {model.nameKo} 할부·취등록세·유지비 바로 계산하기
-          </h2>
+      {/* Next-Step Finance & Competitor Recirculation */}
+      <section
+        id="next-step-recirculation"
+        aria-label={`${model.nameKo} 다음 단계 금융 계산 및 경쟁 모델 비교`}
+        className="bg-white p-5 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-4"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-lg font-black text-slate-900">
+              {model.nameKo} 다음 단계: 예산·할부·경쟁 모델 비교
+            </h2>
+            <p className="text-xs text-slate-500 mt-0.5">
+              실구매 예산 점검부터 할부·세금 계산, 동급 모델 비교까지 한 번에 이어가세요.
+            </p>
+          </div>
           <Link
             href="/calculator"
-            className="text-xs font-bold text-blue-600 hover:underline"
+            className="inline-flex min-h-[44px] items-center px-3 text-xs font-bold text-blue-600 hover:underline rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
           >
             통합 계산기 →
           </Link>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {[
-            { href: `/calculator/installment?price=${model.minPrice}`, title: "월 할부 납입금 계산", desc: "선수금·금리·기간별 월납액" },
-            { href: `/calculator/tax?price=${model.minPrice}`, title: "취등록세·자동차세", desc: "감면·공채 비용 미리 계산" },
-            { href: "/calculator/budget", title: "연봉별 구매 예산 진단", desc: "내 소득 대비 적정 차량 가격" },
-            { href: "/compare", title: "경쟁 모델 비교", desc: "동급 모델 가격·연비 나란히 보기" },
+            { href: "/calculator/budget", title: "연봉·현금별 구매 예산 진단", desc: "내 소득 대비 적정 차량 가격 확인" },
+            { href: `/calculator/installment?price=${model.minPrice}`, title: "월 할부 납입금 계산", desc: "선수금·금리·기간별 월납액 시뮬레이션" },
+            { href: `/calculator/tax?price=${model.minPrice}`, title: "취등록세·자동차세 계산", desc: "감면·공채 포함 실구매 총비용 점검" },
+            { href: `/compare?car1=${encodeURIComponent(model.slug)}`, title: `${model.nameKo} 경쟁 모델 비교`, desc: "동급 모델 가격·연비·유지비 나란히 보기" },
             { href: `/new-cars/${model.brand.slug}`, title: `${model.brand.nameKo} 전 모델 라인업`, desc: "같은 브랜드 신차 가격표 모아보기" },
-            { href: `/used-cars/${model.brand.slug}`, title: `${model.brand.nameKo} 중고차 시세`, desc: "브랜드별 감가율·실매물 시세" },
+            { href: `/used-cars/${model.brand.slug}`, title: `${model.brand.nameKo} 중고차 시세`, desc: "브랜드별 감가율·실매물 시세 비교" },
           ].map((tool) => (
             <Link
               key={tool.href}
               href={tool.href}
-              className="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 hover:border-blue-400 hover:bg-white transition-all block"
+              className="min-w-0 min-h-[44px] p-4 rounded-2xl border border-slate-200 bg-slate-50/70 hover:border-blue-400 hover:bg-white transition-all flex flex-col justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
             >
               <div className="font-bold text-sm text-slate-900">{tool.title}</div>
               <div className="text-xs text-slate-500 mt-1">{tool.desc}</div>
@@ -436,7 +447,18 @@ export default async function CarDetailPage({ params }: Props) {
         </div>
       </section>
 
-      <RelatedModelsSection current={{ id: model.id, brandId: model.brandId, vehicleType: model.vehicleType, minPrice: model.minPrice, nameKo: model.nameKo }} kind="new-cars" />
+      <RelatedModelsSection
+        current={{
+          id: model.id,
+          slug: model.slug,
+          brandId: model.brandId,
+          brandSlug: model.brand.slug,
+          vehicleType: model.vehicleType,
+          minPrice: model.minPrice,
+          nameKo: model.nameKo,
+        }}
+        kind="new-cars"
+      />
 
       {/* Bottom Ad Banner */}
       <AdBanner slot="content-bottom-slot" />

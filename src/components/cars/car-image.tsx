@@ -11,6 +11,8 @@ interface CarImageProps {
   className?: string;
   showOfficialBadge?: boolean;
   priority?: boolean;
+  width?: number;
+  height?: number;
 }
 
 export function CarImage({
@@ -20,6 +22,8 @@ export function CarImage({
   className = "w-full h-full object-contain p-2",
   showOfficialBadge = false,
   priority = false,
+  width = 800,
+  height = 450,
 }: CarImageProps) {
   // Determine initial image url: passed src or official manufacturer image
   const officialSrc = modelSlug ? getOfficialCarImage(modelSlug) : undefined;
@@ -50,8 +54,12 @@ export function CarImage({
       <img
         src={currentSrc}
         alt={alt}
+        width={width}
+        height={height}
         className={`${className} transition-transform duration-300 group-hover:scale-105`}
         loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : "auto"}
+        decoding={priority ? "sync" : "async"}
         referrerPolicy="no-referrer"
         onError={handleError}
       />
