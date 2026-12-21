@@ -15,24 +15,31 @@ import {
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: "2026 대한민국 신차 가격표 · 브랜드별 트림 및 최저가 비교 | CAR HUZY",
-  description:
-    "현대, 기아, 제네시스, 르노, KGM, 테슬라, BMW, 벤츠 등 국내외 신차 공식 가격표, 트림별 가격과 예상 할부 월 납입금을 비교하세요.",
-  alternates: {
-    canonical: "https://car.huzy.net/new-cars",
-  },
-  openGraph: {
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+  const params = await searchParams;
+  const hasQueryParams = Object.keys(params ?? {}).length > 0;
+  return {
     title: "2026 대한민국 신차 가격표 · 브랜드별 트림 및 최저가 비교 | CAR HUZY",
     description:
       "현대, 기아, 제네시스, 르노, KGM, 테슬라, BMW, 벤츠 등 국내외 신차 공식 가격표, 트림별 가격과 예상 할부 월 납입금을 비교하세요.",
-    url: "https://car.huzy.net/new-cars",
-    siteName: "CAR HUZY",
-    locale: "ko_KR",
-    type: "website",
-    images: [DEFAULT_OG_IMAGE],
-  },
-};
+    alternates: {
+      canonical: "https://car.huzy.net/new-cars",
+    },
+    robots: hasQueryParams
+      ? { index: false, follow: true }
+      : { index: true, follow: true },
+    openGraph: {
+      title: "2026 대한민국 신차 가격표 · 브랜드별 트림 및 최저가 비교 | CAR HUZY",
+      description:
+        "현대, 기아, 제네시스, 르노, KGM, 테슬라, BMW, 벤츠 등 국내외 신차 공식 가격표, 트림별 가격과 예상 할부 월 납입금을 비교하세요.",
+      url: "https://car.huzy.net/new-cars",
+      siteName: "CAR HUZY",
+      locale: "ko_KR",
+      type: "website",
+      images: [DEFAULT_OG_IMAGE],
+    },
+  };
+}
 
 interface Props {
   searchParams: Promise<{
@@ -40,6 +47,7 @@ interface Props {
     type?: string;
     fuel?: string;
     q?: string;
+    [key: string]: string | string[] | undefined;
   }>;
 }
 
