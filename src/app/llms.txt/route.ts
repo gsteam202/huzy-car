@@ -1,3 +1,5 @@
+export const dynamic = "force-static";
+
 export function GET() {
   return new Response(`# Huzy Car (휴지카)
 
@@ -27,6 +29,7 @@ Huzy Car는 국산차 및 수입차의 신차 제원, 중고차 실거래 시세
 - 자동차 커뮤니티: https://car.huzy.net/community
 - 사이트맵: https://car.huzy.net/sitemap.xml
 - RSS 피드: https://car.huzy.net/rss.xml
+- RSS 피드 별칭: https://car.huzy.net/feed.xml
 - 웹앱 매니페스트: https://car.huzy.net/manifest.webmanifest
 `, { headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400' } });
 }
