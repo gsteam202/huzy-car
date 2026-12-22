@@ -97,6 +97,18 @@ function BudgetCalculatorContent() {
   const current = result?.key === requestKey ? result : null;
   const recommendations = current?.status === "success" ? current.items : [];
   const limits = current?.status === "success" ? current.limits : null;
+  const hasActiveFilters =
+    carType !== "ALL" ||
+    preferredBrands.length > 0 ||
+    fuelTypes.length > 0 ||
+    vehicleTypes.length > 0;
+
+  const handleResetFilters = () => {
+    setCarType("ALL");
+    setPreferredBrands([]);
+    setFuelTypes([]);
+    setVehicleTypes([]);
+  };
 
   // Sort recommendations
   const sortedItems = [...recommendations].sort((a, b) => {
@@ -435,9 +447,9 @@ function BudgetCalculatorContent() {
                 onClick={() => setRetry(value => value + 1)}>다시 시도</button>
             </div>
           ) : sortedItems.length === 0 ? (
-            <div className="bg-white p-12 rounded-2xl border border-slate-200 text-center space-y-3">
+            <div className="bg-white p-8 sm:p-12 rounded-2xl border border-slate-200 text-center space-y-4">
               <div className="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
-                <Car className="w-6 h-6" />
+                <Car className="w-6 h-6" aria-hidden="true" />
               </div>
               <h3 className="font-bold text-slate-800 text-lg">
                 조건에 맞는 추천 차량이 없습니다.
@@ -445,6 +457,38 @@ function BudgetCalculatorContent() {
               <p className="text-xs text-slate-500 max-w-md mx-auto">
                 보유 자금이나 월 납입 한도를 상향하거나, 연료 또는 차종 필터를 해제해보세요.
               </p>
+              <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+                {hasActiveFilters && (
+                  <button
+                    type="button"
+                    onClick={handleResetFilters}
+                    className="inline-flex min-h-[44px] items-center justify-center px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+                  >
+                    필터 초기화
+                  </button>
+                )}
+                <Link
+                  href="/new-cars"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-blue-600 text-white text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+                >
+                  <span>신차 전체 보기</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/used-cars"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-blue-400 hover:text-blue-700 text-slate-700 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+                >
+                  <span>중고차 시세 보기</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/calculator/installment"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-blue-400 hover:text-blue-700 text-slate-700 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+                >
+                  <span>할부 계산기 보기</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </Link>
+              </div>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
