@@ -428,7 +428,7 @@ export default async function CarDetailPage({ params }: Props) {
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {[
-            { href: "/calculator/budget", title: "연봉·현금별 구매 예산 진단", desc: "내 소득 대비 적정 차량 가격 확인" },
+            { href: `/calculator/budget?brand=${encodeURIComponent(model.brand.slug)}&carType=NEW`, title: "연봉·현금별 구매 예산 진단", desc: "내 소득 대비 적정 차량 가격 확인" },
             { href: `/calculator/installment?price=${model.minPrice}`, title: "월 할부 납입금 계산", desc: "선수금·금리·기간별 월납액 시뮬레이션" },
             { href: `/calculator/tax?price=${model.minPrice}`, title: "취등록세·자동차세 계산", desc: "감면·공채 포함 실구매 총비용 점검" },
             { href: `/compare?car1=${encodeURIComponent(model.slug)}`, title: `${model.nameKo} 경쟁 모델 비교`, desc: "동급 모델 가격·연비·유지비 나란히 보기" },

@@ -7,6 +7,10 @@ const budgetPage = fs.readFileSync(
   path.join(process.cwd(), "src/app/calculator/budget/page.tsx"),
   "utf8",
 );
+const newModelPage = fs.readFileSync(
+  path.join(process.cwd(), "src/app/new-cars/[brand]/[model]/page.tsx"),
+  "utf8",
+);
 const usedModelPage = fs.readFileSync(
   path.join(process.cwd(), "src/app/used-cars/[brand]/[model]/page.tsx"),
   "utf8",
@@ -21,6 +25,13 @@ const recommendationLib = fs.readFileSync(
 );
 
 describe("model detail -> budget calculator brand filter handoff", () => {
+  it("links from new-car model detail page with brand and NEW carType query parameters", () => {
+    assert.match(
+      newModelPage,
+      /href:\s*`\/calculator\/budget\?brand=\$\{encodeURIComponent\(model\.brand\.slug\)\}&carType=NEW`/,
+    );
+  });
+
   it("links from used-car model detail page with brand query parameter", () => {
     assert.match(
       usedModelPage,
