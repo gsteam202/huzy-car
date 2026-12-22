@@ -357,7 +357,7 @@ export const GUIDE_MODEL_LINKS: Record<string, GuideModelLink[]> = {
   "ev-subsidy": [
     { label: "현대 캐스퍼 일렉트릭", href: "/new-cars/hyundai/casper-electric", description: "보조금 100% 구간 경형 전기차 가격·제원" },
     { label: "기아 EV3", href: "/new-cars/kia/ev3", description: "소형 전기 SUV 실구매가 확인" },
-    { label: "현대 아이오닉 5", href: "/new-cars/hyundai/ioniq-5", description: "중형 전기 SUV 가격표·할부 견적" },
+    { label: "현대 아이오닉 5", href: "/new-cars/hyundai/ioniq5", description: "중형 전기 SUV 가격표·할부 견적" },
     { label: "기아 EV6", href: "/new-cars/kia/ev6", description: "전기 크로스오버 트림별 가격 비교" },
     { label: "테슬라 모델 Y", href: "/new-cars/tesla/model-y", description: "수입 전기차 보조금 구간과 가격" },
     { label: "KGM 토레스 EVX", href: "/new-cars/kgm/kgm-torres-evx", description: "가성비 전기 SUV 실구매가" },

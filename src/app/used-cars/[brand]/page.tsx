@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/db";
+import { dedupeCanonicalModels } from "@/lib/canonical-slug";
 import { formatKoreanMoney } from "@/lib/finance";
 import AdBanner from "@/components/ads/ad-banner";
 import { CarImage } from "@/components/cars/car-image";
@@ -69,7 +70,7 @@ export default async function BrandUsedCarsPage({ params }: Props) {
 
   if (!brand) notFound();
 
-  const [models, listings, totalListings] = await Promise.all([
+  const [rawModels, listings, totalListings] = await Promise.all([
     prisma.carModel.findMany({
       where: { brandId: brand.id },
       orderBy: { viewCount: "desc" },
@@ -86,6 +87,8 @@ export default async function BrandUsedCarsPage({ params }: Props) {
       where: { listingStatus: "ACTIVE", brandId: brand.id },
     }),
   ]);
+
+  const models = dedupeCanonicalModels(rawModels, brand.slug);
 
   const prices = listings.map((l) => l.price).filter((p) => p > 0);
   const avgPrice =

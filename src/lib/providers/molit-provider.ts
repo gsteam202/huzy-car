@@ -33,7 +33,7 @@ export class MolitDataProvider implements CarDataProvider {
         brandCountry: "KOREA",
         modelNameKo: "아이오닉 5",
         modelNameEn: "IONIQ 5",
-        modelSlug: "ioniq-5",
+        modelSlug: "ioniq5",
         vehicleType: "SUV",
         releaseYear: 2024,
         minPrice: 52400000,

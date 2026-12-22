@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/db";
+import { dedupeCanonicalModels } from "@/lib/canonical-slug";
 import type { Prisma, VehicleType } from "@prisma/client";
 import { calculateAcquisitionTax, formatKoreanMoney } from "@/lib/finance";
 import AdBanner from "@/components/ads/ad-banner";
@@ -76,7 +77,7 @@ export default async function BrandNewCarsPage({ params, searchParams }: Props) 
   const where: Prisma.CarModelWhereInput = { brandId: brand.id };
   if (type && validTypes.has(type)) where.vehicleType = type as VehicleType;
 
-  const models = await prisma.carModel.findMany({
+  const rawModels = await prisma.carModel.findMany({
     where,
     include: {
       brand: true,
@@ -100,6 +101,7 @@ export default async function BrandNewCarsPage({ params, searchParams }: Props) 
     },
     orderBy: { viewCount: "desc" },
   });
+  const models = dedupeCanonicalModels(rawModels, brand.slug);
 
   const validMinPrices = models.map((m) => m.minPrice).filter((p) => p > 0);
   const validMaxPrices = models.map((m) => m.maxPrice).filter((p) => p > 0);

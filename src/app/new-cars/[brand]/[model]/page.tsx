@@ -2,6 +2,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { prisma } from "@/lib/db";
+import { getCanonicalModelSlug } from "@/lib/canonical-slug";
 import { formatKoreanMoney, calculateAcquisitionTax, calculateInstallment } from "@/lib/finance";
 import AdBanner from "@/components/ads/ad-banner";
 import CarNaverReviews from "@/components/cars/CarNaverReviews";
@@ -35,6 +36,10 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { brand: brandSlug, model: modelSlug } = await params;
+  const canonicalSlug = getCanonicalModelSlug(brandSlug, modelSlug);
+  if (canonicalSlug !== modelSlug) {
+    permanentRedirect(`/new-cars/${brandSlug}/${canonicalSlug}`);
+  }
   const model = await prisma.carModel.findFirst({
     where: { slug: modelSlug, brand: { slug: brandSlug } },
     include: { brand: true },
@@ -80,6 +85,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function CarDetailPage({ params }: Props) {
   const { brand: brandSlug, model: modelSlug } = await params;
+  const canonicalSlug = getCanonicalModelSlug(brandSlug, modelSlug);
+  if (canonicalSlug !== modelSlug) {
+    permanentRedirect(`/new-cars/${brandSlug}/${canonicalSlug}`);
+  }
 
   const model = await prisma.carModel.findFirst({
     where: {

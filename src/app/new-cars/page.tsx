@@ -2,6 +2,7 @@ import { Fragment } from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { prisma } from "@/lib/db";
+import { dedupeCanonicalModels } from "@/lib/canonical-slug";
 import { formatKoreanMoney } from "@/lib/finance";
 import { Car, Fuel, Zap, Leaf, Filter, ChevronRight } from "lucide-react";
 import AdBanner from "@/components/ads/ad-banner";
@@ -70,7 +71,7 @@ export default async function NewCarsPage({ searchParams }: Props) {
     ];
   }
 
-  const models = await prisma.carModel.findMany({
+  const rawModels = await prisma.carModel.findMany({
     where,
     include: {
       brand: true,
@@ -91,6 +92,7 @@ export default async function NewCarsPage({ searchParams }: Props) {
     },
     orderBy: { viewCount: "desc" },
   });
+  const models = dedupeCanonicalModels(rawModels);
 
   const pageUrl = "https://car.huzy.net/new-cars";
   const brandItems = brands.map((b) => ({

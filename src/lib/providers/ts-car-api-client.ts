@@ -390,7 +390,7 @@ export class TsCarApiClient {
       return {
         brandNameKo: "현대",
         modelNameKo: "아이오닉 5",
-        modelSlug: "ioniq-5",
+        modelSlug: "ioniq5",
         imageUrl: "/images/cars/model-y.jpg",
         estimatedNewPrice: 52400000,
         estimatedUsedPrice: 39000000,

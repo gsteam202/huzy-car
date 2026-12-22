@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next";
 import { prisma } from "@/lib/db";
 import { CAR_GUIDES } from "@/lib/car-guides";
+import { dedupeCanonicalModels } from "@/lib/canonical-slug";
 
 export const dynamic = "force-dynamic";
 
@@ -63,14 +64,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
     }));
 
-    const modelNewRoutes: MetadataRoute.Sitemap = models.map((m) => ({
+    const canonicalModels = dedupeCanonicalModels(models);
+
+    const modelNewRoutes: MetadataRoute.Sitemap = canonicalModels.map((m) => ({
       url: `${baseUrl}/new-cars/${m.brand.slug}/${m.slug}`,
       lastModified: m.updatedAt || now,
       changeFrequency: "weekly",
       priority: 0.9,
     }));
 
-    const modelUsedRoutes: MetadataRoute.Sitemap = models.map((m) => ({
+    const modelUsedRoutes: MetadataRoute.Sitemap = canonicalModels.map((m) => ({
       url: `${baseUrl}/used-cars/${m.brand.slug}/${m.slug}`,
       lastModified: m.updatedAt || now,
       changeFrequency: "daily",
