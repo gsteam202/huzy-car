@@ -447,34 +447,34 @@ export default function CarTaxCalculatorPage() {
           </div>
 
           {/* Quick Links to other calculators */}
-          <div className="flex gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <Link
-              href="/calculator/installment"
-              className="flex-1 p-4 bg-white border border-slate-200 hover:border-indigo-400 rounded-2xl text-left shadow-2xs group transition-all"
+              href={`/calculator/installment?price=${vehiclePrice}`}
+              className="min-h-[44px] p-4 bg-white border border-slate-200 hover:border-indigo-400 rounded-2xl text-left shadow-2xs group transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
             >
               <div className="text-xs font-bold text-slate-800 group-hover:text-indigo-600 flex items-center justify-between">
                 <span>자동차 할부 계산기</span>
-                <ChevronRight className="w-4 h-4" />
+                <ChevronRight className="w-4 h-4 shrink-0" />
               </div>
-              <div className="text-[11px] text-slate-500 mt-0.5">선납금 및 금리별 월 납입금 견적 시뮬레이션</div>
+              <div className="text-[11px] text-slate-500 mt-0.5">현재 차량가로 월 납입금·이자 바로 계산</div>
             </Link>
             <Link
               href="/guide/car-tax-table"
-              className="flex-1 p-4 bg-white border border-slate-200 hover:border-indigo-400 rounded-2xl text-left shadow-2xs group transition-all"
+              className="min-h-[44px] p-4 bg-white border border-slate-200 hover:border-indigo-400 rounded-2xl text-left shadow-2xs group transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
             >
               <div className="text-xs font-bold text-slate-800 group-hover:text-indigo-600 flex items-center justify-between">
                 <span>자동차세·취등록세 가이드</span>
-                <ChevronRight className="w-4 h-4" />
+                <ChevronRight className="w-4 h-4 shrink-0" />
               </div>
               <div className="text-[11px] text-slate-500 mt-0.5">배기량별 세율표와 연납 할인 기준 총정리</div>
             </Link>
             <Link
               href="/calculator/budget"
-              className="flex-1 p-4 bg-white border border-slate-200 hover:border-indigo-400 rounded-2xl text-left shadow-2xs group transition-all"
+              className="min-h-[44px] p-4 bg-white border border-slate-200 hover:border-indigo-400 rounded-2xl text-left shadow-2xs group transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
             >
               <div className="text-xs font-bold text-slate-800 group-hover:text-indigo-600 flex items-center justify-between">
                 <span>예산 맞춤 차량 추천</span>
-                <ChevronRight className="w-4 h-4" />
+                <ChevronRight className="w-4 h-4 shrink-0" />
               </div>
               <div className="text-[11px] text-slate-500 mt-0.5">내 월 소득과 예산으로 구매 가능한 최적 차종</div>
             </Link>

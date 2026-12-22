@@ -441,12 +441,25 @@ export default function InstallmentCalculatorPage() {
         </div>
       </div>
 
-      <section className="max-w-7xl mx-auto px-4 pb-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <Link href="/guide/installment-vs-lease" className="p-4 bg-white border border-slate-200 hover:border-indigo-400 rounded-2xl text-left transition-all group">
+      <section className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <Link
+          href={`/calculator/tax?price=${vehiclePrice}`}
+          className="min-h-[44px] p-4 bg-white border border-slate-200 hover:border-indigo-400 rounded-2xl text-left transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+        >
+          <div className="text-sm font-bold text-slate-800 group-hover:text-indigo-600">취등록세·자동차세 계산기</div>
+          <div className="text-xs text-slate-500 mt-0.5">현재 차량가로 취등록세·연간 세금 바로 확인</div>
+        </Link>
+        <Link
+          href="/guide/installment-vs-lease"
+          className="min-h-[44px] p-4 bg-white border border-slate-200 hover:border-indigo-400 rounded-2xl text-left transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+        >
           <div className="text-sm font-bold text-slate-800 group-hover:text-indigo-600">할부 vs 리스·장기렌트 가이드</div>
           <div className="text-xs text-slate-500 mt-0.5">총비용·소유권·세금 혜택까지 한 번에 비교</div>
         </Link>
-        <Link href="/calculator/budget" className="p-4 bg-white border border-slate-200 hover:border-indigo-400 rounded-2xl text-left transition-all group">
+        <Link
+          href="/calculator/budget"
+          className="min-h-[44px] p-4 bg-white border border-slate-200 hover:border-indigo-400 rounded-2xl text-left transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+        >
           <div className="text-sm font-bold text-slate-800 group-hover:text-indigo-600">예산 맞춤 차량 추천</div>
           <div className="text-xs text-slate-500 mt-0.5">월 납입 가능 금액으로 살 수 있는 차종 찾기</div>
         </Link>
