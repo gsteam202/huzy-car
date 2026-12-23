@@ -51,7 +51,9 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   const { brand, model, q, fuel, maxPrice, page: rawPage } = await searchParams;
   const page = catalogPage(rawPage); if (page === null) notFound();
   const filtered = Boolean(brand || model || q || fuel || maxPrice);
-  const canonical = 'https://car.huzy.net' + catalogPageHref('/used-cars', page, { brand, model, q, fuel, maxPrice });
+  const canonical = filtered
+    ? 'https://car.huzy.net/used-cars'
+    : 'https://car.huzy.net' + catalogPageHref('/used-cars', page, {});
   const title = filtered
     ? `중고차 매물 검색${page > 1 ? ' · ' + page + '페이지' : ''} | CAR HUZY`
     : page > 1
