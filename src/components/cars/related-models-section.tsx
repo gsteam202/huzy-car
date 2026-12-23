@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { VehicleType } from "@prisma/client";
+import { dedupeCanonicalModels } from "@/lib/canonical-slug";
 import { prisma } from "@/lib/db";
 import { formatKoreanMoney } from "@/lib/finance";
 import { carDisplayName } from "@/lib/metadata";
@@ -53,7 +54,7 @@ export async function RelatedModelsSection({ current, kind }: Props) {
   ]);
 
   const competitors = pickCompetitorModels(
-    segmentCandidates,
+    dedupeCanonicalModels(segmentCandidates),
     {
       id: current.id,
       brandSlug: current.brandSlug,
@@ -62,7 +63,10 @@ export async function RelatedModelsSection({ current, kind }: Props) {
     },
     3
   );
-  const related = pickRelatedModels(sameBrandCandidates, current);
+  const related = pickRelatedModels(
+    dedupeCanonicalModels(sameBrandCandidates, current.brandSlug),
+    current
+  );
 
   if (competitors.length === 0 && related.length === 0) return null;
 

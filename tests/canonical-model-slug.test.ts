@@ -37,6 +37,7 @@ test("sitemap, hubs, detail routes, and guides wire canonical slug deduplication
     "src/app/new-cars/page.tsx",
     "src/app/new-cars/[brand]/page.tsx",
     "src/app/used-cars/[brand]/page.tsx",
+    "src/components/cars/related-models-section.tsx",
   ]) {
     const src = readFileSync(file, "utf8");
     assert.match(src, /dedupeCanonicalModels/, file);
