@@ -4,7 +4,7 @@ import fs from "node:fs";
 
 const read = (p: string) => fs.readFileSync(p, "utf8");
 
-describe("calculator cross-links, FAQPage JSON-LD, and OG image parity", () => {
+describe("calculator cross-links, visible-only FAQ policy, and OG image parity", () => {
   it("wires ContextualCrossLinks on budget, installment, and tax calculator pages", () => {
     for (const [file, path] of [
       ["src/app/calculator/budget/page.tsx", "/calculator/budget"],
@@ -21,8 +21,8 @@ describe("calculator cross-links, FAQPage JSON-LD, and OG image parity", () => {
     assert.match(read("src/components/common/contextual-cross-links.tsx"), /min-h-\[44px\]/);
   });
 
-  it("emits FAQPage entries in budget/layout.tsx and uses DEFAULT_OG_IMAGE on installment and tax layouts", () => {
-    assert.match(read("src/app/calculator/budget/layout.tsx"), /faqs:\s*\[/);
+  it("avoids invisible FAQPage entries in budget/layout.tsx and uses DEFAULT_OG_IMAGE on installment and tax layouts", () => {
+    assert.doesNotMatch(read("src/app/calculator/budget/layout.tsx"), /faqs:\s*\[/);
     for (const file of ["src/app/calculator/installment/layout.tsx", "src/app/calculator/tax/layout.tsx"]) {
       const src = read(file);
       assert.match(src, /DEFAULT_OG_IMAGE/);
