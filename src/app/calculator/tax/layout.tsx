@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE } from "@/lib/metadata";
 import { buildCalculatorJsonLd } from "@/lib/seo-jsonld";
 
 export const metadata: Metadata = {
@@ -28,20 +29,13 @@ export const metadata: Metadata = {
     siteName: "CAR HUZY",
     locale: "ko_KR",
     type: "website",
-    images: [
-      {
-        url: "https://car.huzy.net/icon-512.png",
-        width: 512,
-        height: 512,
-        alt: "CAR HUZY 자동차세 계산기",
-      },
-    ],
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "2026 자동차세 계산기 & 취등록세 연납 할인 모의계산 | CAR HUZY",
     description: "2026년 최신 세법 기준 배기량별 자동차세와 연납 할인액을 실시간으로 확인하세요.",
-    images: ["https://car.huzy.net/icon-512.png"],
+    images: [DEFAULT_OG_IMAGE.url],
   },
 };
 

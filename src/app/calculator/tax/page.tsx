@@ -25,6 +25,7 @@ import {
   Car,
 } from "lucide-react";
 import Link from "next/link";
+import { ContextualCrossLinks } from "@/components/common/contextual-cross-links";
 
 export default function CarTaxCalculatorPage() {
   const [vehiclePrice, setVehiclePrice] = useState<number>(38000000); // 3,800만원 (예: 쏘렌토/그랜저 기본형)
@@ -479,7 +480,9 @@ export default function CarTaxCalculatorPage() {
               <div className="text-[11px] text-slate-500 mt-0.5">내 월 소득과 예산으로 구매 가능한 최적 차종</div>
             </Link>
           </div>
-          <AdBanner slot="content-bottom-slot" />
+          <ContextualCrossLinks currentPath="/calculator/tax" />
+
+      <AdBanner slot="content-bottom-slot" />
         </div>
       </div>
     </div>

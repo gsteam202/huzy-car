@@ -49,7 +49,7 @@ export function ContextualCrossLinks({
           <Link
             key={item.href}
             href={item.href}
-            className="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-blue-50 hover:text-blue-700 transition-colors"
+            className="inline-flex min-h-[44px] items-center px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 hover:bg-blue-50 hover:text-blue-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
           >
             {item.label}
           </Link>

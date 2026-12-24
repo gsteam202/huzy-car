@@ -3,6 +3,7 @@
 import { useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
+import { ContextualCrossLinks } from "@/components/common/contextual-cross-links";
 import { formatKoreanMoney } from "@/lib/finance";
 import { BudgetRecommendationItem } from "@/lib/finance";
 import AdBanner from "@/components/ads/ad-banner";
@@ -617,6 +618,8 @@ function BudgetCalculatorContent() {
           <div className="text-xs text-slate-500 mt-0.5">차량 가격 외에 드는 세금까지 예산에 반영</div>
         </Link>
       </section>
+
+      <ContextualCrossLinks currentPath="/calculator/budget" />
 
       {/* Bottom Ad Banner */}
       <AdBanner slot="content-bottom-slot" />

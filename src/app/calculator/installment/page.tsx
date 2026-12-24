@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ContextualCrossLinks } from "@/components/common/contextual-cross-links";
 import { useEffect, useState, useMemo } from "react";
 import { calculateInstallment, formatKoreanMoney } from "@/lib/finance";
 import AdBanner from "@/components/ads/ad-banner";
@@ -464,6 +465,8 @@ export default function InstallmentCalculatorPage() {
           <div className="text-xs text-slate-500 mt-0.5">월 납입 가능 금액으로 살 수 있는 차종 찾기</div>
         </Link>
       </section>
+
+      <ContextualCrossLinks currentPath="/calculator/installment" />
 
       {/* Bottom Ad Banner */}
       <AdBanner slot="content-bottom-slot" />
