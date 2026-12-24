@@ -5,7 +5,7 @@ import { prisma } from "@/lib/db";
 import { getCanonicalModelSlug } from "@/lib/canonical-slug";
 import { formatKoreanMoney, calculateAcquisitionTax, calculateInstallment } from "@/lib/finance";
 import AdBanner from "@/components/ads/ad-banner";
-import CarNaverReviews from "@/components/cars/CarNaverReviews";
+import CarNaverSearchLinks from "@/components/cars/CarNaverSearchLinks";
 import { CarImage } from "@/components/cars/car-image";
 import { getOfficialAttribution } from "@/lib/official-car-images";
 import { DEFAULT_OG_IMAGE, carDisplayName } from "@/lib/metadata";
@@ -411,7 +411,7 @@ export default async function CarDetailPage({ params }: Props) {
         </div>
       </div>
 
-      <CarNaverReviews modelName={carDisplayName(model.brand.nameKo, model.nameKo)} />
+      <CarNaverSearchLinks brandName={model.brand.nameKo} modelName={model.nameKo} />
 
       {/* Next-Step Finance & Competitor Recirculation */}
       <section
