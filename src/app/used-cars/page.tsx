@@ -1,7 +1,7 @@
 import { unstable_cache } from 'next/cache';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { catalogPage, catalogPageHref, parseFuelTypeParam, parsePositiveIntParam } from '@/lib/catalog-pagination';
+import { catalogPage, catalogPageHref, parseUsedCarsPageParams } from '@/lib/catalog-pagination';
 import { CatalogPagination } from '@/components/common/catalog-pagination';
 import { Fragment } from "react";
 import Link from "next/link";
@@ -21,12 +21,12 @@ export const revalidate = 60;
 
 interface Props {
   searchParams: Promise<{
-    brand?: string;
-    model?: string;
-    q?: string;
-    page?: string;
-    fuel?: string;
-    maxPrice?: string;
+    brand?: string | string[];
+    model?: string | string[];
+    q?: string | string[];
+    page?: string | string[];
+    fuel?: string | string[];
+    maxPrice?: string | string[];
   }>;
 }
 
@@ -48,8 +48,11 @@ const loadCatalog = unstable_cache(async (where: any, page: number) => {
 }, ['car-used-cars-catalog-v1'], { revalidate: 60 });
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
-  const { brand, model, q, fuel, maxPrice, page: rawPage } = await searchParams;
+  const rawParams = await searchParams;
+  const { brand, model, q, fuel, maxPrice, page: rawPage } = rawParams;
   const page = catalogPage(rawPage); if (page === null) notFound();
+  const parsed = parseUsedCarsPageParams(rawParams);
+  if (parsed.hasInvalidFilter && page > 1) notFound();
   const filtered = Boolean(brand || model || q || fuel || maxPrice);
   const canonical = filtered
     ? 'https://car.huzy.net/used-cars'
@@ -79,31 +82,38 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 }
 
 export default async function UsedCarsPage({ searchParams }: Props) {
-  const { brand, model, q, fuel, maxPrice, page: rawPage } = await searchParams;
-  const page = catalogPage(rawPage); if (page === null) notFound();
+  const rawParams = await searchParams;
+  const page = catalogPage(rawParams.page); if (page === null) notFound();
+  const parsed = parseUsedCarsPageParams(rawParams);
+  if (parsed.hasInvalidFilter && page > 1) notFound();
+  const { brand, model, q, fuel, maxPrice } = parsed;
 
   const brands = await prisma.carBrand.findMany({
     where: { isActive: true },
     orderBy: { orderIndex: "asc" },
   });
 
-  const where: any = { listingStatus: "ACTIVE" };
-  if (brand) where.brand = { slug: brand };
-  if (model) where.model = { slug: model };
-  const parsedFuel = parseFuelTypeParam(fuel);
-  const parsedMaxPrice = parsePositiveIntParam(maxPrice);
-  if (parsedFuel) where.fuelType = parsedFuel;
-  if (parsedMaxPrice !== undefined) where.price = { lte: parsedMaxPrice };
-  if (q) {
-    where.OR = [
-      { title: { contains: q } },
-      { model: { nameKo: { contains: q } } },
-      { brand: { nameKo: { contains: q } } },
-    ];
-  }
+  let total = 0;
+  let listings: any[] = [];
+  if (!parsed.hasInvalidFilter) {
+    const where: any = { listingStatus: "ACTIVE" };
+    if (brand) where.brand = { slug: brand };
+    if (model) where.model = { slug: model };
+    if (fuel) where.fuelType = fuel;
+    if (maxPrice !== undefined) where.price = { lte: maxPrice };
+    if (q) {
+      where.OR = [
+        { title: { contains: q } },
+        { model: { nameKo: { contains: q } } },
+        { brand: { nameKo: { contains: q } } },
+      ];
+    }
 
-  const { total, listings } = await loadCatalog(where, page);
-  if (page > Math.max(1, Math.ceil(total / 30))) notFound();
+    const catalog = await loadCatalog(where, page);
+    total = catalog.total;
+    listings = catalog.listings;
+    if (page > Math.max(1, Math.ceil(total / 30))) notFound();
+  }
 
   const pageUrl = `https://car.huzy.net/used-cars${page > 1 ? `?page=${page}` : ""}`;
   const seenModels = new Set<string>();
@@ -272,7 +282,7 @@ export default async function UsedCarsPage({ searchParams }: Props) {
 
       {/* Bottom Ad Banner */}
       <AdBanner slot="content-bottom-slot" />
-      <CatalogPagination path="/used-cars" page={page} total={total} filters={{ brand, model, q, fuel, maxPrice }} />
+      <CatalogPagination path="/used-cars" page={page} total={total} filters={parsed.paginationFilters} />
     </div>
   );
 }

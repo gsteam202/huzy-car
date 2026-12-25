@@ -1,19 +1,29 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
-import { parseFuelTypeParam, parsePositiveIntParam, parseVehicleTypeParam } from "@/lib/catalog-pagination";
+import { parseCarSearchParams } from "@/lib/catalog-pagination";
 
 export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
-    const query = searchParams.get("q")?.trim() || "";
-    const brand = searchParams.get("brand");
-    const vehicleType = parseVehicleTypeParam(searchParams.get("type"));
-    const fuelType = parseFuelTypeParam(searchParams.get("fuel"));
-    const carType = searchParams.get("carType") || "ALL"; // ALL, NEW, USED
-    const minPrice = parsePositiveIntParam(searchParams.get("minPrice"));
-    const maxPrice = parsePositiveIntParam(searchParams.get("maxPrice"));
-    const page = parsePositiveIntParam(searchParams.get("page")) ?? 1;
-    const limit = Math.min(50, parsePositiveIntParam(searchParams.get("limit")) ?? 20);
+    const parsed = parseCarSearchParams(searchParams);
+    if (!parsed.ok) {
+      return NextResponse.json(
+        { success: false, error: parsed.error },
+        { status: 400 }
+      );
+    }
+
+    const {
+      query,
+      brand,
+      vehicleType,
+      fuelType,
+      carType,
+      minPrice,
+      maxPrice,
+      page,
+      limit,
+    } = parsed.value;
     const skip = (page - 1) * limit;
 
     let newCars: any[] = [];
