@@ -1,7 +1,13 @@
 import { unstable_cache } from 'next/cache';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { catalogPage, catalogPageHref, parseUsedCarsPageParams } from '@/lib/catalog-pagination';
+import {
+  CATALOG_PAGE_SIZE,
+  catalogPage,
+  catalogPageHref,
+  catalogTotalPages,
+  parseUsedCarsPageParams,
+} from '@/lib/catalog-pagination';
 import { CatalogPagination } from '@/components/common/catalog-pagination';
 import { Fragment } from "react";
 import Link from "next/link";
@@ -32,7 +38,7 @@ interface Props {
 
 const loadCatalog = unstable_cache(async (where: any, page: number) => {
   const total = await prisma.usedCarListing.count({ where });
-  if (page > Math.max(1, Math.ceil(total / 30))) return { total, listings: [] };
+  if (page > catalogTotalPages(total)) return { total, listings: [] };
 
   const listings = await prisma.usedCarListing.findMany({
     where,
@@ -41,8 +47,8 @@ const loadCatalog = unstable_cache(async (where: any, page: number) => {
       model: true,
     },
     orderBy: [{ listedAt: "desc" }, { id: "desc" }],
-    take: 30,
-    skip: (page - 1) * 30,
+    take: CATALOG_PAGE_SIZE,
+    skip: (page - 1) * CATALOG_PAGE_SIZE,
   });
   return { total, listings };
 }, ['car-used-cars-catalog-v1'], { revalidate: 60 });
@@ -112,7 +118,7 @@ export default async function UsedCarsPage({ searchParams }: Props) {
     const catalog = await loadCatalog(where, page);
     total = catalog.total;
     listings = catalog.listings;
-    if (page > Math.max(1, Math.ceil(total / 30))) notFound();
+    if (page > catalogTotalPages(total)) notFound();
   }
 
   const pageUrl = `https://car.huzy.net/used-cars${page > 1 ? `?page=${page}` : ""}`;

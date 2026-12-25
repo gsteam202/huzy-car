@@ -31,3 +31,21 @@ test('invalid pages are rejected and filters survive navigation',()=>{
  assert.equal(pagination.catalogPage(undefined),1);
  const href=pagination.catalogPageHref('/community',2,{board:'free',q:'엔진 & 정비'}),url=new URL(href,'https://car.huzy.net');assert.equal(url.searchParams.get('q'),'엔진 & 정비');assert.equal(url.searchParams.get('board'),'free');assert.equal(url.searchParams.get('page'),'2');
 });
+test('pagination totalPages and next-link cap match MAX_CATALOG_PAGE (500) at 15001+ rows',async()=>{
+ assert.equal(pagination.catalogTotalPages(15000),500);
+ assert.equal(pagination.catalogTotalPages(15001),500);
+ const navTree500=nav.CatalogPagination({path:'/used-cars',page:500,total:15001,filters:{}});
+ const navNodes=nodes(navTree500);
+ const navLinks=navNodes.filter(n=>n.type==='a').map(n=>n.props.href);
+ assert.ok(!navLinks.some(h=>h.includes('page=501')),'page 500 must not link to 404 page 501');
+ assert.ok(navLinks.some(h=>h.includes('page=499')),'page 500 must preserve prev link');
+ const navText=navNodes.filter(n=>n.type==='span').map(n=>[n.props?.children].flat(Infinity).join('')).join(' ');
+ assert.ok(navText.includes('500 / 500'),`expected capped 500 / 500 totalPages, got: ${navText}`);
+ const sampleRow={id:'r1',title:'Title',content:'Content',createdAt:new Date(),board:{name:'Board'},author:{nickname:'Nick'},brand:{slug:'hyundai',nameKo:'현대'},model:{slug:'avante',nameKo:'아반떼'},year:2023,mileageKm:10000,price:20000000,accidentHistory:'NONE',region:'서울',fuelType:'GASOLINE'};
+ const model={count:async()=>15001,findMany:async()=>[sampleRow]};
+ const app=evaluate('src/app/used-cars/page.tsx',{...basic,'@/lib/catalog-pagination':pagination,'@/components/common/catalog-pagination':nav,'@/lib/db':{prisma:{usedCarListing:model,carBrand:{findMany:async()=>[]}}},'@/lib/finance':{formatKoreanMoney:String},'@/components/ads/ad-banner':{__esModule:true,default:'aside'},'@/components/cars/car-image':{CarImage:'img'},'@/lib/metadata':{carDisplayName:(b,m)=>!m?b:(m.startsWith(b+' ')?m:b+' '+m)},'@/lib/seo-jsonld':new Proxy({},{get:(_,k)=>(...args)=>({type:String(k),args})})});
+ const page500Tree=await app.default({searchParams:Promise.resolve({page:'500'})});
+ const page500Links=nodes(page500Tree).filter(n=>n.type==='a').map(n=>n.props.href);
+ assert.ok(!page500Links.some(h=>h.includes('page=501')),'used-cars page 500 must not emit 404 page=501 link');
+ await assert.rejects(()=>app.default({searchParams:Promise.resolve({page:'501'})}),/404/);
+});

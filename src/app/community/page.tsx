@@ -1,7 +1,12 @@
 import { unstable_cache } from 'next/cache';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { catalogPage, catalogPageHref } from '@/lib/catalog-pagination';
+import {
+  CATALOG_PAGE_SIZE,
+  catalogPage,
+  catalogPageHref,
+  catalogTotalPages,
+} from '@/lib/catalog-pagination';
 import { CatalogPagination } from '@/components/common/catalog-pagination';
 import { Fragment } from "react";
 import Link from "next/link";
@@ -23,7 +28,7 @@ interface Props {
 
 const loadCatalog = unstable_cache(async (where: any, page: number) => {
   const total = await prisma.post.count({ where });
-  if (page > Math.max(1, Math.ceil(total / 30))) return { total, posts: [] };
+  if (page > catalogTotalPages(total)) return { total, posts: [] };
 
   const posts = await prisma.post.findMany({
     where,
@@ -34,8 +39,8 @@ const loadCatalog = unstable_cache(async (where: any, page: number) => {
       },
     },
     orderBy: [{ isPinned: "desc" }, { createdAt: "desc" }, { id: "desc" }],
-    take: 30,
-    skip: (page - 1) * 30,
+    take: CATALOG_PAGE_SIZE,
+    skip: (page - 1) * CATALOG_PAGE_SIZE,
   });
   return { total, posts };
 }, ['car-community-catalog-v1'], { revalidate: 30 });
@@ -90,7 +95,7 @@ export default async function CommunityPage({ searchParams }: Props) {
   }
 
   const { total, posts } = await loadCatalog(where, page);
-  if (page > Math.max(1, Math.ceil(total / 30))) notFound();
+  if (page > catalogTotalPages(total)) notFound();
 
   const pageUrl = "https://car.huzy.net" + catalogPageHref("/community", page, { board: boardSlug, q });
   const activeBoard = boardSlug ? boards.find((b) => b.slug === boardSlug) : undefined;

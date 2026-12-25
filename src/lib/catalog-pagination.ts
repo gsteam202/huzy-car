@@ -33,10 +33,17 @@ export const VALID_CAR_TYPES = ['ALL', 'NEW', 'USED'] as const;
 export type ValidCarType = (typeof VALID_CAR_TYPES)[number];
 const CAR_TYPE_SET = new Set<string>(VALID_CAR_TYPES);
 
+export const CATALOG_PAGE_SIZE = 30;
 export const MAX_CATALOG_PAGE = 500;
 export const MAX_SEARCH_PAGE = 200;
 export const MAX_SEARCH_LIMIT = 50;
-export const MAX_PRICE_MANWON = 1_000_000;
+/**
+ * Prisma price columns (`CarTrim.price`, `UsedCarListing.price`, `CarModel.minPrice/maxPrice`)
+ * store prices directly in KRW won (원 단위; `car-catalog-data.ts` ranges 13,150,000 ~ 362,400,000).
+ * Cap at 2,000,000,000 KRW (20억 원) — covers domestic/imported/luxury vehicle prices while staying
+ * safely below MariaDB signed 32-bit INT max (2,147,483,647) to prevent DB integer overflow.
+ */
+export const MAX_PRICE_KRW = 2_000_000_000;
 export const MAX_MILEAGE_KM = 5_000_000;
 export const MIN_CAR_YEAR = 1950;
 export const MAX_CAR_YEAR = 2100;
@@ -167,13 +174,13 @@ export function parseUsedCarSearchParams(
 
   const minPrice = parseIntParamStrict(getSingleSearchParam(searchParams, 'minPrice'), {
     min: 0,
-    max: MAX_PRICE_MANWON,
+    max: MAX_PRICE_KRW,
   });
   if (minPrice.status === 'invalid') return { ok: false, error: '유효하지 않은 minPrice 파라미터입니다.' };
 
   const maxPrice = parseIntParamStrict(getSingleSearchParam(searchParams, 'maxPrice'), {
     min: 0,
-    max: MAX_PRICE_MANWON,
+    max: MAX_PRICE_KRW,
   });
   if (maxPrice.status === 'invalid') return { ok: false, error: '유효하지 않은 maxPrice 파라미터입니다.' };
 
@@ -258,13 +265,13 @@ export function parseCarSearchParams(
 
   const minPrice = parseIntParamStrict(getSingleSearchParam(searchParams, 'minPrice'), {
     min: 0,
-    max: MAX_PRICE_MANWON,
+    max: MAX_PRICE_KRW,
   });
   if (minPrice.status === 'invalid') return { ok: false, error: '유효하지 않은 minPrice 파라미터입니다.' };
 
   const maxPrice = parseIntParamStrict(getSingleSearchParam(searchParams, 'maxPrice'), {
     min: 0,
-    max: MAX_PRICE_MANWON,
+    max: MAX_PRICE_KRW,
   });
   if (maxPrice.status === 'invalid') return { ok: false, error: '유효하지 않은 maxPrice 파라미터입니다.' };
 
@@ -324,7 +331,7 @@ export function parseUsedCarsPageParams(raw: {
   const fuel = parseFuelTypeParamStrict(parseSingleStringParam(raw.fuel));
   const maxPrice = parseIntParamStrict(parseSingleStringParam(raw.maxPrice), {
     min: 0,
-    max: MAX_PRICE_MANWON,
+    max: MAX_PRICE_KRW,
   });
 
   const hasAnyFilter =
@@ -363,6 +370,10 @@ export function parseUsedCarsPageParams(raw: {
       maxPrice: maxPriceVal !== undefined ? String(maxPriceVal) : undefined,
     },
   };
+}
+
+export function catalogTotalPages(total: number): number {
+  return Math.min(MAX_CATALOG_PAGE, Math.max(1, Math.ceil(total / CATALOG_PAGE_SIZE)));
 }
 
 export function catalogPage(value: unknown): number | null {

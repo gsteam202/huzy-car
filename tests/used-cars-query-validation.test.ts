@@ -6,9 +6,11 @@ import { createRequire } from "node:module";
 import test from "node:test";
 import {
   MAX_CATALOG_PAGE,
+  MAX_PRICE_KRW,
   MAX_SEARCH_LIMIT,
   MAX_SEARCH_PAGE,
   catalogPage,
+  catalogTotalPages,
   parseCarSearchParams,
   parseFuelTypeParam,
   parsePositiveIntParam,
@@ -79,6 +81,10 @@ test("parsePositiveIntParam and catalogPage enforce safe bounds and caps", () =>
   assert.equal(catalogPage(String(MAX_CATALOG_PAGE)), MAX_CATALOG_PAGE);
   assert.equal(catalogPage(String(MAX_CATALOG_PAGE + 1)), null);
   assert.equal(catalogPage(["1"]), null);
+  assert.equal(catalogTotalPages(0), 1);
+  assert.equal(catalogTotalPages(15000), 500);
+  assert.equal(catalogTotalPages(15001), MAX_CATALOG_PAGE);
+  assert.equal(catalogTotalPages(30000), MAX_CATALOG_PAGE);
 });
 
 test("parseUsedCarSearchParams distinguishes absent/valid/invalid, duplicates, zero semantics, and page/limit caps", () => {
@@ -104,6 +110,16 @@ test("parseUsedCarSearchParams distinguishes absent/valid/invalid, duplicates, z
     assert.equal(zeroValid.value.limit, MAX_SEARCH_LIMIT);
   }
 
+  // Prisma price columns store KRW won directly; normal budgets (5M, 30M, MAX_PRICE_KRW) must pass
+  for (const validPriceQs of [
+    "maxPrice=5000000",
+    "minPrice=5000000&maxPrice=30000000",
+    `maxPrice=${MAX_PRICE_KRW}`,
+  ]) {
+    const res = parseUsedCarSearchParams(new URLSearchParams(validPriceQs));
+    assert.equal(res.ok, true, `expected valid KRW price for: ${validPriceQs}`);
+  }
+
   const badQueries = [
     "fuel=invalid",
     "fuel=ELECTRIC&fuel=DIESEL",
@@ -116,8 +132,10 @@ test("parseUsedCarSearchParams distinguishes absent/valid/invalid, duplicates, z
     "maxPrice=-1",
     "maxPrice=01",
     "maxPrice=abc",
-    "maxPrice=9999999",
-    "minPrice=5000&maxPrice=3000",
+    `maxPrice=${MAX_PRICE_KRW + 1}`,
+    "maxPrice=2147483648",
+    "maxPrice=9999999999",
+    "minPrice=5000000&maxPrice=3000000",
     "minYear=2025&maxYear=2020",
     "certified=yes",
   ];
@@ -140,6 +158,15 @@ test("parseCarSearchParams rejects malformed, duplicate, out-of-cap, and inverte
     assert.equal(valid.value.maxPrice, 0);
   }
 
+  const validBudget = parseCarSearchParams(
+    new URLSearchParams(`minPrice=5000000&maxPrice=30000000`)
+  );
+  assert.equal(validBudget.ok, true);
+  if (validBudget.ok) {
+    assert.equal(validBudget.value.minPrice, 5000000);
+    assert.equal(validBudget.value.maxPrice, 30000000);
+  }
+
   for (const qs of [
     "fuel=bad",
     "type=bad",
@@ -147,8 +174,10 @@ test("parseCarSearchParams rejects malformed, duplicate, out-of-cap, and inverte
     "q=a&q=b",
     "page=201",
     "limit=51",
-    "minPrice=3000&maxPrice=1000",
+    "minPrice=30000000&maxPrice=10000000",
     "maxPrice=-5",
+    `maxPrice=${MAX_PRICE_KRW + 1}`,
+    "maxPrice=9999999999",
   ]) {
     const res = parseCarSearchParams(new URLSearchParams(qs));
     assert.equal(res.ok, false, `expected invalid for: ${qs}`);
@@ -184,7 +213,9 @@ test("/api/used-cars/search returns 400 with ZERO Prisma calls on invalid/duplic
     "page=2147483647",
     "maxPrice=abc",
     "maxPrice=-10",
-    "minPrice=5000&maxPrice=1000",
+    `maxPrice=${MAX_PRICE_KRW + 1}`,
+    "maxPrice=9999999999",
+    "minPrice=5000000&maxPrice=1000000",
   ]) {
     const res = await route.GET({ url: `https://car.huzy.net/api/used-cars/search?${qs}` });
     assert.equal(res.status, 400, `expected 400 for ${qs}`);
@@ -192,11 +223,18 @@ test("/api/used-cars/search returns 400 with ZERO Prisma calls on invalid/duplic
   }
   assert.equal(dbCalls, 0, "malformed/duplicate requests must make zero DB calls");
 
+  const budgetRes = await route.GET({
+    url: "https://car.huzy.net/api/used-cars/search?minPrice=5000000&maxPrice=30000000",
+  });
+  assert.equal(budgetRes.status, 200);
+  assert.equal(dbCalls, 2);
+  assert.deepEqual({...lastWhere.price}, { gte: 5000000, lte: 30000000 });
+
   const zeroRes = await route.GET({
     url: "https://car.huzy.net/api/used-cars/search?fuel=ev&minPrice=0&maxPrice=0&maxMileage=0",
   });
   assert.equal(zeroRes.status, 200);
-  assert.equal(dbCalls, 2);
+  assert.equal(dbCalls, 4);
   assert.equal(lastWhere.fuelType, "ELECTRIC");
   assert.deepEqual({...lastWhere.price}, { gte: 0, lte: 0 });
   assert.deepEqual({...lastWhere.mileageKm}, { lte: 0 });
@@ -235,19 +273,27 @@ test("/api/cars/search returns 400 with ZERO Prisma calls on invalid/duplicate p
     "brand=a&brand=b",
     "page=201",
     "limit=100",
-    "minPrice=5000&maxPrice=1000",
+    "minPrice=50000000&maxPrice=10000000",
+    `maxPrice=${MAX_PRICE_KRW + 1}`,
   ]) {
     const res = await route.GET({ url: `https://car.huzy.net/api/cars/search?${qs}` });
     assert.equal(res.status, 400, `expected 400 for ${qs}`);
   }
   assert.equal(trimCalls + usedCalls, 0, "invalid /api/cars/search must make zero DB calls");
 
+  const budgetRes = await route.GET({
+    url: "https://car.huzy.net/api/cars/search?maxPrice=30000000&carType=used",
+  });
+  assert.equal(budgetRes.status, 200);
+  assert.equal(usedCalls, 1);
+  assert.deepEqual({...lastUsedWhere.price}, { lte: 30000000 });
+
   const okRes = await route.GET({
     url: "https://car.huzy.net/api/cars/search?fuel=ev&type=suv&carType=used&minPrice=0&maxPrice=0",
   });
   assert.equal(okRes.status, 200);
   assert.equal(trimCalls, 0);
-  assert.equal(usedCalls, 1);
+  assert.equal(usedCalls, 2);
   assert.equal(lastUsedWhere.fuelType, "ELECTRIC");
   assert.deepEqual({...lastUsedWhere.model}, { vehicleType: "SUV" });
   assert.deepEqual({...lastUsedWhere.price}, { gte: 0, lte: 0 });
@@ -302,6 +348,8 @@ test("/used-cars SSR rejects array/invalid filters without scanning usedCarListi
     { q: ["a", "b"] },
     { maxPrice: "-10" },
     { maxPrice: "abc" },
+    { maxPrice: String(MAX_PRICE_KRW + 1) },
+    { maxPrice: "9999999999" },
   ]) {
     const meta = await pageMod.generateMetadata({ searchParams: Promise.resolve(params) });
     assert.equal(meta.alternates.canonical, "https://car.huzy.net/used-cars");
@@ -317,13 +365,23 @@ test("/used-cars SSR rejects array/invalid filters without scanning usedCarListi
   );
   assert.equal(listingCalls, 0);
 
+  // Valid KRW won budget filters (5M, 30M) must query usedCarListing with KRW won price
+  await pageMod.default({ searchParams: Promise.resolve({ maxPrice: "30000000" }) });
+  assert.equal(listingCalls, 2);
+  assert.deepEqual({...lastWhere.price}, { lte: 30000000 });
+
   // Valid fuel=ev + maxPrice=0 -> normalized ELECTRIC + explicit price <= 0
   await pageMod.default({ searchParams: Promise.resolve({ fuel: "ev", maxPrice: "0" }) });
-  assert.equal(listingCalls, 2);
+  assert.equal(listingCalls, 4);
   assert.equal(lastWhere.fuelType, "ELECTRIC");
   assert.deepEqual({...lastWhere.price}, { lte: 0 });
 
   // Parsed page helper sanity
+  const parsedBudget = parseUsedCarsPageParams({ maxPrice: "5000000" });
+  assert.equal(parsedBudget.hasInvalidFilter, false);
+  assert.equal(parsedBudget.maxPrice, 5000000);
+  assert.equal(parsedBudget.paginationFilters.maxPrice, "5000000");
+
   const parsedEv = parseUsedCarsPageParams({ fuel: "ev", maxPrice: "0" });
   assert.equal(parsedEv.hasInvalidFilter, false);
   assert.equal(parsedEv.paginationFilters.fuel, "ELECTRIC");
