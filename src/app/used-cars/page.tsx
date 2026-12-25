@@ -1,7 +1,7 @@
 import { unstable_cache } from 'next/cache';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { catalogPage, catalogPageHref } from '@/lib/catalog-pagination';
+import { catalogPage, catalogPageHref, parseFuelTypeParam, parsePositiveIntParam } from '@/lib/catalog-pagination';
 import { CatalogPagination } from '@/components/common/catalog-pagination';
 import { Fragment } from "react";
 import Link from "next/link";
@@ -90,8 +90,10 @@ export default async function UsedCarsPage({ searchParams }: Props) {
   const where: any = { listingStatus: "ACTIVE" };
   if (brand) where.brand = { slug: brand };
   if (model) where.model = { slug: model };
-  if (fuel) where.fuelType = fuel as any;
-  if (maxPrice) where.price = { lte: Number(maxPrice) };
+  const parsedFuel = parseFuelTypeParam(fuel);
+  const parsedMaxPrice = parsePositiveIntParam(maxPrice);
+  if (parsedFuel) where.fuelType = parsedFuel;
+  if (parsedMaxPrice !== undefined) where.price = { lte: parsedMaxPrice };
   if (q) {
     where.OR = [
       { title: { contains: q } },

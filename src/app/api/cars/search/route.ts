@@ -1,18 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
+import { parseFuelTypeParam, parsePositiveIntParam, parseVehicleTypeParam } from "@/lib/catalog-pagination";
 
 export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
     const query = searchParams.get("q")?.trim() || "";
     const brand = searchParams.get("brand");
-    const vehicleType = searchParams.get("type");
-    const fuelType = searchParams.get("fuel");
+    const vehicleType = parseVehicleTypeParam(searchParams.get("type"));
+    const fuelType = parseFuelTypeParam(searchParams.get("fuel"));
     const carType = searchParams.get("carType") || "ALL"; // ALL, NEW, USED
-    const minPrice = searchParams.get("minPrice") ? Number(searchParams.get("minPrice")) : undefined;
-    const maxPrice = searchParams.get("maxPrice") ? Number(searchParams.get("maxPrice")) : undefined;
-    const page = Math.max(1, Number(searchParams.get("page") || 1));
-    const limit = Math.min(50, Math.max(1, Number(searchParams.get("limit") || 20)));
+    const minPrice = parsePositiveIntParam(searchParams.get("minPrice"));
+    const maxPrice = parsePositiveIntParam(searchParams.get("maxPrice"));
+    const page = parsePositiveIntParam(searchParams.get("page")) ?? 1;
+    const limit = Math.min(50, parsePositiveIntParam(searchParams.get("limit")) ?? 20);
     const skip = (page - 1) * limit;
 
     let newCars: any[] = [];
@@ -88,7 +89,7 @@ export async function GET(req: NextRequest) {
       }
       if (brand) whereUsed.brand = { slug: brand };
       if (vehicleType) whereUsed.model = { vehicleType: vehicleType as any };
-      if (fuelType) whereUsed.fuelType = fuelType as any;
+      if (fuelType) whereUsed.fuelType = fuelType;
       if (minPrice !== undefined || maxPrice !== undefined) {
         whereUsed.price = {};
         if (minPrice !== undefined) whereUsed.price.gte = minPrice;

@@ -1,20 +1,21 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
+import { parseFuelTypeParam, parsePositiveIntParam } from "@/lib/catalog-pagination";
 
 export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
     const brand = searchParams.get("brand");
     const model = searchParams.get("model");
-    const minYear = searchParams.get("minYear") ? Number(searchParams.get("minYear")) : undefined;
-    const maxYear = searchParams.get("maxYear") ? Number(searchParams.get("maxYear")) : undefined;
-    const minPrice = searchParams.get("minPrice") ? Number(searchParams.get("minPrice")) : undefined;
-    const maxPrice = searchParams.get("maxPrice") ? Number(searchParams.get("maxPrice")) : undefined;
-    const maxMileage = searchParams.get("maxMileage") ? Number(searchParams.get("maxMileage")) : undefined;
-    const fuel = searchParams.get("fuel");
+    const minYear = parsePositiveIntParam(searchParams.get("minYear"));
+    const maxYear = parsePositiveIntParam(searchParams.get("maxYear"));
+    const minPrice = parsePositiveIntParam(searchParams.get("minPrice"));
+    const maxPrice = parsePositiveIntParam(searchParams.get("maxPrice"));
+    const maxMileage = parsePositiveIntParam(searchParams.get("maxMileage"));
+    const fuel = parseFuelTypeParam(searchParams.get("fuel"));
     const certifiedOnly = searchParams.get("certified") === "true";
-    const page = Math.max(1, Number(searchParams.get("page") || 1));
-    const limit = Math.min(50, Math.max(1, Number(searchParams.get("limit") || 20)));
+    const page = parsePositiveIntParam(searchParams.get("page")) ?? 1;
+    const limit = Math.min(50, parsePositiveIntParam(searchParams.get("limit")) ?? 20);
 
     const where: any = { listingStatus: "ACTIVE" };
     if (brand) where.brand = { slug: brand };
@@ -30,7 +31,7 @@ export async function GET(req: NextRequest) {
       if (maxPrice) where.price.lte = maxPrice;
     }
     if (maxMileage) where.mileageKm = { lte: maxMileage };
-    if (fuel) where.fuelType = fuel as any;
+    if (fuel) where.fuelType = fuel;
     if (certifiedOnly) where.isCertified = true;
 
     const [items, total] = await Promise.all([
