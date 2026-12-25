@@ -404,14 +404,14 @@ async function main() {
   await prisma.dataSource.upsert({
     where: { providerCode: "molit_gov" },
     update: {
-      name: "국토교통부·한국교통안전공단 자동차종합정보 API (공공데이터포털 승인 완료)",
-      status: "ACTIVE",
+      name: "국토교통부 자동차종합정보 API (승인대기 / Mock 모드)",
+      status: "MOCK_ACTIVE",
       licenseInfo: "공공데이터포털 공공누리 제1유형",
     },
     create: {
       providerCode: "molit_gov",
-      name: "국토교통부·한국교통안전공단 자동차종합정보 API (공공데이터포털 승인 완료)",
-      status: "ACTIVE",
+      name: "국토교통부 자동차종합정보 API (승인대기 / Mock 모드)",
+      status: "MOCK_ACTIVE",
       licenseInfo: "공공데이터포털 공공누리 제1유형",
     },
   });
