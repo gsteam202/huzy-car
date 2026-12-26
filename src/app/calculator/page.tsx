@@ -6,7 +6,7 @@ import { DEFAULT_OG_IMAGE } from "@/lib/metadata";
 import { buildCalculatorJsonLd } from "@/lib/seo-jsonld";
 
 export const metadata: Metadata = {
-  title: "2026 자동차 통합 계산기 | 취등록세·자동차세·할부 원스톱 시뮬레이터 - CAR HUZY",
+  title: "2026 자동차 통합 계산기 · 취등록세·자동차세·할부 모의계산 | CAR HUZY",
   description:
     "신차 및 중고차 구입 시 발생하는 취등록세(7%, 경차/친환경차 감면), 연간 자동차세(배기량별 cc당 세액 및 1월 연납 할인), 월 할부 상환액(원리금 균등)과 총소유비용(TCO)을 한 번에 계산하는 올인원 자동차 금융 계산기입니다.",
   keywords: [
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     canonical: "https://car.huzy.net/calculator",
   },
   openGraph: {
-    title: "자동차 통합 금융 계산기 (취등록세·자동차세·할부) | CAR HUZY",
+    title: "2026 자동차 통합 계산기 · 취등록세·자동차세·할부 모의계산 | CAR HUZY",
     description:
       "차량 가격만 넣으면 취등록세, 공채할인, 연간 자동차세, 월 할부금까지 출고와 유지에 드는 모든 비용을 한눈에 시뮬레이션합니다.",
     url: "https://car.huzy.net/calculator",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "2026 자동차 통합 계산기 | 취등록세·자동차세·할부 원스톱 시뮬레이터",
+    title: "2026 자동차 통합 계산기 · 취등록세·자동차세·할부 모의계산 | CAR HUZY",
     description:
       "취등록세, 연간 자동차세, 월 할부금과 총소유비용을 한 번에 계산하는 올인원 자동차 금융 계산기입니다.",
     images: [DEFAULT_OG_IMAGE.url],

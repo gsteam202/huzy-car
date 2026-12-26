@@ -35,7 +35,7 @@ export function carDisplayName(brandNameKo: string, modelNameKo: string): string
 export const RSS_ALTERNATE_URL = `${SITE_URL}/rss.xml`;
 
 export const siteMetadata: Metadata = {
-  title: "CAR HUZY - 대한민국 신차·중고차 가격 비교 및 예산 맞춤 추천",
+  title: "신차 가격표·중고차 시세 비교 및 할부·예산 계산기 | CAR HUZY",
   description:
     "내 보유 현금과 월 납입금으로 살 수 있는 자동차를 즉시 계산하고 추천해 드립니다. 현대, 기아, 제네시스, 수입차 신차 가격표 및 감가율 분석 중고차 실거래 시세 비교.",
   applicationName: "CAR HUZY",
@@ -68,8 +68,9 @@ export const siteMetadata: Metadata = {
     },
   },
   openGraph: {
-    title: "CAR HUZY - 대한민국 자동차 가격 비교 & 구매 예산 추천",
-    description: "보유 자금과 월 한도액을 입력하면 구매 가능한 신차·중고차를 실시간으로 자동 추천해 드립니다.",
+    title: "신차 가격표·중고차 시세 비교 및 할부·예산 계산기 | CAR HUZY",
+    description:
+      "현대·기아·제네시스·수입차 신차 가격표와 중고차 시세를 비교하고 보유 현금·월 납입금 기준 추천 차종과 취등록세·자동차세·할부를 즉시 계산하세요.",
     url: SITE_URL,
     siteName: "CAR HUZY",
     locale: "ko_KR",
@@ -78,8 +79,9 @@ export const siteMetadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "CAR HUZY - 대한민국 신차·중고차 가격 비교 및 예산 맞춤 추천",
-    description: "내 보유 현금과 월 납입금으로 살 수 있는 자동차를 즉시 계산하고 추천해 드립니다.",
+    title: "신차 가격표·중고차 시세 비교 및 할부·예산 계산기 | CAR HUZY",
+    description:
+      "현대·기아·제네시스·수입차 신차 가격표와 중고차 시세를 비교하고 보유 현금·월 납입금 기준 추천 차종과 취등록세·자동차세·할부를 즉시 계산하세요.",
     images: [`${SITE_URL}/icon-512.png`],
   },
   robots: {

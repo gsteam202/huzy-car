@@ -3,7 +3,7 @@ import { DEFAULT_OG_IMAGE } from "@/lib/metadata";
 import { buildCalculatorJsonLd } from "@/lib/seo-jsonld";
 
 export const metadata: Metadata = {
-  title: "자동차 할부 계산기 | 신차·중고차 대출 금리별 월 납입금 & 원리금균등 상환 견적 - CAR HUZY",
+  title: "자동차 할부 계산기 · 금리별 월 납입금·총이자 계산 | CAR HUZY",
   description:
     "차량 가격, 선수금, 할부 기간(12~120개월), 금리별 월 납입금 및 총 대출 이자 비용을 실시간 계산하고 원리금 상환 계획표를 제공하는 금융 계산기.",
   keywords: [
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     canonical: "https://car.huzy.net/calculator/installment",
   },
   openGraph: {
-    title: "자동차 할부 계산기 (신차·중고차 금리별 월 상환액) | CAR HUZY",
+    title: "자동차 할부 계산기 · 금리별 월 납입금·총이자 계산 | CAR HUZY",
     description:
       "선수금과 할부 기간, 대출 금리를 입력하면 매월 갚아야 할 원금과 이자, 총 이자 비용을 즉시 계산합니다.",
     url: "https://car.huzy.net/calculator/installment",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "자동차 할부 계산기 | 월 납입금 및 총이자 실시간 계산",
+    title: "자동차 할부 계산기 · 금리별 월 납입금·총이자 계산 | CAR HUZY",
     description: "신차 및 중고차 오토론 할부 금리와 상환 계획표를 원클릭으로 확인하세요.",
     images: [DEFAULT_OG_IMAGE.url],
   },

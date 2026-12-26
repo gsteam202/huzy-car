@@ -31,13 +31,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const canonical = `https://car.huzy.net/guide/${guide.slug}`;
+  const fullTitle = `${guide.title} | CAR HUZY`;
   return {
-    title: `${guide.shortTitle} | CAR HUZY`,
+    title: fullTitle,
     description: guide.description,
     keywords: guide.keywords,
     alternates: { canonical },
     openGraph: {
-      title: guide.title,
+      title: fullTitle,
       description: guide.description,
       url: canonical,
       type: "article",
@@ -47,7 +48,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title: guide.title,
+      title: fullTitle,
       description: guide.description,
       images: [DEFAULT_OG_IMAGE.url],
     },

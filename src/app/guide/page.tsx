@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     canonical: "https://car.huzy.net/guide",
   },
   openGraph: {
-    title: "2026 자동차 구매·세금·보조금 가이드 | CAR HUZY",
+    title: "2026 자동차 구매·세금·전기차 보조금 가이드 | CAR HUZY",
     description:
       "실제 차량 구매 전 꼭 알아야 할 세금, 전기차 보조금, 중고차 검증 및 할부·렌트 총비용 비교 가이드.",
     url: "https://car.huzy.net/guide",
@@ -23,6 +23,13 @@ export const metadata: Metadata = {
     locale: "ko_KR",
     type: "website",
     images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "2026 자동차 구매·세금·전기차 보조금 가이드 | CAR HUZY",
+    description:
+      "2026 전기차 보조금, 자동차세 연납·취등록세 감면표, 중고차 구매 체크리스트, 신차 할부 vs 장기렌트·리스 총비용 비교 가이드를 확인하세요.",
+    images: [DEFAULT_OG_IMAGE.url],
   },
 };
 

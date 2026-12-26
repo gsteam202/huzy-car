@@ -115,7 +115,7 @@ export default async function HomePage() {
     "@type": "CollectionPage",
     "@id": "https://car.huzy.net/#webpage",
     url: "https://car.huzy.net/",
-    name: "CAR HUZY - 대한민국 신차·중고차 가격 비교 및 예산 맞춤 추천",
+    name: "신차 가격표·중고차 시세 비교 및 할부·예산 계산기 | CAR HUZY",
     description:
       "내 보유 현금과 월 납입금으로 살 수 있는 자동차를 즉시 계산하고 추천해 드립니다. 현대, 기아, 제네시스, 수입차 신차 가격표 및 감가율 분석 중고차 실거래 시세 비교.",
     inLanguage: "ko-KR",
