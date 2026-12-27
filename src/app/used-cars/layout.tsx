@@ -25,6 +25,13 @@ export const metadata: Metadata = {
     type: "website",
     images: [DEFAULT_OG_IMAGE],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "중고차 실거래 시세표 & 감가율 분석 조회 | CAR HUZY",
+    description:
+      "실제 거래 데이터 기반 중고차 적정 시세와 잔존가치 감가율을 확인하세요.",
+    images: [DEFAULT_OG_IMAGE.url],
+  },
 };
 
 export default function UsedCarsLayout({

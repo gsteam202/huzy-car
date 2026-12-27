@@ -24,6 +24,13 @@ export const metadata: Metadata = {
     type: "website",
     images: [DEFAULT_OG_IMAGE],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "2026 자동차 구매·세금·전기차 보조금 가이드 | CAR HUZY",
+    description:
+      "실제 차량 구매 전 꼭 알아야 할 세금, 전기차 보조금, 중고차 검증 및 할부·렌트 총비용 비교 가이드.",
+    images: [DEFAULT_OG_IMAGE.url],
+  },
 };
 
 export default function CarGuideIndexPage() {

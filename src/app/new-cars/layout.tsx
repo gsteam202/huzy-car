@@ -27,6 +27,13 @@ export const metadata: Metadata = {
     type: "website",
     images: [DEFAULT_OG_IMAGE],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "2026 신차 가격표 & 트림별 옵션 제원 실구매가 비교 | CAR HUZY",
+    description:
+      "국내외 모든 신차의 최신 가격표, 옵션, 출고 예상 기간을 한눈에 비교하세요.",
+    images: [DEFAULT_OG_IMAGE.url],
+  },
 };
 
 export default function NewCarsLayout({

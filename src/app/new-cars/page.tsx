@@ -39,6 +39,13 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
       type: "website",
       images: [DEFAULT_OG_IMAGE],
     },
+    twitter: {
+      card: "summary_large_image",
+      title: "2026 대한민국 신차 가격표 · 브랜드별 트림 및 최저가 비교 | CAR HUZY",
+      description:
+        "현대, 기아, 제네시스, 르노, KGM, 테슬라, BMW, 벤츠 등 국내외 신차 공식 가격표, 트림별 가격과 예상 할부 월 납입금을 비교하세요.",
+      images: [DEFAULT_OG_IMAGE.url],
+    },
   };
 }
 
