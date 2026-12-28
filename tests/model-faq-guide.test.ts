@@ -83,7 +83,74 @@ test("buildModelFaqs includes EV subsidy guidance for electric new cars", () => 
   assert.ok(faqs[2].answer.includes("5,300만 원 미만"));
 });
 
-test("buildModelFaqs handles used cars with and without marketStats safely", () => {
+test("selectModelGuides separates HYDROGEN and HYBRID from EV", () => {
+  const hydrogenNew = selectModelGuides("new", ["HYDROGEN"]);
+  assert.deepEqual(
+    hydrogenNew.map((g) => g.slug),
+    ["car-tax-table", "installment-vs-lease", "used-car-checklist"],
+  );
+  assert.ok(!hydrogenNew.some((g) => g.slug === "ev-subsidy"));
+
+  const hydrogenUsed = selectModelGuides("used", ["HYDROGEN"]);
+  assert.deepEqual(
+    hydrogenUsed.map((g) => g.slug),
+    ["used-car-checklist", "car-tax-table", "installment-vs-lease"],
+  );
+  assert.ok(!hydrogenUsed.some((g) => g.slug === "ev-subsidy"));
+
+  const hybridNew = selectModelGuides("new", ["HYBRID"]);
+  assert.deepEqual(
+    hybridNew.map((g) => g.slug),
+    ["car-tax-table", "installment-vs-lease", "used-car-checklist"],
+  );
+});
+
+test("buildModelFaqs separates hydrogen, EV, hybrid, and ICE wording", () => {
+  const hydrogenFaqs = buildModelFaqs({
+    kind: "new",
+    displayName: "현대 넥쏘",
+    modelName: "넥쏘",
+    minPrice: 69_500_000,
+    maxPrice: 73_200_000,
+    fuelTypes: ["HYDROGEN"],
+    pageUrl: "https://car.huzy.net/new-cars/hyundai/nexo",
+  });
+  assert.equal(hydrogenFaqs.length, 3);
+  assert.ok(hydrogenFaqs[1].answer.includes("수소전기차"));
+  assert.ok(hydrogenFaqs[2].question.includes("수소차 보조금"));
+  assert.ok(!hydrogenFaqs[2].question.includes("전기차 보조금"));
+  assert.ok(!hydrogenFaqs[2].answer.includes("5,300만 원 미만"));
+
+  const hybridFaqs = buildModelFaqs({
+    kind: "new",
+    displayName: "현대 쏘나타 하이브리드",
+    modelName: "쏘나타",
+    minPrice: 32_000_000,
+    maxPrice: 39_000_000,
+    fuelTypes: ["HYBRID"],
+    latestUsedYear: 2023,
+    latestUsedAvgPrice: 27_500_000,
+    latestDepreciationRate: 14.1,
+    pageUrl: "https://car.huzy.net/new-cars/hyundai/sonata-hybrid",
+  });
+  assert.ok(hybridFaqs[2].question.includes("하이브리드"));
+  assert.ok(hybridFaqs[2].answer.includes("추정 평균 시세"));
+  assert.ok(hybridFaqs[2].answer.includes("등록 매물·시세 통계 기반"));
+  assert.ok(!hybridFaqs[2].answer.includes("실거래 시세"));
+
+  const iceFaqs = buildModelFaqs({
+    kind: "new",
+    displayName: "현대 아반떼",
+    modelName: "아반떼",
+    minPrice: 20_000_000,
+    maxPrice: 28_000_000,
+    fuelTypes: ["GASOLINE"],
+    pageUrl: "https://car.huzy.net/new-cars/hyundai/avante",
+  });
+  assert.ok(iceFaqs[2].answer.includes("내연기관"));
+});
+
+test("buildModelFaqs labels used-car prices as estimates and never falls back to new-car minPrice when stats missing", () => {
   const withStats = buildModelFaqs({
     kind: "used",
     displayName: "현대 그랜저",
@@ -98,22 +165,40 @@ test("buildModelFaqs handles used cars with and without marketStats safely", () 
   });
 
   assert.equal(withStats.length, 3);
+  assert.ok(withStats[0].question.includes("추정 시세"));
   assert.ok(withStats[0].answer.includes("3,100만"));
+  assert.ok(withStats[0].answer.includes("등록 매물·시세 통계 기반 추정 평균 시세"));
+  assert.ok(withStats[0].answer.includes("실거래 확정치가 아니며"));
+  assert.ok(!withStats[0].answer.includes("평균 실거래 시세"));
   assert.ok(withStats[0].answer.includes("-16.2%"));
+  assert.ok(withStats[1].answer.includes("추정 평균 시세"));
   assert.ok(withStats[2].answer.includes("카히스토리"));
 
-  const withoutStats = buildModelFaqs({
+  const withoutStatsButWithNewMinPrice = buildModelFaqs({
     kind: "used",
     displayName: "테스트 차량",
     modelName: "테스트 차량",
-    minPrice: 0,
-    maxPrice: 0,
+    minPrice: 45_000_000,
+    maxPrice: 55_000_000,
+    fuelTypes: ["GASOLINE"],
     pageUrl: "https://car.huzy.net/used-cars/test/car",
   });
-  assert.equal(withoutStats.length, 3);
-  assert.ok(withoutStats.every((f) => !f.answer.includes("NaN") && !f.answer.includes("undefined")));
+  assert.equal(withoutStatsButWithNewMinPrice.length, 3);
+  assert.ok(withoutStatsButWithNewMinPrice[0].answer.includes("집계된 중고차 시세 통계 데이터가 없어"));
+  assert.ok(!withoutStatsButWithNewMinPrice[0].answer.includes("실거래 시세"));
+  assert.ok(withoutStatsButWithNewMinPrice[1].answer.includes("예상 취득세를 자동 산출하지 않았습니다"));
+  assert.ok(!withoutStatsButWithNewMinPrice[1].answer.includes("4,500만"));
+  assert.ok(!withoutStatsButWithNewMinPrice[1].answer.includes("315만"));
+  assert.ok(
+    withoutStatsButWithNewMinPrice.every(
+      (f) => !f.answer.includes("NaN") && !f.answer.includes("undefined"),
+    ),
+  );
 
-  const jsonLd = buildModelFaqJsonLd("https://car.huzy.net/used-cars/test/car", withoutStats);
+  const jsonLd = buildModelFaqJsonLd(
+    "https://car.huzy.net/used-cars/test/car",
+    withoutStatsButWithNewMinPrice,
+  );
   assert.equal(jsonLd.mainEntity.length, 3);
 });
 
