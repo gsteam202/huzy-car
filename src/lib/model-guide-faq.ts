@@ -32,7 +32,7 @@ function hasElectricFuel(fuelTypes?: string[]): boolean {
   if (!fuelTypes || fuelTypes.length === 0) return false;
   return fuelTypes.some((f) => {
     const normalized = f.trim().toUpperCase();
-    return normalized === "ELECTRIC" || normalized === "EV" || normalized === "HYDROGEN";
+    return normalized === "ELECTRIC" || normalized === "EV";
   });
 }
 
@@ -114,7 +114,7 @@ export function buildModelFaqs(input: ModelFaqGuideInput): FaqItemInput[] {
           question: `${displayName} 신차와 중고차 중 어떤 선택이 유리할까요?`,
           answer:
             latestUsedAvgPrice && latestUsedAvgPrice > 0 && latestDepreciationRate !== undefined
-              ? `${latestUsedYear ? `${latestUsedYear}년식 ` : ""}중고차 평균 시세는 약 ${formatKoreanMoney(latestUsedAvgPrice)}(신차 대비 -${latestDepreciationRate}% 감가)입니다. 출고 2~3년차 감가율과 신차 보증·할부 금리를 비교해 총소유비용(TCO)이 유리한 쪽을 선택하세요.`
+              ? `${latestUsedYear ? `${latestUsedYear}년식 ` : ""}중고차 매물·통계 기반 추정 평균 시세는 약 ${formatKoreanMoney(latestUsedAvgPrice)}(신차 대비 -${latestDepreciationRate}% 감가)입니다. 출고 2~3년차 감가율과 신차 보증·할부 금리를 비교해 총소유비용(TCO)이 유리한 쪽을 선택하세요.`
               : `신차는 제조사 보증과 최신 안전 사양이 장점이며, 중고차는 초기 감가를 피할 수 있습니다. 상단 연식별 중고차 시세와 차량 비교 도구에서 감가율과 월 유지비를 함께 확인해 보세요.`,
         };
 
@@ -132,24 +132,23 @@ export function buildModelFaqs(input: ModelFaqGuideInput): FaqItemInput[] {
   }
 
   // kind === "used"
-  const refPrice = latestUsedAvgPrice && latestUsedAvgPrice > 0 ? latestUsedAvgPrice : minPrice;
-  const usedMarketAnswer =
-    latestUsedAvgPrice && latestUsedAvgPrice > 0
-      ? `${displayName}${latestUsedYear ? ` ${latestUsedYear}년식` : ""} 기준 중고차 평균 실거래 시세는 약 ${formatKoreanMoney(latestUsedAvgPrice)}${
-          latestDepreciationRate !== undefined
-            ? `이며, 신차 출고가 대비 평균 감가율은 -${latestDepreciationRate}%입니다.`
-            : "입니다."
-        } 주행거리와 무사고 여부에 따라 실매물 호가 차이가 발생합니다.`
-      : `${displayName}의 연식·주행거리별 중고차 실거래 시세와 감가율 추이는 상단 시세 차트와 활성 매물 목록에서 확인할 수 있습니다.`;
+  const hasUsedMarketPrice =
+    typeof latestUsedAvgPrice === "number" && latestUsedAvgPrice > 0;
+  const usedMarketAnswer = hasUsedMarketPrice
+    ? `${displayName}${latestUsedYear ? ` ${latestUsedYear}년식` : ""} 기준 매물·통계 기반 추정 평균 시세는 약 ${formatKoreanMoney(latestUsedAvgPrice)}${
+        latestDepreciationRate !== undefined
+          ? `이며, 신차 출고가 대비 추정 감가율은 -${latestDepreciationRate}%입니다.`
+          : "입니다."
+      } 실제 거래가는 주행거리·사고 이력·옵션 상태에 따라 달라질 수 있습니다.`
+    : `${displayName}의 연식별 중고차 시세 통계가 아직 집계되지 않았습니다. 상단 활성 매물 목록과 취등록세 계산기에서 조건별 예상 비용을 확인할 수 있습니다.`;
 
-  const usedTaxAnswer =
-    refPrice > 0
-      ? `중고차 매매 시에도 비영업용 승용차 기준 과세표준의 7% 취득세가 적용됩니다. 참고 시세(${formatKoreanMoney(refPrice)}) 기준 예상 취득세는 약 ${formatKoreanMoney(calculateAcquisitionTax(refPrice))} 수준이며, 경차·전기차 등 법정 감면 대상은 별도 공제가 적용됩니다.`
-      : `중고차 이전 등록 시 비영업용 승용차 기준 과세표준의 7% 취득세와 공채·인지대 등 부대비용이 발생합니다. 취등록세 계산기에서 정확한 세액을 확인할 수 있습니다.`;
+  const usedTaxAnswer = hasUsedMarketPrice
+    ? `중고차 매매 시 비영업용 승용차 기준 과세표준(시가표준액과 실거래가 중 높은 금액)의 7% 취득세가 적용됩니다. ${latestUsedYear ? `${latestUsedYear}년식 ` : ""}추정 평균 시세(${formatKoreanMoney(latestUsedAvgPrice)}) 기준 예상 취득세는 약 ${formatKoreanMoney(calculateAcquisitionTax(latestUsedAvgPrice))} 수준이며, 경차·친환경차 등 법정 감면 대상은 별도 공제가 적용됩니다.`
+    : `중고차 이전 등록 시 비영업용 승용차 기준 과세표준(시가표준액과 실거래가 중 높은 금액)의 7% 취득세와 공채·인지대 등 부대비용이 발생합니다. 현재 집계된 연식별 중고차 시세 통계가 없어, 취등록세 계산기에서 실제 매물 가격을 입력해 정확한 세액을 확인해 보세요.`;
 
   return [
     {
-      question: `${displayName} 중고차 실거래 시세와 감가율은 얼마인가요?`,
+      question: `${displayName} 중고차 추정 시세와 감가율은 얼마인가요?`,
       answer: usedMarketAnswer,
     },
     {

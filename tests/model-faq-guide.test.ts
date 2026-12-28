@@ -106,15 +106,49 @@ test("buildModelFaqs handles used cars with and without marketStats safely", () 
     kind: "used",
     displayName: "테스트 차량",
     modelName: "테스트 차량",
-    minPrice: 0,
-    maxPrice: 0,
+    minPrice: 35_000_000,
+    maxPrice: 45_000_000,
     pageUrl: "https://car.huzy.net/used-cars/test/car",
   });
   assert.equal(withoutStats.length, 3);
   assert.ok(withoutStats.every((f) => !f.answer.includes("NaN") && !f.answer.includes("undefined")));
+  assert.ok(!withoutStats[0].answer.includes("실거래 시세"));
+  assert.ok(!withoutStats[1].answer.includes("3,500만"));
+  assert.ok(withoutStats[1].answer.includes("시세 통계가 없어"));
+
+  assert.ok(withStats[0].answer.includes("추정 평균 시세"));
+  assert.ok(!withStats[0].answer.includes("평균 실거래 시세"));
+  assert.ok(withStats[1].answer.includes("추정 평균 시세"));
 
   const jsonLd = buildModelFaqJsonLd("https://car.huzy.net/used-cars/test/car", withoutStats);
   assert.equal(jsonLd.mainEntity.length, 3);
+});
+
+test("HYDROGEN models do not receive EV subsidy FAQ or ev-subsidy guide", () => {
+  const newGuides = selectModelGuides("new", ["HYDROGEN"]);
+  assert.deepEqual(
+    newGuides.map((g) => g.slug),
+    ["car-tax-table", "installment-vs-lease", "used-car-checklist"],
+  );
+
+  const usedGuides = selectModelGuides("used", ["HYDROGEN"]);
+  assert.deepEqual(
+    usedGuides.map((g) => g.slug),
+    ["used-car-checklist", "car-tax-table", "installment-vs-lease"],
+  );
+
+  const newFaqs = buildModelFaqs({
+    kind: "new",
+    displayName: "현대 넥쏘",
+    modelName: "넥쏘",
+    minPrice: 69_500_000,
+    maxPrice: 73_200_000,
+    fuelTypes: ["HYDROGEN"],
+    pageUrl: "https://car.huzy.net/new-cars/hyundai/nexo",
+  });
+  assert.equal(newFaqs.length, 3);
+  assert.ok(newFaqs.every((f) => !f.question.includes("전기차 보조금")));
+  assert.ok(newFaqs.every((f) => !f.answer.includes("5,300만 원 미만")));
 });
 
 test("new-cars and used-cars model detail pages wire ModelFaqGuideSection and faqJsonLd", () => {
