@@ -10,6 +10,8 @@ import { CarImage } from "@/components/cars/car-image";
 import { getOfficialAttribution } from "@/lib/official-car-images";
 import { DEFAULT_OG_IMAGE, carDisplayName } from "@/lib/metadata";
 import { RelatedModelsSection } from "@/components/cars/related-models-section";
+import { ModelFaqGuideSection } from "@/components/cars/model-faq-guide-section";
+import { buildModelFaqAndGuides } from "@/lib/model-guide-faq";
 import { buildBreadcrumbListJsonLd } from "@/lib/seo-jsonld";
 import {
   Car,
@@ -144,6 +146,22 @@ export default async function CarDetailPage({ params }: Props) {
 
   const pageUrl = `https://car.huzy.net/new-cars/${model.brand.slug}/${model.slug}`;
   const brandUrl = `https://car.huzy.net/new-cars/${model.brand.slug}`;
+  const displayName = carDisplayName(model.brand.nameKo, model.nameKo);
+  const fuelTypes = Array.from(new Set(trims.map((t) => t.fuelType).filter(Boolean)));
+  const latestUsedStat = model.marketStats[0];
+  const { faqs, guides, faqJsonLd } = buildModelFaqAndGuides({
+    kind: "new",
+    displayName,
+    modelName: model.nameKo,
+    minPrice: model.minPrice,
+    maxPrice: model.maxPrice,
+    fuelTypes,
+    latestUsedYear: latestUsedStat?.year,
+    latestUsedAvgPrice: latestUsedStat?.avgPrice,
+    latestDepreciationRate: latestUsedStat?.depreciationRate,
+    pageUrl,
+  });
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -159,7 +177,7 @@ export default async function CarDetailPage({ params }: Props) {
       {
         "@type": "Car",
         "@id": `${pageUrl}#car`,
-        name: carDisplayName(model.brand.nameKo, model.nameKo),
+        name: displayName,
         url: pageUrl,
         image: model.imageUrl || "https://car.huzy.net/icon-512.png",
         brand: { "@type": "Brand", name: model.brand.nameKo },
@@ -176,6 +194,7 @@ export default async function CarDetailPage({ params }: Props) {
           url: pageUrl,
         },
       },
+      faqJsonLd,
     ],
   };
 
@@ -455,6 +474,13 @@ export default async function CarDetailPage({ params }: Props) {
           ))}
         </div>
       </section>
+
+      <ModelFaqGuideSection
+        modelName={model.nameKo}
+        faqs={faqs}
+        guides={guides}
+        accent="blue"
+      />
 
       <RelatedModelsSection
         current={{

@@ -9,6 +9,8 @@ import AdBanner from "@/components/ads/ad-banner";
 import { CarImage } from "@/components/cars/car-image";
 import { DEFAULT_OG_IMAGE, carDisplayName } from "@/lib/metadata";
 import { RelatedModelsSection } from "@/components/cars/related-models-section";
+import { ModelFaqGuideSection } from "@/components/cars/model-faq-guide-section";
+import { buildModelFaqAndGuides } from "@/lib/model-guide-faq";
 import { buildBreadcrumbListJsonLd } from "@/lib/seo-jsonld";
 import {
   Car,
@@ -140,6 +142,21 @@ export default async function UsedCarModelTrendsPage({ params }: Props) {
       : undefined;
 
   const pageUrl = `https://car.huzy.net/used-cars/${model.brand.slug}/${model.slug}`;
+  const displayName = carDisplayName(model.brand.nameKo, model.nameKo);
+  const fuelTypes = Array.from(new Set(model.usedCars.map((u) => u.fuelType).filter(Boolean)));
+  const { faqs, guides, faqJsonLd } = buildModelFaqAndGuides({
+    kind: "used",
+    displayName,
+    modelName: model.nameKo,
+    minPrice: model.minPrice,
+    maxPrice: model.maxPrice,
+    fuelTypes,
+    latestUsedYear: latestStat?.year,
+    latestUsedAvgPrice: latestStat?.avgPrice,
+    latestDepreciationRate: latestStat?.depreciationRate,
+    pageUrl,
+  });
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -155,7 +172,7 @@ export default async function UsedCarModelTrendsPage({ params }: Props) {
       {
         "@type": "Product",
         "@id": `${pageUrl}#product`,
-        name: `${carDisplayName(model.brand.nameKo, model.nameKo)} 중고차`,
+        name: `${displayName} 중고차`,
         url: pageUrl,
         image: model.imageUrl || "https://car.huzy.net/icon-512.png",
         brand: { "@type": "Brand", name: model.brand.nameKo },
@@ -164,6 +181,7 @@ export default async function UsedCarModelTrendsPage({ params }: Props) {
         mainEntityOfPage: pageUrl,
         ...(usedCarOffers ? { offers: usedCarOffers } : {}),
       },
+      faqJsonLd,
     ],
   };
 
@@ -381,6 +399,13 @@ export default async function UsedCarModelTrendsPage({ params }: Props) {
           ))}
         </div>
       </section>
+
+      <ModelFaqGuideSection
+        modelName={model.nameKo}
+        faqs={faqs}
+        guides={guides}
+        accent="amber"
+      />
 
       <RelatedModelsSection
         current={{
