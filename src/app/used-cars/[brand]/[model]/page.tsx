@@ -54,8 +54,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const displayName = carDisplayName(model.brand.nameKo, model.nameKo);
-  const title = `${displayName} 중고차 실거래 시세·감가율 분석 | CAR HUZY`;
-  const description = `${displayName} 연식별 중고차 실거래 시세 및 감가율 통계. 신차 대비 잔가율, 사고 유무별 시세표, 무사고 인증 매물 가격 비교.`;
+  const title = `${displayName} 중고차 추정 시세·감가율 분석 | CAR HUZY`;
+  const description = `${displayName} 연식별 중고차 추정 시세 및 감가율 통계. 등록 매물 가격을 비교하고 할부금과 이전비를 계산해 보세요.`;
   const url = `https://car.huzy.net/used-cars/${brandSlug}/${modelSlug}`;
 
   return {
@@ -125,16 +125,16 @@ export default async function UsedCarModelTrendsPage({ params }: Props) {
   }));
 
   const latestStat = model.marketStats[0];
-  const offerLowPrice = latestStat && latestStat.minPrice > 0 ? Math.round(latestStat.minPrice) : model.minPrice;
-  const offerHighPrice = latestStat && latestStat.maxPrice > 0 ? Math.round(latestStat.maxPrice) : model.maxPrice;
+  const listingPrices = model.usedCars.map((car) => car.price).filter((price) => price > 0);
+  const listingPrice = listingPrices[0];
   const usedCarOffers =
-    offerLowPrice > 0
+    listingPrices.length > 0
       ? {
           "@type": "AggregateOffer",
           priceCurrency: "KRW",
-          lowPrice: offerLowPrice,
-          highPrice: offerHighPrice > 0 ? offerHighPrice : offerLowPrice,
-          offerCount: Math.max(1, model.marketStats.length),
+          lowPrice: Math.min(...listingPrices),
+          highPrice: Math.max(...listingPrices),
+          offerCount: listingPrices.length,
           itemCondition: "https://schema.org/UsedCondition",
           availability: "https://schema.org/InStock",
           url: `https://car.huzy.net/used-cars/${model.brand.slug}/${model.slug}`,
@@ -177,7 +177,7 @@ export default async function UsedCarModelTrendsPage({ params }: Props) {
         image: model.imageUrl || "https://car.huzy.net/icon-512.png",
         brand: { "@type": "Brand", name: model.brand.nameKo },
         model: model.nameKo,
-        description: `${model.nameKo} 연식별 중고차 실거래 시세 및 감가율 통계`,
+        description: `${model.nameKo} 연식별 중고차 추정 시세 및 감가율 통계`,
         mainEntityOfPage: pageUrl,
         ...(usedCarOffers ? { offers: usedCarOffers } : {}),
       },
@@ -262,7 +262,7 @@ export default async function UsedCarModelTrendsPage({ params }: Props) {
                 <span>연식별 중고차 시세 변동 추이</span>
               </h2>
               <p className="text-xs text-slate-400 mt-0.5">
-                등록 매물 호가 및 실거래 데이터를 종합한 연식별 시세 곡선입니다.
+                {chartData.length ? "등록 매물과 시세 통계로 추정한 연식별 가격입니다." : "아직 집계된 연식별 시세가 없습니다."}
               </p>
             </div>
             <span className="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">
@@ -271,7 +271,7 @@ export default async function UsedCarModelTrendsPage({ params }: Props) {
           </div>
 
           <div className="min-h-[288px]">
-            <PriceTrendChart data={chartData} />
+            {chartData.length > 0 && <PriceTrendChart data={chartData} />}
           </div>
 
           <div className="p-3 bg-slate-50 rounded-xl text-[11px] text-slate-500 flex items-center gap-1.5 border border-slate-100">
@@ -314,10 +314,11 @@ export default async function UsedCarModelTrendsPage({ params }: Props) {
       {/* Active Listings for this model */}
       <div className="space-y-4">
         <h2 className="text-xl font-black text-slate-900 tracking-tight">
-          {model.nameKo} 현재 판매 중인 추천 실매물
+          {model.nameKo} 등록 매물
         </h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {!model.usedCars.length && <p className="text-sm text-slate-500">현재 등록된 매물이 없습니다.</p>}
           {model.usedCars.map((u) => (
             <div
               key={u.id}
@@ -382,8 +383,8 @@ export default async function UsedCarModelTrendsPage({ params }: Props) {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {[
             { href: `/calculator/budget?brand=${model.brand.slug}&carType=USED`, title: "내 예산으로 중고차 진단", desc: "보유 현금·월 납입 한도 기준 추천" },
-            { href: `/calculator/installment?price=${model.usedCars[0]?.price || model.minPrice}`, title: "중고차 할부 월납 계산", desc: "금리·기간별 총 이자 비교" },
-            { href: `/calculator/tax?price=${model.usedCars[0]?.price || model.minPrice}`, title: "중고차 취등록세·이전비", desc: "7% 취득세·공채 비용 확인" },
+            { href: listingPrice ? `/calculator/installment?price=${listingPrice}` : "/calculator/installment", title: "중고차 할부 월납 계산", desc: "금리·기간별 총 이자 비교" },
+            { href: listingPrice ? `/calculator/tax?price=${listingPrice}` : "/calculator/tax", title: "중고차 취등록세·이전비", desc: "7% 취득세·공채 비용 확인" },
             { href: `/compare?car1=${encodeURIComponent(model.slug)}`, title: `${model.nameKo} 경쟁 모델 비교`, desc: "동급 차종 감가율·유지비 비교" },
             { href: `/new-cars/${model.brand.slug}`, title: `${model.brand.nameKo} 신차 가격표`, desc: "브랜드 전 모델 신차 라인업" },
             { href: `/used-cars/${model.brand.slug}`, title: `${model.brand.nameKo} 중고차 시세 전체`, desc: "브랜드 모델별 감가율·매물" },
