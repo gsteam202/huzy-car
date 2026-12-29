@@ -10,6 +10,8 @@ import {
   ADSENSE_STATE_BINDING,
   isAllowedAdHost,
   shouldRenderAdsense,
+  requiresAdDocumentNavigation,
+  safeDocumentCallback,
 } from "../src/lib/adsense";
 import { siteMetadata } from "../src/lib/metadata";
 
@@ -38,6 +40,38 @@ describe("CAR HUZY AdSense SSR, manifest, SEO regression", () => {
     assert.equal(shouldRenderAdsense("/community/write", "car.huzy.net"), false);
     assert.equal(shouldRenderAdsense("/", "localhost"), false);
     assert.equal(shouldRenderAdsense("/", "127.0.0.1"), false);
+  });
+
+  it("keeps every legal and account route dark without affecting lookalike public paths", () => {
+    for (const prefix of ["/privacy", "/terms", "/agreement", "/admin", "/mypage", "/auth", "/community/write", "/api"]) {
+      for (const suffix of ["", "/", "/child", "/child.html", "?x=1", "#notice"]) {
+        assert.equal(shouldRenderAdsense(prefix + suffix, "car.huzy.net"), false, prefix + suffix);
+      }
+    }
+    for (const path of ["/privacy-guide", "/terms-of-car", "/agreement-model", "/community/writer", "/calculator", "/guide"]) {
+      assert.equal(shouldRenderAdsense(path, "car.huzy.net"), true, path);
+    }
+  });
+
+  it("uses a fresh document only across the ad policy boundary", () => {
+    for (const path of ["/privacy", "/terms", "/agreement", "/auth/login?callbackUrl=/mypage", "/mypage", "/admin", "/community/write"]) {
+      assert.equal(requiresAdDocumentNavigation("/guide", path), true);
+      assert.equal(requiresAdDocumentNavigation(path, "/guide"), true);
+    }
+    assert.equal(requiresAdDocumentNavigation("/guide", "/new-cars?q=car"), false);
+    assert.equal(requiresAdDocumentNavigation("/auth/login", "/auth/register"), false);
+    assert.equal(requiresAdDocumentNavigation("/mypage", "/admin"), false);
+    assert.equal(requiresAdDocumentNavigation("/guide", "https://example.net"), false);
+    assert.equal(requiresAdDocumentNavigation(null, "/guide"), true);
+  });
+
+  it("preserves safe same-origin login callback destinations without unsafe native URLs", () => {
+    const origin = "https://car.huzy.net";
+    assert.equal(safeDocumentCallback("/mypage?tab=saved#list", origin), "/mypage?tab=saved#list");
+    assert.equal(safeDocumentCallback(origin + "/community/123", origin), "/community/123");
+    for (const value of [null, "https://example.net/a", "//example.net/a", "javascript:alert(1)", origin + "//example.net/a"]) {
+      assert.equal(safeDocumentCallback(value, origin), "/");
+    }
   });
 
   it("wires the SSR adsbygoogle script into the root layout and keeps state events", () => {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import {
   ADSENSE_CLIENT_ID,
@@ -39,16 +39,22 @@ function markFailed() {
 
 /**
  * The adsbygoogle.js loader is rendered directly in the server HTML <head> by
- * the root layout. This client component only syncs its state and injects the
- * loader on client-side navigations that enter a monetized public route from an
- * excluded route (e.g. admin/auth), without ever duplicating the script.
+ * the root layout. Supported cross-policy links use native navigation. If an
+ * unexpected SPA transition crosses the boundary, reload instead of retaining
+ * an SDK in the dark document or injecting it into a previously dark one.
  */
-export default function AdsenseScript() {
+export default function AdsenseScript({ documentAdsense }: { documentAdsense: boolean }) {
   const pathname = usePathname();
+  const initialPath = useRef(pathname);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    if (!shouldRenderAdsense(pathname || "/", window.location.hostname)) return;
+    const eligible = shouldRenderAdsense(pathname || "/", window.location.hostname);
+    if (eligible !== documentAdsense) {
+      if (pathname !== initialPath.current) window.location.reload();
+      return;
+    }
+    if (!eligible) return;
 
     const existing = document.getElementById(ADSENSE_SCRIPT_ID);
     if (existing) {
@@ -64,7 +70,7 @@ export default function AdsenseScript() {
     script.addEventListener("load", markReady);
     script.addEventListener("error", markFailed);
     document.head.appendChild(script);
-  }, [pathname]);
+  }, [pathname, documentAdsense]);
 
   return null;
 }

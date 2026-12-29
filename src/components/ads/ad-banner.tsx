@@ -2,6 +2,7 @@
 
 import { memo, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
+import { shouldRenderAdsense } from "@/lib/adsense";
 import {
   createAdMeasurement,
   observeAdSlot,
@@ -379,6 +380,7 @@ function AdSlotContent({
 
 export function AdSlot(props: AdSlotProps) {
   const pathname = usePathname();
+  if (!shouldRenderAdsense(pathname)) return null;
   return (
     <AdSlotContent
       key={`${pathname}:${props.placement || props.slot}:${props.slot}`}

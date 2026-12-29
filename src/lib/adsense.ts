@@ -15,13 +15,32 @@ export function isAllowedAdHost(hostname?: string | null): boolean {
   return true;
 }
 
-const NON_MONETIZED_PATHS = ["/admin", "/mypage", "/auth", "/community/write", "/api"];
+const NON_MONETIZED_PATHS = ["/admin", "/mypage", "/auth", "/community/write", "/api", "/privacy", "/terms", "/agreement"];
 
 export function shouldRenderAdsense(pathname: string | null | undefined, hostname?: string | null): boolean {
   if (!isAllowedAdHost(hostname)) return false;
   const path = (pathname || "/").split("?")[0].split("#")[0] || "/";
   if (NON_MONETIZED_PATHS.some((prefix) => path === prefix || path.startsWith(`${prefix}/`))) return false;
   return true;
+}
+
+// Cross the ad policy boundary with a new document, so a loaded SDK never
+// survives a supported public-to-private navigation in the shared layout.
+export function requiresAdDocumentNavigation(from: string | null, to: string): boolean {
+  if (!to.startsWith("/") || to.startsWith("//")) return false;
+  return from === null || shouldRenderAdsense(from) !== shouldRenderAdsense(to);
+}
+
+export function safeDocumentCallback(value: string | null | undefined, origin: string): string {
+  try {
+    const target = new URL(value || "/", origin);
+    if (target.origin !== origin || !["http:", "https:"].includes(target.protocol)) return "/";
+    // A path beginning with // must not become a network-path reference when assigned.
+    if (target.pathname.startsWith("//")) return "/";
+    return target.pathname + target.search + target.hash;
+  } catch {
+    return "/";
+  }
 }
 
 // Binds the SSR <script id="google-adsense"> load/error state to the globals and

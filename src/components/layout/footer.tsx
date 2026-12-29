@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ads/ad-route-link";
 import { ShieldCheck, Info, Car } from "lucide-react";
 
 export function Footer() {

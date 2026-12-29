@@ -2,12 +2,12 @@
 
 import { useState, useEffect, Suspense } from "react";
 import { signIn } from "next-auth/react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
+import { safeDocumentCallback } from "@/lib/adsense";
 import Link from "next/link";
 import { Car, Lock, Mail, ArrowRight, ShieldCheck } from "lucide-react";
 
 function LoginForm() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const callbackUrl = searchParams.get("callbackUrl") || "/";
 
@@ -47,8 +47,8 @@ function LoginForm() {
       if (res?.error) {
         setError(res.error);
       } else {
-        router.push(callbackUrl);
-        router.refresh();
+        // Prefer the auth server callback and keep it same-origin before a fresh document.
+        window.location.assign(safeDocumentCallback(res?.url || callbackUrl, window.location.origin));
       }
     } catch (err: any) {
       setError(err.message || "로그인 처리 중 오류가 발생했습니다.");

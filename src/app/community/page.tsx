@@ -9,7 +9,7 @@ import {
 } from '@/lib/catalog-pagination';
 import { CatalogPagination } from '@/components/common/catalog-pagination';
 import { Fragment } from "react";
-import Link from "next/link";
+import Link from "@/components/ads/ad-route-link";
 import { prisma } from "@/lib/db";
 import { MessageSquare, Eye, ThumbsUp, MessageCircle, PenSquare } from "lucide-react";
 import AdBanner from "@/components/ads/ad-banner";

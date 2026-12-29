@@ -72,7 +72,7 @@ export default async function RootLayout({
   return (
     <html lang="ko">
       <head>
-        <meta name="google-adsense-account" content="ca-pub-7785149213798356" />
+        {renderSsrAdsense && <meta name="google-adsense-account" content="ca-pub-7785149213798356" />}
         <link
           rel="alternate"
           type="application/rss+xml"
@@ -98,12 +98,14 @@ export default async function RootLayout({
             />
           </>
         )}
-        <Script
-          id="google-adsense-ad-blocking-recovery"
-          async
-          src="https://fundingchoicesmessages.google.com/i/pub-7785149213798356?ers=1"
-          strategy="afterInteractive"
-        />
+        {renderSsrAdsense && (
+          <Script
+            id="google-adsense-ad-blocking-recovery"
+            async
+            src="https://fundingchoicesmessages.google.com/i/pub-7785149213798356?ers=1"
+            strategy="afterInteractive"
+          />
+        )}
         {/* Google Tag Manager */}
         <Script
           async
@@ -123,8 +125,8 @@ export default async function RootLayout({
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />
-          <AdBlockDetector />
-          <AdsenseScript />
+          {renderSsrAdsense && <AdBlockDetector />}
+          <AdsenseScript documentAdsense={renderSsrAdsense} />
         </Providers>
       </body>
     </html>

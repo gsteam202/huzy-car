@@ -1,13 +1,11 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { PenSquare, ArrowLeft } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ads/ad-route-link";
 
 export default function WritePostPage() {
-  const router = useRouter();
   const { data: session, status } = useSession();
 
   const [boards, setBoards] = useState<any[]>([]);
@@ -62,7 +60,9 @@ export default function WritePostPage() {
       });
       const data = await res.json();
       if (data.success) {
-        router.push(`/community/${data.data.id}`);
+        // A new document is required when leaving this ad-free write page.
+        // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+        window.location.assign(`/community/${data.data.id}`);
       } else {
         setError(data.error || "게시글 작성에 실패했습니다.");
       }

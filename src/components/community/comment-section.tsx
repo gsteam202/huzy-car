@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useSession } from "next-auth/react";
-import Link from "next/link";
+import Link from "@/components/ads/ad-route-link";
 import { MessageCircle, ThumbsUp, Send } from "lucide-react";
 
 interface CommentItem {

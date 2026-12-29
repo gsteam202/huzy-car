@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { shouldRenderAdsense, isAllowedAdHost } from "@/lib/adsense";
 import { ShieldAlert, RefreshCw, X, CheckCircle2, AlertCircle } from "lucide-react";
 
 const AD_BLOCKING_RECOVERY_SCRIPT_ID = "google-adsense-ad-blocking-recovery";
@@ -8,6 +10,7 @@ const GOOGLE_FC_PRESENT_SCRIPT_ID = "googlefc-present-signal";
 const DISMISS_KEY = "car_huzy_adblock_dismissed_until";
 
 export function AdBlockDetector() {
+  const allowedPath = shouldRenderAdsense(usePathname());
   const [adBlockDetected, setAdBlockDetected] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
 
@@ -17,7 +20,7 @@ export function AdBlockDetector() {
 
   // 1. Google Funding Choices Official Ad-Blocking Recovery Script Injection
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (typeof window === "undefined" || !allowedPath || !isAllowedAdHost(window.location.hostname)) return;
 
     if (!document.getElementById(AD_BLOCKING_RECOVERY_SCRIPT_ID)) {
       const recoveryScript = document.createElement("script");
@@ -50,11 +53,11 @@ export function AdBlockDetector() {
       `;
       document.head.appendChild(presentScript);
     }
-  }, [publisherId]);
+  }, [publisherId, allowedPath]);
 
   // 2. Client-side Multi-Vector AdBlock Detection & Modal Trigger
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (typeof window === "undefined" || !allowedPath || !isAllowedAdHost(window.location.hostname)) return;
 
     // Check if user dismissed today (within 24 hours)
     try {
@@ -130,7 +133,7 @@ export function AdBlockDetector() {
       clearTimeout(probeTimer);
       window.removeEventListener("adsense-error", onAdsenseError);
     };
-  }, []);
+  }, [allowedPath]);
 
   const handleDismissToday = () => {
     try {
@@ -150,7 +153,7 @@ export function AdBlockDetector() {
     window.location.reload();
   };
 
-  if (!isOpen || !adBlockDetected) return null;
+  if (!allowedPath || !isOpen || !adBlockDetected) return null;
 
   return (
     <div
