@@ -2,7 +2,7 @@
 
 import { memo, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
-import { shouldRenderAdsense } from "@/lib/adsense";
+import { isAdSlotRequestable, shouldRenderAdsense } from "@/lib/adsense";
 import {
   createAdMeasurement,
   observeAdSlot,
@@ -88,9 +88,11 @@ const GoogleUnit = memo(function GoogleUnit({
       ) {
         return;
       }
-      const currentWidth = node.getBoundingClientRect().width;
-      if (currentWidth < minimum) {
+      // ResizeObserver can run before the active reservation has expanded.
+      // Re-read both the unit and its real wrapper for every deferred attempt.
+      if (!isAdSlotRequestable(node, minimum, configuration.format === "horizontal")) {
         if (++attempts < maxAttempts) {
+          clearTimeout(timer);
           timer = setTimeout(push, 150);
         }
         return;
@@ -113,6 +115,7 @@ const GoogleUnit = memo(function GoogleUnit({
           ) &&
           ++attempts < maxAttempts
         ) {
+          clearTimeout(timer);
           timer = setTimeout(push, 200);
         } else {
           pushed.current = true;
@@ -127,6 +130,8 @@ const GoogleUnit = memo(function GoogleUnit({
         if (!pushed.current) push();
       });
       resizeObserver.observe(node);
+      const wrapper = node.closest("aside[data-ad-placement]");
+      if (wrapper) resizeObserver.observe(wrapper);
     }
 
     timer = setTimeout(push, 50);

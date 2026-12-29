@@ -9,6 +9,7 @@ import {
   ADSENSE_SRC,
   ADSENSE_STATE_BINDING,
   isAllowedAdHost,
+  isAdSlotRequestable,
   shouldRenderAdsense,
   requiresAdDocumentNavigation,
   safeDocumentCallback,
@@ -134,5 +135,61 @@ describe("CAR HUZY AdSense SSR, manifest, SEO regression", () => {
     assert.ok(disallow.includes("/admin/"));
     assert.ok(disallow.includes("/auth/"));
     assert.ok(disallow.includes("/community/write"));
+  });
+});
+
+
+describe("manual ad reservation visibility", () => {
+  it("rejects collapsed, hidden and zero-width slots at each attempt without blocking fluid auto units", () => {
+    type Dimensions = { width: number; height: number };
+    type Style = Pick<CSSStyleDeclaration, "display" | "visibility" | "opacity" | "contentVisibility">;
+    const style = (): Style => ({ display: "block", visibility: "visible", opacity: "1", contentVisibility: "visible" });
+    const make = (rect: Dimensions, parentElement: object | null = null) => ({
+      parentElement,
+      getBoundingClientRect: () => rect,
+      style: style(),
+    });
+    const ancestor = make({ width: 1088, height: 250 });
+    const reservation = { width: 1088, height: 250 };
+    const wrapper = {
+      ...make(reservation, ancestor),
+      dataset: { adActive: "true" },
+      classList: { contains: (value: string) => value === "ad-slot-collapsed" && collapsed },
+    };
+    let collapsed = false;
+    const unitRect = { width: 1088, height: 0 };
+    const unit = {
+      ...make(unitRect, wrapper),
+      isConnected: true,
+      closest: () => wrapper,
+    };
+    const requestable = (horizontal = false) => isAdSlotRequestable(
+      unit as unknown as HTMLElement, 120, horizontal, (element) => (element as unknown as { style: Style }).style,
+    );
+    assert.equal(requestable(), true, "desktop responsive auto needs visible reserved wrapper, not intrinsic pre-fill height");
+    assert.equal(requestable(true), false, "horizontal pre-fill unit should have explicit height");
+    unitRect.height = 50;
+    assert.equal(requestable(true), true);
+    unit.isConnected = false; assert.equal(requestable(), false); unit.isConnected = true;
+    unitRect.width = 0; assert.equal(requestable(), false); unitRect.width = 1088;
+    reservation.width = 0; assert.equal(requestable(), false); reservation.width = 1088;
+    reservation.height = 0; assert.equal(requestable(), false, "width alone cannot request in collapsed reservation"); reservation.height = 250;
+    collapsed = true; assert.equal(requestable(), false); collapsed = false;
+    wrapper.dataset.adActive = "false"; assert.equal(requestable(), false); wrapper.dataset.adActive = "true";
+    ancestor.style.display = "none"; assert.equal(requestable(), false, "desktop hidden mobile-only ancestor"); ancestor.style.display = "block";
+    wrapper.style.visibility = "hidden"; assert.equal(requestable(), false); wrapper.style.visibility = "visible";
+    ancestor.style.contentVisibility = "hidden"; assert.equal(requestable(), false); ancestor.style.contentVisibility = "visible";
+    wrapper.style.opacity = "0"; assert.equal(requestable(), false); wrapper.style.opacity = "1";
+    ancestor.style.opacity = "0"; assert.equal(requestable(), false); ancestor.style.opacity = "1";
+    assert.equal(requestable(), true, "becoming visible is allowed once; GoogleUnit retains existing push-once ref");
+  });
+  it("checks the real wrapper again before each delayed push and observes its resize without automatic refresh", () => {
+    const src = fs.readFileSync(path.join(root, "src/components/ads/ad-banner.tsx"), "utf8");
+    const push = src.slice(src.indexOf("const push = () =>"), src.indexOf("let resizeObserver"));
+    assert.ok(push.includes("pushed.current"));
+    assert.ok(push.indexOf("isAdSlotRequestable(node, minimum") >= 0);
+    assert.ok(push.indexOf("isAdSlotRequestable(node, minimum") < push.indexOf("ads.adsbygoogle.push({})"));
+    assert.ok(src.includes("resizeObserver.observe(wrapper)"));
+    assert.equal((push.match(/ads\.adsbygoogle\.push\(\{\}\)/g) || []).length, 1);
   });
 });
