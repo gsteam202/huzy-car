@@ -10,6 +10,9 @@ import {
   ADSENSE_STATE_BINDING,
   isAllowedAdHost,
   isAdSlotRequestable,
+  isAdReservationVisible,
+  arePendingManualAdsVisible,
+  createManualAdQueueExposure,
   shouldRenderAdsense,
   requiresAdDocumentNavigation,
   safeDocumentCallback,
@@ -153,6 +156,7 @@ describe("manual ad reservation visibility", () => {
     const reservation = { width: 1088, height: 250 };
     const wrapper = {
       ...make(reservation, ancestor),
+      isConnected: true,
       dataset: { adActive: "true" },
       classList: { contains: (value: string) => value === "ad-slot-collapsed" && collapsed },
     };
@@ -160,6 +164,9 @@ describe("manual ad reservation visibility", () => {
     const unitRect = { width: 1088, height: 0 };
     const unit = {
       ...make(unitRect, wrapper),
+      dataset: {} as Record<string,string>,
+      hasAttribute: () => false,
+      classList: { contains: () => false },
       isConnected: true,
       closest: () => wrapper,
     };
@@ -182,6 +189,26 @@ describe("manual ad reservation visibility", () => {
     wrapper.style.opacity = "0"; assert.equal(requestable(), false); wrapper.style.opacity = "1";
     ancestor.style.opacity = "0"; assert.equal(requestable(), false); ancestor.style.opacity = "1";
     assert.equal(requestable(), true, "becoming visible is allowed once; GoogleUnit retains existing push-once ref");
+    const readStyle = (element: Element) => (element as unknown as { style: Style }).style;
+    assert.equal(isAdReservationVisible(wrapper as unknown as HTMLElement, 120, readStyle), true);
+    reservation.height = 0;
+    assert.equal(isAdReservationVisible(wrapper as unknown as HTMLElement, 120, readStyle), false, "no pre-mount during collapse transition");
+    assert.equal(arePendingManualAdsVisible([unit as unknown as HTMLElement], readStyle), false);
+    reservation.height = 250;
+    const other = { ...unit, dataset: {} as Record<string, string>, closest: () => wrapper, style: { ...unit.style } };
+    assert.equal(arePendingManualAdsVisible([unit, other] as unknown as HTMLElement[], readStyle), true, "concurrent eligible reservations");
+    other.style.opacity = "0";
+    assert.equal(arePendingManualAdsVisible([unit, other] as unknown as HTMLElement[], readStyle), false, "hidden pending unit blocks document-wide queue");
+    const exposures = createManualAdQueueExposure();
+    exposures.mark([unit as unknown as HTMLElement]);
+    assert.equal(exposures.beginWithdrawal(unit as unknown as HTMLElement), false, "exposed slot may already be requested even without status");
+    assert.equal(exposures.beginWithdrawal(other as unknown as HTMLElement), true, "withdraw only a never-exposed hidden pending unit");
+    assert.equal(exposures.beginWithdrawal(other as unknown as HTMLElement), false, "withdraw only once");
+    other.style.opacity = "1";
+    assert.equal(arePendingManualAdsVisible([unit, other] as unknown as HTMLElement[], readStyle), false, "withdrawing node remains ineligible until React removes it");
+    assert.equal(arePendingManualAdsVisible([unit] as unknown as HTMLElement[], readStyle), true, "visible queue recovers after unexposed unit leaves");
+    const alreadyMarked = { ...other, dataset: {}, hasAttribute: () => true };
+    assert.equal(exposures.beginWithdrawal(alreadyMarked as unknown as HTMLElement), false, "requested/filled units stay mounted");
   });
   it("checks the real wrapper again before each delayed push and observes its resize without automatic refresh", () => {
     const src = fs.readFileSync(path.join(root, "src/components/ads/ad-banner.tsx"), "utf8");
@@ -190,6 +217,12 @@ describe("manual ad reservation visibility", () => {
     assert.ok(push.indexOf("isAdSlotRequestable(node, minimum") >= 0);
     assert.ok(push.indexOf("isAdSlotRequestable(node, minimum") < push.indexOf("ads.adsbygoogle.push({})"));
     assert.ok(src.includes("resizeObserver.observe(wrapper)"));
+    assert.ok(push.indexOf("arePendingManualAdsVisible(pending)") >= 0);
+    assert.ok(push.indexOf("arePendingManualAdsVisible(pending)") < push.indexOf("ads.adsbygoogle.push({})"));
+    assert.ok(push.indexOf("adQueueExposure.mark(pending)") < push.indexOf("ads.adsbygoogle.push({})"));
+    assert.ok(src.indexOf("isAdReservationVisible(node, 120)") < src.indexOf("setConfiguration({"));
+    assert.ok(src.includes('attributeFilter: ["data-adsbygoogle-status", "data-car-ad-withdrawing"]'));
+    assert.ok(src.includes('window.addEventListener("resize", wake)'));
     assert.equal((push.match(/ads\.adsbygoogle\.push\(\{\}\)/g) || []).length, 1);
   });
 });

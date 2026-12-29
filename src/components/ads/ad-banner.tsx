@@ -1,8 +1,11 @@
 "use client";
 
-import { memo, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { memo, useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
-import { isAdSlotRequestable, shouldRenderAdsense } from "@/lib/adsense";
+import {
+  arePendingManualAdsVisible, createManualAdQueueExposure, getPendingManualAds,
+  isAdReservationVisible, isAdSlotRequestable, shouldRenderAdsense,
+} from "@/lib/adsense";
 import {
   createAdMeasurement,
   observeAdSlot,
@@ -27,6 +30,7 @@ export const SLOTS: Record<string, string> = {
 export type AdFormat = "auto" | "horizontal" | "rectangle" | "autorelaxed";
 
 const subscribeNoop = () => () => {};
+const adQueueExposure = createManualAdQueueExposure();
 
 export type AdSlotProps = {
   slot?: string;
@@ -54,12 +58,14 @@ const GoogleUnit = memo(function GoogleUnit({
   placement,
   onStatus,
   onOptimizedEmpty,
+  onUnrequestedHidden,
 }: {
   configuration: Configuration;
   slot: string;
   placement: string;
   onStatus: (value: string) => void;
   onOptimizedEmpty: (value: boolean) => void;
+  onUnrequestedHidden: () => void;
 }) {
   const ins = useRef<HTMLModElement>(null);
   const pushed = useRef(false);
@@ -78,6 +84,13 @@ const GoogleUnit = memo(function GoogleUnit({
     const maxAttempts = 15;
     let cancelled = false;
     const minimum = typeof configuration.width === "number" ? configuration.width : 120;
+    let queueObserver: MutationObserver | undefined;
+    const retry = (delay: number) => {
+      if (++attempts < maxAttempts) {
+        clearTimeout(timer);
+        timer = setTimeout(push, delay);
+      }
+    };
 
     const push = () => {
       if (
@@ -88,20 +101,43 @@ const GoogleUnit = memo(function GoogleUnit({
       ) {
         return;
       }
-      // ResizeObserver can run before the active reservation has expanded.
-      // Re-read both the unit and its real wrapper for every deferred attempt.
-      if (!isAdSlotRequestable(node, minimum, configuration.format === "horizontal")) {
-        if (++attempts < maxAttempts) {
-          clearTimeout(timer);
-          timer = setTimeout(push, 150);
-        }
-        return;
-      }
       if (node.hasAttribute("data-adsbygoogle-status")) {
         pushed.current = true;
+        queueObserver?.disconnect();
         return;
       }
+      if (!isAdSlotRequestable(node, minimum, configuration.format === "horizontal")) {
+        if (adQueueExposure.beginWithdrawal(node)) {
+          cancelled = true;
+          queueObserver?.disconnect();
+          onUnrequestedHidden();
+          return;
+        }
+        // Exposed units might already be requested; never unmount or refresh.
+        retry(150);
+        return;
+      }
+      const pending = getPendingManualAds();
+      if (!pending.includes(node) || !arePendingManualAdsVisible(pending)) {
+        queueObserver?.disconnect();
+        if (typeof MutationObserver !== "undefined") {
+          queueObserver = new MutationObserver(push);
+          for (const other of pending) {
+            queueObserver.observe(other, { attributes: true, attributeFilter: ["data-adsbygoogle-status", "data-car-ad-withdrawing"] });
+            if (other.parentElement) queueObserver.observe(other.parentElement, { childList: true });
+          }
+        }
+        retry(150);
+        return;
+      }
+      queueObserver?.disconnect();
       try {
+        // Re-read the actual caller immediately before the global queue call.
+        if (!isAdSlotRequestable(node, minimum, configuration.format === "horizontal")) {
+          retry(150);
+          return;
+        }
+        adQueueExposure.mark(pending);
         const ads = window as unknown as { adsbygoogle?: object[] };
         ads.adsbygoogle = ads.adsbygoogle || [];
         ads.adsbygoogle.push({});
@@ -139,6 +175,9 @@ const GoogleUnit = memo(function GoogleUnit({
       if (document.visibilityState === "visible" && !pushed.current) push();
     };
     document.addEventListener("visibilitychange", wake);
+    window.addEventListener("resize", wake);
+    const reservation = node.closest("aside[data-ad-placement]");
+    reservation?.addEventListener("transitionend", wake);
 
     const stopStatus = observeAdSlot(
       node,
@@ -153,11 +192,14 @@ const GoogleUnit = memo(function GoogleUnit({
       cancelled = true;
       clearTimeout(timer);
       resizeObserver?.disconnect();
+      queueObserver?.disconnect();
+      window.removeEventListener("resize", wake);
+      reservation?.removeEventListener("transitionend", wake);
       document.removeEventListener("visibilitychange", wake);
       stopStatus();
       stopSpace();
     };
-  }, [configuration, slot, placement, onOptimizedEmpty]);
+  }, [configuration, slot, placement, onOptimizedEmpty, onUnrequestedHidden]);
 
   const isHorizontalBanner = configuration.format === "horizontal";
 
@@ -220,6 +262,13 @@ function AdSlotContent({
   const [status, setStatus] = useState("pending");
   const [optimizedEmpty, setOptimizedEmpty] = useState(false);
   const frozen = useRef(false);
+  const onUnrequestedHidden = useCallback(() => {
+    // Keep frozen until React commits removal of the withdrawing ins.
+    setConfiguration(null);
+  }, []);
+  useEffect(() => {
+    if (configuration === null) frozen.current = false;
+  }, [configuration]);
 
   // Check if local dev environment
   const local = useSyncExternalStore(
@@ -251,6 +300,7 @@ function AdSlotContent({
     // Top-of-page slots initialize immediately; below-fold mobile and desktop slots wait for viewport intersection.
     let near =
       isInitialInView ||
+      inView ||
       !("IntersectionObserver" in window);
 
     const fallback = near ? setTimeout(() => setInView(true), 0) : undefined;
@@ -272,8 +322,8 @@ function AdSlotContent({
         return;
       }
 
-      const width = node.getBoundingClientRect().width;
-      if (width < 120) return;
+      // Do not mount an unprocessed ins until its reservation really expanded.
+      if (!isAdReservationVisible(node, 120)) return;
 
       frozen.current = true;
       setStatus("pending");
@@ -314,6 +364,8 @@ function AdSlotContent({
     window.addEventListener("care-adsense-error", prepare);
     window.addEventListener("adsense-error", prepare);
     document.addEventListener("visibilitychange", prepare);
+    window.addEventListener("resize", prepare);
+    node.addEventListener("transitionend", prepare);
 
     prepare();
 
@@ -327,8 +379,10 @@ function AdSlotContent({
       window.removeEventListener("care-adsense-error", prepare);
       window.removeEventListener("adsense-error", prepare);
       document.removeEventListener("visibilitychange", prepare);
+      window.removeEventListener("resize", prepare);
+      node.removeEventListener("transitionend", prepare);
     };
-  }, [isInitialInView, local, baseSlotId, actualPlacement, desktopFormat, mobileFormat, compact]);
+  }, [isInitialInView, inView, configuration, local, baseSlotId, actualPlacement, desktopFormat, mobileFormat, compact]);
 
   if (process.env.NEXT_PUBLIC_ADSENSE_ENABLED === "false") return null;
 
@@ -377,6 +431,7 @@ function AdSlotContent({
           placement={actualPlacement}
           onStatus={setStatus}
           onOptimizedEmpty={setOptimizedEmpty}
+          onUnrequestedHidden={onUnrequestedHidden}
         />
       ) : null}
     </aside>

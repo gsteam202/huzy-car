@@ -49,27 +49,48 @@ export function safeDocumentCallback(value: string | null | undefined, origin: s
 export const ADSENSE_STATE_BINDING = `(function(){var s=document.getElementById('google-adsense');if(!s)return;function ready(){window.__adsenseReady=true;window.__adsenseFailed=false;window.__careAdsenseReady=true;window.__careAdsenseFailed=false;window.dispatchEvent(new Event('adsense-ready'));window.dispatchEvent(new Event('care-adsense-ready'));}function failed(){window.__adsenseFailed=true;window.__careAdsenseFailed=true;window.dispatchEvent(new Event('adsense-error'));window.dispatchEvent(new Event('care-adsense-error'));}if(window.__adsenseReady||(window.adsbygoogle&&window.adsbygoogle.loaded))return ready();s.addEventListener('load',ready);s.addEventListener('error',failed);})();`;
 
 
-/** A manual slot may initialize only while its real reserved wrapper is visible.
- * Responsive auto units can have zero intrinsic ins height before the SDK fills
- * them; their reserved wrapper, rather than the pre-fill ins, must have height.
- */
-export function isAdSlotRequestable(
-  node: HTMLElement,
-  minimumWidth: number,
-  horizontal: boolean,
-  readStyle: (element: Element) => Pick<CSSStyleDeclaration, "display" | "visibility" | "opacity" | "contentVisibility"> = (element) => getComputedStyle(element),
-): boolean {
-  if (!node.isConnected) return false;
-  const wrapper = node.closest<HTMLElement>("aside[data-ad-placement]");
-  if (!wrapper || wrapper.dataset.adActive !== "true" || wrapper.classList.contains("ad-slot-collapsed")) return false;
+type ReadAdStyle = (element: Element) => Pick<CSSStyleDeclaration, "display" | "visibility" | "opacity" | "contentVisibility">;
+const readComputedAdStyle: ReadAdStyle = (element) => getComputedStyle(element);
+function adElementShown(element: Element, readStyle: ReadAdStyle): boolean {
+  const style = readStyle(element);
+  return style.display !== "none" && style.visibility !== "hidden" && style.visibility !== "collapse" &&
+    style.contentVisibility !== "hidden" && Number(style.opacity) !== 0;
+}
+export function isAdReservationVisible(wrapper: HTMLElement, minimumWidth: number, readStyle: ReadAdStyle = readComputedAdStyle): boolean {
+  if (!wrapper.isConnected || wrapper.dataset.adActive !== "true" || wrapper.classList.contains("ad-slot-collapsed")) return false;
   const reservation = wrapper.getBoundingClientRect();
-  const unit = node.getBoundingClientRect();
-  if (!(reservation.width >= minimumWidth && reservation.height > 0 && unit.width >= minimumWidth)) return false;
-  if (horizontal && !(unit.height > 0)) return false;
-  for (let element: Element | null = node; element; element = element.parentElement) {
-    const style = readStyle(element);
-    if (style.display === "none" || style.visibility === "hidden" || style.visibility === "collapse" ||
-        style.contentVisibility === "hidden" || Number(style.opacity) === 0) return false;
+  if (!(reservation.width >= minimumWidth && reservation.height > 0)) return false;
+  for (let element: Element | null = wrapper; element; element = element.parentElement) {
+    if (!adElementShown(element, readStyle)) return false;
   }
   return true;
+}
+/** Auto units can have zero pre-fill height; the active reserved wrapper must have height. */
+export function isAdSlotRequestable(node: HTMLElement, minimumWidth: number, horizontal: boolean, readStyle: ReadAdStyle = readComputedAdStyle): boolean {
+  if (!node.isConnected || node.dataset.carAdWithdrawing === "true") return false;
+  const wrapper = node.closest<HTMLElement>("aside[data-ad-placement]");
+  if (!wrapper || !isAdReservationVisible(wrapper, minimumWidth, readStyle)) return false;
+  const unit = node.getBoundingClientRect();
+  return unit.width >= minimumWidth && (!horizontal || unit.height > 0) && adElementShown(node, readStyle);
+}
+export function getPendingManualAds(): HTMLElement[] {
+  return Array.from(document.querySelectorAll<HTMLElement>("ins.adsbygoogle:not([data-adsbygoogle-status])"));
+}
+export function arePendingManualAdsVisible(pending: HTMLElement[], readStyle: ReadAdStyle = readComputedAdStyle): boolean {
+  return pending.every((node) => isAdSlotRequestable(node, 120, node.classList.contains("ad-banner-horizontal"), readStyle));
+}
+// A global push may request any mounted pending ins before the provider status
+// appears. Only never-exposed, still-unmarked elements can be withdrawn.
+export function createManualAdQueueExposure() {
+  const exposed = new WeakSet<HTMLElement>();
+  const withdrawing = new WeakSet<HTMLElement>();
+  return {
+    mark(pending: HTMLElement[]) { for (const node of pending) exposed.add(node); },
+    beginWithdrawal(node: HTMLElement) {
+      if (exposed.has(node) || withdrawing.has(node) || node.hasAttribute("data-adsbygoogle-status")) return false;
+      withdrawing.add(node);
+      node.dataset.carAdWithdrawing = "true";
+      return true;
+    },
+  };
 }
