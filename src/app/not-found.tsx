@@ -1,22 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SITE_URL } from "@/lib/metadata";
+import { NOT_FOUND_METADATA, SITE_URL } from "@/lib/metadata";
 
 export const metadata: Metadata = {
-  title: "페이지를 찾을 수 없습니다 | CAR HUZY",
-  description:
-    "요청하신 페이지가 삭제되었거나 주소가 변경되었습니다. CAR HUZY에서 신차 가격표, 중고차 시세, 예산 맞춤 추천과 자동차 계산기를 이용해보세요.",
-  alternates: {
-    canonical: null,
-  },
-  robots: {
-    index: false,
-    follow: false,
-    googleBot: {
-      index: false,
-      follow: false,
-    },
-  },
+  ...NOT_FOUND_METADATA,
   openGraph: {
     title: "페이지를 찾을 수 없습니다 | CAR HUZY",
     description:

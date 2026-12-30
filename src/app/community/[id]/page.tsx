@@ -1,3 +1,4 @@
+import { NOT_FOUND_METADATA } from "@/lib/metadata";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { prisma } from "@/lib/db";
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: Props) {
     where: { id },
     select: { title: true, content: true, board: { select: { name: true } } },
   });
-  if (!post) return { robots: { index: false, follow: false } };
+  if (!post) return NOT_FOUND_METADATA;
   const snippet = post.content.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 140);
   return {
     title: `${post.title} | CAR HUZY 커뮤니티`,

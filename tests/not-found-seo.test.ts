@@ -42,3 +42,20 @@ describe("CAR HUZY custom 404 not-found SEO and recovery regression", () => {
     assert.ok(!src.includes("adsbygoogle"), "404 page must not reference adsbygoogle");
   });
 });
+
+it("clears inherited canonical and robots for missing guide and community entries", async (t) => {
+  const guide = await import("../src/app/guide/[slug]/page");
+  const community = await import("../src/app/community/[id]/page");
+  const { prisma } = await import("../src/lib/db");
+  const original = prisma.post.findUnique;
+  t.after(() => { prisma.post.findUnique = original; });
+  Object.assign(prisma.post, { findUnique: async () => null });
+
+  for (const result of [
+    await guide.generateMetadata({ params: Promise.resolve({ slug: "nonexistent-slug" }) }),
+    await community.generateMetadata({ params: Promise.resolve({ id: "missing" }) }),
+  ]) {
+    assert.deepEqual(result.alternates, metadata.alternates);
+    assert.deepEqual("robots" in result && result.robots, metadata.robots);
+  }
+});

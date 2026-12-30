@@ -13,7 +13,7 @@ import {
 import AdBanner from "@/components/ads/ad-banner";
 import { ContextualCrossLinks } from "@/components/common/contextual-cross-links";
 import { CAR_GUIDES, getCarGuideBySlug, getGuideModelLinks } from "@/lib/car-guides";
-import { DEFAULT_OG_IMAGE } from "@/lib/metadata";
+import { DEFAULT_OG_IMAGE, NOT_FOUND_METADATA } from "@/lib/metadata";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -26,9 +26,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const guide = getCarGuideBySlug(slug);
-  if (!guide) {
-    return { title: "가이드를 찾을 수 없습니다 | CAR HUZY" };
-  }
+  if (!guide) return NOT_FOUND_METADATA;
 
   const canonical = `https://car.huzy.net/guide/${guide.slug}`;
   return {
