@@ -66,6 +66,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
+    keywords: [
+      `${displayName} 신차 가격표`,
+      `${displayName} 제원`,
+      `${displayName} 할부 견적`,
+      `${model.brand.nameKo} 신차`,
+      "CAR HUZY",
+    ],
     alternates: { canonical: url },
     openGraph: {
       title,

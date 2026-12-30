@@ -68,20 +68,30 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
     : page > 1
       ? `중고차 실거래 시세표 · ${page}페이지 | CAR HUZY`
       : "중고차 실거래 시세표 & 감가율 분석 조회 | CAR HUZY";
+  const pageSuffix = !filtered && page > 1 ? ` (${page}페이지 목록)` : "";
+  const description = filtered
+    ? "브랜드·모델·연료·가격 조건으로 CAR HUZY 중고차 실매물과 적정 시세를 검색해 보세요."
+    : "빅데이터 기반 연식별, 주행거리별 중고차 실거래 시세 및 감가율 분석, 침수/사고 이력 확인 팁." + pageSuffix;
+  const ogDescription =
+    "실제 거래 데이터 기반 중고차 적정 시세와 잔존가치 감가율을 확인하세요." + pageSuffix;
   return {
     title,
-    description: filtered
-      ? "브랜드·모델·연료·가격 조건으로 CAR HUZY 중고차 실매물과 적정 시세를 검색해 보세요."
-      : "빅데이터 기반 연식별, 주행거리별 중고차 실거래 시세 및 감가율 분석, 침수/사고 이력 확인 팁.",
+    description,
     alternates: { canonical },
     openGraph: {
       title,
-      description: "실제 거래 데이터 기반 중고차 적정 시세와 잔존가치 감가율을 확인하세요.",
+      description: ogDescription,
       url: canonical,
       siteName: "CAR HUZY",
       locale: "ko_KR",
       type: "website",
       images: [{ url: "https://car.huzy.net/icon-512.png", width: 512, height: 512, alt: "CAR HUZY 로고" }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: ["https://car.huzy.net/icon-512.png"],
     },
     robots: { index: !filtered, follow: true },
   };

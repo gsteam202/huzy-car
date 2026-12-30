@@ -11,6 +11,15 @@ export const metadata: Metadata = {
   title: "2026 자동차 구매·세금·전기차 보조금 가이드 | CAR HUZY",
   description:
     "2026 전기차 보조금, 자동차세 연납·취등록세 감면표, 중고차 구매 체크리스트, 신차 할부 vs 장기렌트·리스 총비용 비교 가이드를 확인하세요.",
+  keywords: [
+    "자동차 구매 가이드",
+    "전기차 보조금",
+    "자동차세 연납",
+    "취등록세 감면",
+    "중고차 체크리스트",
+    "장기렌트 리스 비교",
+    "CAR HUZY",
+  ],
   alternates: {
     canonical: "https://car.huzy.net/guide",
   },
@@ -23,6 +32,13 @@ export const metadata: Metadata = {
     locale: "ko_KR",
     type: "website",
     images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "2026 자동차 구매·세금·전기차 보조금 가이드 | CAR HUZY",
+    description:
+      "2026 전기차 보조금, 자동차세 연납·취등록세 감면표, 중고차 구매 체크리스트, 신차 할부 vs 장기렌트·리스 총비용 비교 가이드를 확인하세요.",
+    images: [DEFAULT_OG_IMAGE.url],
   },
 };
 
