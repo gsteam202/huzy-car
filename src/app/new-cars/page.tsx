@@ -20,7 +20,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   const params = await searchParams;
   const hasQueryParams = Object.keys(params ?? {}).length > 0;
   return {
-    title: "2026 대한민국 신차 가격표 · 브랜드별 트림 및 최저가 비교 | CAR HUZY",
+    title: "2027 대한민국 신차 가격표 · 브랜드별 트림 및 최저가 비교 | CAR HUZY",
     description:
       "현대, 기아, 제네시스, 르노, KGM, 테슬라, BMW, 벤츠 등 국내외 신차 공식 가격표, 트림별 가격과 예상 할부 월 납입금을 비교하세요.",
     alternates: {
@@ -30,7 +30,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
       ? { index: false, follow: true }
       : { index: true, follow: true },
     openGraph: {
-      title: "2026 대한민국 신차 가격표 · 브랜드별 트림 및 최저가 비교 | CAR HUZY",
+      title: "2027 대한민국 신차 가격표 · 브랜드별 트림 및 최저가 비교 | CAR HUZY",
       description:
         "현대, 기아, 제네시스, 르노, KGM, 테슬라, BMW, 벤츠 등 국내외 신차 공식 가격표, 트림별 가격과 예상 할부 월 납입금을 비교하세요.",
       url: "https://car.huzy.net/new-cars",
@@ -41,7 +41,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
     },
     twitter: {
       card: "summary_large_image",
-      title: "2026 대한민국 신차 가격표 · 브랜드별 트림 및 최저가 비교 | CAR HUZY",
+      title: "2027 대한민국 신차 가격표 · 브랜드별 트림 및 최저가 비교 | CAR HUZY",
       description:
         "현대, 기아, 제네시스, 르노, KGM, 테슬라, BMW, 벤츠 등 국내외 신차 공식 가격표, 트림별 가격과 예상 할부 월 납입금을 비교하세요.",
       images: [DEFAULT_OG_IMAGE.url],
@@ -118,7 +118,7 @@ export default async function NewCarsPage({ searchParams }: Props) {
       ),
       buildCollectionPageJsonLd({
         url: pageUrl,
-        name: "2026 대한민국 신차 가격표 · 브랜드별 트림 및 최저가 비교",
+        name: "2027 대한민국 신차 가격표 · 브랜드별 트림 및 최저가 비교",
         mainEntity: buildItemListJsonLd("브랜드별 신차 가격표", brandItems),
       }),
     ],

@@ -8,9 +8,9 @@ import { DEFAULT_OG_IMAGE } from "@/lib/metadata";
 import { buildItemListJsonLd } from "@/lib/seo-jsonld";
 
 export const metadata: Metadata = {
-  title: "2026 자동차 구매·세금·전기차 보조금 가이드 | CAR HUZY",
+  title: "2027 자동차 구매·세금·전기차 보조금 가이드 | CAR HUZY",
   description:
-    "2026 전기차 보조금, 자동차세 연납·취등록세 감면표, 중고차 구매 체크리스트, 신차 할부 vs 장기렌트·리스 총비용 비교 가이드를 확인하세요.",
+    "전기차 보조금, 2027 자동차세 연납·취등록세 감면표, 중고차 구매 체크리스트, 신차 할부 vs 장기렌트·리스 총비용 비교 가이드를 확인하세요.",
   keywords: [
     "자동차 구매 가이드",
     "전기차 보조금",
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     canonical: "https://car.huzy.net/guide",
   },
   openGraph: {
-    title: "2026 자동차 구매·세금·보조금 가이드 | CAR HUZY",
+    title: "2027 자동차 구매·세금·보조금 가이드 | CAR HUZY",
     description:
       "실제 차량 구매 전 꼭 알아야 할 세금, 전기차 보조금, 중고차 검증 및 할부·렌트 총비용 비교 가이드.",
     url: "https://car.huzy.net/guide",
@@ -35,9 +35,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "2026 자동차 구매·세금·전기차 보조금 가이드 | CAR HUZY",
+    title: "2027 자동차 구매·세금·전기차 보조금 가이드 | CAR HUZY",
     description:
-      "2026 전기차 보조금, 자동차세 연납·취등록세 감면표, 중고차 구매 체크리스트, 신차 할부 vs 장기렌트·리스 총비용 비교 가이드를 확인하세요.",
+      "전기차 보조금, 2027 자동차세 연납·취등록세 감면표, 중고차 구매 체크리스트, 신차 할부 vs 장기렌트·리스 총비용 비교 가이드를 확인하세요.",
     images: [DEFAULT_OG_IMAGE.url],
   },
 };
@@ -57,7 +57,7 @@ export default function CarGuideIndexPage() {
       {
         "@type": "CollectionPage",
         "@id": "https://car.huzy.net/guide#webpage",
-        name: "2026 자동차 구매·세금·보조금 가이드",
+        name: "2027 자동차 구매·세금·보조금 가이드",
         url: "https://car.huzy.net/guide",
         inLanguage: "ko-KR",
         isPartOf: { "@id": "https://car.huzy.net/#website" },
@@ -67,7 +67,7 @@ export default function CarGuideIndexPage() {
           url: "https://car.huzy.net/icon-512.png",
         },
         mainEntity: buildItemListJsonLd(
-          "2026 자동차 구매·세금·보조금 가이드",
+          "2027 자동차 구매·세금·보조금 가이드",
           CAR_GUIDES.map((g) => ({
             name: g.title,
             url: `https://car.huzy.net/guide/${g.slug}`,
@@ -96,7 +96,7 @@ export default function CarGuideIndexPage() {
       <header className="space-y-3 border-b border-slate-200 pb-6">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold border border-blue-200">
           <BookOpen className="w-3.5 h-3.5" />
-          <span>2026 자동차 구매 인텔리전스</span>
+          <span>2027 자동차 구매 인텔리전스</span>
         </div>
         <h1 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
           자동차 구매 · 세금 · 보조금 핵심 가이드

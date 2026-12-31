@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ShieldCheck, Info, Car } from "lucide-react";
 
 export function Footer() {
-  const currentYear = 2026;
+  const currentYear = 2027;
 
   return (
     <footer className="bg-slate-900 text-slate-400 text-sm mt-20 border-t border-slate-800">

@@ -6,7 +6,7 @@ import { DEFAULT_OG_IMAGE } from "@/lib/metadata";
 import { buildCalculatorJsonLd } from "@/lib/seo-jsonld";
 
 export const metadata: Metadata = {
-  title: "2026 자동차 통합 계산기 | 취등록세·자동차세·할부 원스톱 시뮬레이터 - CAR HUZY",
+  title: "2027 자동차 통합 계산기 | 취등록세·자동차세·할부 원스톱 시뮬레이터 - CAR HUZY",
   description:
     "신차 및 중고차 구입 시 발생하는 취등록세(7%, 경차/친환경차 감면), 연간 자동차세(배기량별 cc당 세액 및 1월 연납 할인), 월 할부 상환액(원리금 균등)과 총소유비용(TCO)을 한 번에 계산하는 올인원 자동차 금융 계산기입니다.",
   keywords: [
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "2026 자동차 통합 계산기 | 취등록세·자동차세·할부 원스톱 시뮬레이터",
+    title: "2027 자동차 통합 계산기 | 취등록세·자동차세·할부 원스톱 시뮬레이터",
     description:
       "취등록세, 연간 자동차세, 월 할부금과 총소유비용을 한 번에 계산하는 올인원 자동차 금융 계산기입니다.",
     images: [DEFAULT_OG_IMAGE.url],
@@ -46,7 +46,7 @@ export default function CalculatorHubPage() {
     url: "https://car.huzy.net/calculator",
     name: "CAR HUZY 자동차 통합 세금 및 할부 계산기",
     description:
-      "2026년 최신 세법 기준 승용차/경차/전기차 취등록세, 연간 자동차세, 월 할부 원리금 통합 시뮬레이터",
+      "2027년 기준 승용차/경차/전기차 취등록세, 연간 자동차세, 월 할부 원리금 통합 시뮬레이터",
     breadcrumbs: [
       { name: "홈", url: "https://car.huzy.net" },
       { name: "자동차 계산기", url: "https://car.huzy.net/calculator" },
@@ -86,7 +86,7 @@ export default function CalculatorHubPage() {
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
               <Link href="/calculator/tax" className="rounded-2xl border border-slate-200 p-4 hover:border-blue-400 transition-colors">
-                <div className="font-bold text-slate-900">2026 자동차세·취등록세</div>
+                <div className="font-bold text-slate-900">2027 자동차세·취등록세</div>
                 <p className="text-slate-500 mt-1">연납 할인·다자녀·경차·전기차 감면</p>
               </Link>
               <Link href="/calculator/installment" className="rounded-2xl border border-slate-200 p-4 hover:border-blue-400 transition-colors">

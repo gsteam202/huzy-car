@@ -3,12 +3,12 @@ import { DEFAULT_OG_IMAGE } from "@/lib/metadata";
 import { buildCalculatorJsonLd } from "@/lib/seo-jsonld";
 
 export const metadata: Metadata = {
-  title: "2026 자동차세 계산기 & 취등록세 연납 할인 모의계산 | CAR HUZY",
+  title: "2027 자동차세 계산기 & 취등록세 연납 할인 모의계산 | CAR HUZY",
   description:
-    "2026년 최신 세법 기준 배기량별(cc) 연간 자동차세, 1월 연납 할인 공제율(위택스), 신차·중고차 취등록세(7%, 경차/전기차/하이브리드 감면 혜택) 및 공채비용 실시간 원스톱 모의계산기.",
+    "2027년 기준 배기량별(cc) 연간 자동차세, 1월 연납 할인 공제율(위택스), 신차·중고차 취등록세(7%, 경차/전기차/하이브리드 감면 혜택) 및 공채비용 실시간 원스톱 모의계산기.",
   keywords: [
     "자동차세 계산기",
-    "2026 자동차세 연납 할인",
+    "2027 자동차세 연납 할인",
     "취등록세 계산기",
     "배기량별 자동차세",
     "자동차세 1월 연납",
@@ -22,9 +22,9 @@ export const metadata: Metadata = {
     canonical: "https://car.huzy.net/calculator/tax",
   },
   openGraph: {
-    title: "2026 자동차세 계산기 & 취등록세 연납 할인 모의계산 | CAR HUZY",
+    title: "2027 자동차세 계산기 & 취등록세 연납 할인 모의계산 | CAR HUZY",
     description:
-      "차량 가격과 배기량만 입력하면 2026년 최신 세법 기준 취등록세, 1월 연납 할인 세액, 연간 자동차세를 실시간으로 즉시 계산합니다.",
+      "차량 가격과 배기량만 입력하면 2027년 기준 취등록세, 1월 연납 할인 세액, 연간 자동차세를 실시간으로 즉시 계산합니다.",
     url: "https://car.huzy.net/calculator/tax",
     siteName: "CAR HUZY",
     locale: "ko_KR",
@@ -33,8 +33,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "2026 자동차세 계산기 & 취등록세 연납 할인 모의계산 | CAR HUZY",
-    description: "2026년 최신 세법 기준 배기량별 자동차세와 연납 할인액을 실시간으로 확인하세요.",
+    title: "2027 자동차세 계산기 & 취등록세 연납 할인 모의계산 | CAR HUZY",
+    description: "2027년 기준 배기량별 자동차세와 연납 할인액을 실시간으로 확인하세요.",
     images: [DEFAULT_OG_IMAGE.url],
   },
 };
@@ -46,9 +46,9 @@ export default function CarTaxLayout({
 }) {
   const jsonLd = buildCalculatorJsonLd({
     url: "https://car.huzy.net/calculator/tax",
-    name: "CAR HUZY 2026 자동차세 & 취등록세 계산기",
+    name: "CAR HUZY 2027 자동차세 & 취등록세 계산기",
     description:
-      "2026년 대한민국 최신 세법 반영 승용차, 화물차, 전기차, 하이브리드 취등록세 및 배기량별 연간 자동차세 연납 할인 계산기",
+      "2027년 기준 승용차, 화물차, 전기차, 하이브리드 취등록세 및 배기량별 연간 자동차세 연납 할인 계산기",
     breadcrumbs: [
       { name: "홈", url: "https://car.huzy.net" },
       { name: "자동차 계산기", url: "https://car.huzy.net/calculator" },
@@ -56,9 +56,9 @@ export default function CarTaxLayout({
     ],
     faqs: [
       {
-        question: "2026년 자동차세 연납 할인율과 신청 기간은 언제인가요?",
+        question: "2027년 자동차세 연납 할인율과 신청 기간은 언제인가요?",
         answer:
-          "2026년 자동차세 연납은 1월 16일부터 1월 31일까지 위택스(Wetax) 또는 이택스(서울시)를 통해 신청 및 납부할 수 있습니다. 1월 연납 시 2~12월분 세액의 약 5% 수준(연세액 기준 약 4.57%)이 공제됩니다.",
+          "2027년 자동차세 연납은 1월 16일부터 1월 31일까지 위택스(Wetax) 또는 이택스(서울시)를 통해 신청 및 납부할 수 있습니다. 1월 연납 시 2~12월분 세액의 약 5% 수준(연세액 기준 약 4.57%)이 공제됩니다.",
       },
       {
         question: "배기량별 연간 자동차세 세율 계산 공식은 어떻게 되나요?",
