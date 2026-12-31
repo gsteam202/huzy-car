@@ -79,7 +79,9 @@ describe("CAR HUZY AdSense SSR, manifest, SEO regression", () => {
     assert.ok(detector.includes("removeRecoveryArtifacts()"));
     assert.ok(detector.includes("signal: controller.signal"));
     assert.ok(detector.includes("controller.abort()"));
-    assert.ok(detector.includes("detectedPath !== pathname"));
+    assert.ok(detector.includes("sessionDismissed"));
+    assert.ok(detector.includes("key={pathname}"));
+    assert.ok(detector.includes("setSessionDismissed(true)"));
     assert.ok(detector.includes("[pathname, publisherId]"));
   });
 

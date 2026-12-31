@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ADSENSE_CLIENT_ID, shouldRenderAdsense } from "@/lib/adsense";
 import { ShieldAlert, RefreshCw, X, CheckCircle2, AlertCircle } from "lucide-react";
@@ -23,8 +23,8 @@ function removeRecoveryArtifacts() {
 
 export function AdBlockDetector() {
   const pathname = usePathname();
-  const [detectedPath, setDetectedPath] = useState<string | null>(null);
-  const [isOpen, setIsOpen] = useState(false);
+  const [sessionDismissed, setSessionDismissed] = useState(false);
+  const dismissSession = useCallback(() => setSessionDismissed(true), []);
   const publisherId = ADSENSE_CLIENT_ID.replace(/^ca-/, "");
 
   // 1. Google Funding Choices Official Ad-Blocking Recovery Script Injection
@@ -66,11 +66,24 @@ export function AdBlockDetector() {
     }
   }, [pathname, publisherId]);
 
+  // Keep public-session dismissal state across navigations while resetting a
+  // route's probe and modal when it unmounts, including public-to-dark transitions.
+  if (!pathname || !shouldRenderAdsense(pathname) || sessionDismissed) return null;
+  return <AdBlockProbe key={pathname} pathname={pathname} onDismiss={dismissSession} />;
+}
+
+function AdBlockProbe({ pathname, onDismiss }: { pathname: string; onDismiss: () => void }) {
+  const [isOpen, setIsOpen] = useState(false);
+
   // 2. Client-side Multi-Vector AdBlock Detection & Modal Trigger
   useEffect(() => {
     if (typeof window === "undefined" || !isPublicAdRoute(pathname) || !isPublicAdRoute(window.location.pathname)) return;
 
     const controller = new AbortController();
+    const isCurrentRoute = () => !controller.signal.aborted &&
+      isPublicAdRoute(window.location.pathname) &&
+      window.location.pathname.replace(/\/$/, "") === pathname.replace(/\/$/, "");
+
 
     // Check if user dismissed today (within 24 hours)
     try {
@@ -81,8 +94,7 @@ export function AdBlockDetector() {
     } catch {}
 
     const handleAdblockFound = () => {
-      if (controller.signal.aborted || !isPublicAdRoute(window.location.pathname)) return;
-      setDetectedPath(pathname);
+      if (!isCurrentRoute()) return;
       setIsOpen(true);
     };
 
@@ -94,7 +106,7 @@ export function AdBlockDetector() {
 
     // Run DOM bait check after DOM stabilizes
     const probeTimer = setTimeout(async () => {
-      if (controller.signal.aborted || !isPublicAdRoute(window.location.pathname)) return;
+      if (!isCurrentRoute()) return;
       // Vector A: Check if window.__adsenseFailed was already marked
       if (window.__adsenseFailed) {
         handleAdblockFound();
@@ -126,7 +138,7 @@ export function AdBlockDetector() {
       }
 
       // Vector C: Probe only while the SDK is not already confirmed ready.
-      if (window.__adsenseReady || controller.signal.aborted || !isPublicAdRoute(window.location.pathname)) return;
+      if (window.__adsenseReady || !isCurrentRoute()) return;
       try {
         const testReq = await fetch(
           "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
@@ -160,18 +172,16 @@ export function AdBlockDetector() {
         String(Date.now() + 24 * 60 * 60 * 1000),
       );
     } catch {}
-    setIsOpen(false);
+    onDismiss();
   };
 
-  const handleDismissSession = () => {
-    setIsOpen(false);
-  };
+  const handleDismissSession = onDismiss;
 
   const handleReload = () => {
     window.location.reload();
   };
 
-  if (!isOpen || detectedPath !== pathname || !shouldRenderAdsense(pathname)) return null;
+  if (!isOpen) return null;
 
   return (
     <div
