@@ -69,6 +69,20 @@ describe("CAR HUZY AdSense SSR, manifest, SEO regression", () => {
     assert.ok(proxy.includes('headers.set("x-car-ads"'));
   });
 
+  it("has a single guarded recovery owner and cancels probes on path transitions", () => {
+    const layout = fs.readFileSync(path.join(root, "src/app/layout.tsx"), "utf8");
+    const detector = fs.readFileSync(path.join(root, "src/components/ads/adblock-detector.tsx"), "utf8");
+    assert.ok(!layout.includes("fundingchoicesmessages.google.com"));
+    assert.ok(detector.includes("const pathname = usePathname()"));
+    assert.ok(detector.includes("shouldRenderAdsense(pathname, window.location.hostname)"));
+    assert.ok(detector.includes('data-car-no-ads="true"'));
+    assert.ok(detector.includes("removeRecoveryArtifacts()"));
+    assert.ok(detector.includes("signal: controller.signal"));
+    assert.ok(detector.includes("controller.abort()"));
+    assert.ok(detector.includes("detectedPath !== pathname"));
+    assert.ok(detector.includes("[pathname, publisherId]"));
+  });
+
   it("serves a PWA manifest with existing icons and key automotive shortcuts", () => {
     const m = manifest();
     assert.equal(m.display, "standalone");

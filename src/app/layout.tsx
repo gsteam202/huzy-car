@@ -98,12 +98,6 @@ export default async function RootLayout({
             />
           </>
         )}
-        <Script
-          id="google-adsense-ad-blocking-recovery"
-          async
-          src="https://fundingchoicesmessages.google.com/i/pub-7785149213798356?ers=1"
-          strategy="afterInteractive"
-        />
         {/* Google Tag Manager */}
         <Script
           async

@@ -1,23 +1,39 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { ADSENSE_CLIENT_ID, shouldRenderAdsense } from "@/lib/adsense";
 import { ShieldAlert, RefreshCw, X, CheckCircle2, AlertCircle } from "lucide-react";
 
 const AD_BLOCKING_RECOVERY_SCRIPT_ID = "google-adsense-ad-blocking-recovery";
 const GOOGLE_FC_PRESENT_SCRIPT_ID = "googlefc-present-signal";
 const DISMISS_KEY = "car_huzy_adblock_dismissed_until";
 
-export function AdBlockDetector() {
-  const [adBlockDetected, setAdBlockDetected] = useState(false);
-  const [isOpen, setIsOpen] = useState(false);
+function isPublicAdRoute(pathname: string | null): boolean {
+  return Boolean(pathname) &&
+    shouldRenderAdsense(pathname, window.location.hostname) &&
+    !document.querySelector('[data-car-no-ads="true"]');
+}
 
-  const rawId =
-    process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || "ca-pub-7785149213798356";
-  const publisherId = rawId.replace(/^ca-/, "");
+function removeRecoveryArtifacts() {
+  document.getElementById(AD_BLOCKING_RECOVERY_SCRIPT_ID)?.remove();
+  document.getElementById(GOOGLE_FC_PRESENT_SCRIPT_ID)?.remove();
+  document.querySelector('iframe[name="googlefcPresent"]')?.remove();
+}
+
+export function AdBlockDetector() {
+  const pathname = usePathname();
+  const [detectedPath, setDetectedPath] = useState<string | null>(null);
+  const [isOpen, setIsOpen] = useState(false);
+  const publisherId = ADSENSE_CLIENT_ID.replace(/^ca-/, "");
 
   // 1. Google Funding Choices Official Ad-Blocking Recovery Script Injection
   useEffect(() => {
     if (typeof window === "undefined") return;
+    if (!isPublicAdRoute(pathname) || !isPublicAdRoute(window.location.pathname)) {
+      removeRecoveryArtifacts();
+      return;
+    }
 
     if (!document.getElementById(AD_BLOCKING_RECOVERY_SCRIPT_ID)) {
       const recoveryScript = document.createElement("script");
@@ -40,8 +56,6 @@ export function AdBlockDetector() {
                 iframe.style.display = 'none';
                 iframe.name = 'googlefcPresent';
                 document.body.appendChild(iframe);
-              } else {
-                setTimeout(signalGooglefcPresent, 0);
               }
             }
           }
@@ -50,11 +64,13 @@ export function AdBlockDetector() {
       `;
       document.head.appendChild(presentScript);
     }
-  }, [publisherId]);
+  }, [pathname, publisherId]);
 
   // 2. Client-side Multi-Vector AdBlock Detection & Modal Trigger
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (typeof window === "undefined" || !isPublicAdRoute(pathname) || !isPublicAdRoute(window.location.pathname)) return;
+
+    const controller = new AbortController();
 
     // Check if user dismissed today (within 24 hours)
     try {
@@ -65,7 +81,8 @@ export function AdBlockDetector() {
     } catch {}
 
     const handleAdblockFound = () => {
-      setAdBlockDetected(true);
+      if (controller.signal.aborted || !isPublicAdRoute(window.location.pathname)) return;
+      setDetectedPath(pathname);
       setIsOpen(true);
     };
 
@@ -77,6 +94,7 @@ export function AdBlockDetector() {
 
     // Run DOM bait check after DOM stabilizes
     const probeTimer = setTimeout(async () => {
+      if (controller.signal.aborted || !isPublicAdRoute(window.location.pathname)) return;
       // Vector A: Check if window.__adsenseFailed was already marked
       if (window.__adsenseFailed) {
         handleAdblockFound();
@@ -107,7 +125,8 @@ export function AdBlockDetector() {
         return;
       }
 
-      // Vector C: Probe network request against known ad script path
+      // Vector C: Probe only while the SDK is not already confirmed ready.
+      if (window.__adsenseReady || controller.signal.aborted || !isPublicAdRoute(window.location.pathname)) return;
       try {
         const testReq = await fetch(
           "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
@@ -115,6 +134,7 @@ export function AdBlockDetector() {
             method: "HEAD",
             mode: "no-cors",
             cache: "no-store",
+            signal: controller.signal,
           }
         ).catch(() => null);
 
@@ -128,9 +148,10 @@ export function AdBlockDetector() {
 
     return () => {
       clearTimeout(probeTimer);
+      controller.abort();
       window.removeEventListener("adsense-error", onAdsenseError);
     };
-  }, []);
+  }, [pathname]);
 
   const handleDismissToday = () => {
     try {
@@ -150,7 +171,7 @@ export function AdBlockDetector() {
     window.location.reload();
   };
 
-  if (!isOpen || !adBlockDetected) return null;
+  if (!isOpen || detectedPath !== pathname || !shouldRenderAdsense(pathname)) return null;
 
   return (
     <div
