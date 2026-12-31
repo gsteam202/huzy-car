@@ -48,7 +48,11 @@ export default function AdsenseScript() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    if (!shouldRenderAdsense(pathname || "/", window.location.hostname)) return;
+    const noAdsMarked = Boolean(document.querySelector('[data-car-no-ads="true"]'));
+    if (noAdsMarked || !shouldRenderAdsense(pathname || "/", window.location.hostname)) {
+      document.getElementById(ADSENSE_SCRIPT_ID)?.remove();
+      return;
+    }
 
     const existing = document.getElementById(ADSENSE_SCRIPT_ID);
     if (existing) {

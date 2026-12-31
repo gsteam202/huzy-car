@@ -91,3 +91,28 @@ export const siteMetadata: Metadata = {
     },
   },
 };
+
+const DEFAULT_NOT_FOUND_TITLE = "페이지를 찾을 수 없습니다 | CAR HUZY";
+const DEFAULT_NOT_FOUND_DESCRIPTION =
+  "요청하신 차량 정보나 페이지를 찾을 수 없습니다. CAR HUZY에서 신차 가격표, 중고차 시세, 예산별 추천 차량을 찾아보세요.";
+
+export function buildNotFoundMetadata(customTitle?: string): Metadata {
+  const title = customTitle || DEFAULT_NOT_FOUND_TITLE;
+  return {
+    title,
+    description: DEFAULT_NOT_FOUND_DESCRIPTION,
+    alternates: { canonical: null },
+    robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
+    openGraph: {
+      title,
+      description: DEFAULT_NOT_FOUND_DESCRIPTION,
+      siteName: "CAR HUZY",
+      locale: "ko_KR",
+      type: "website",
+      images: [DEFAULT_OG_IMAGE],
+    },
+    twitter: { card: "summary", title, description: DEFAULT_NOT_FOUND_DESCRIPTION },
+  };
+}
+
+export const NOT_FOUND_METADATA: Metadata = buildNotFoundMetadata();

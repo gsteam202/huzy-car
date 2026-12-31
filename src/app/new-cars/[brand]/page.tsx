@@ -8,7 +8,7 @@ import type { Prisma, VehicleType } from "@prisma/client";
 import { calculateAcquisitionTax, formatKoreanMoney } from "@/lib/finance";
 import AdBanner from "@/components/ads/ad-banner";
 import { CarImage } from "@/components/cars/car-image";
-import { DEFAULT_OG_IMAGE, carDisplayName } from "@/lib/metadata";
+import { DEFAULT_OG_IMAGE, carDisplayName, buildNotFoundMetadata } from "@/lib/metadata";
 import { ChevronRight } from "lucide-react";
 import {
   buildBreadcrumbListJsonLd,
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     where: { slug: brandSlug, isActive: true },
     select: { slug: true, nameKo: true, nameEn: true },
   });
-  if (!brand) notFound();
+  if (!brand) return buildNotFoundMetadata("브랜드를 찾을 수 없습니다 | CAR HUZY");
 
   const url = `https://car.huzy.net/new-cars/${brand.slug}`;
   return {
