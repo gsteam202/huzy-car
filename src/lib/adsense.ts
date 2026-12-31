@@ -15,7 +15,7 @@ export function isAllowedAdHost(hostname?: string | null): boolean {
   return true;
 }
 
-const NON_MONETIZED_PATHS = ["/admin", "/mypage", "/auth", "/community/write", "/api"];
+const NON_MONETIZED_PATHS = ["/admin", "/mypage", "/auth", "/community/write", "/api", "/privacy", "/terms", "/agreement"];
 
 export function shouldRenderAdsense(pathname: string | null | undefined, hostname?: string | null): boolean {
   if (!isAllowedAdHost(hostname)) return false;

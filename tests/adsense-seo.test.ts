@@ -40,6 +40,17 @@ describe("CAR HUZY AdSense SSR, manifest, SEO regression", () => {
     assert.equal(shouldRenderAdsense("/", "127.0.0.1"), false);
   });
 
+  it("never requests ads on legal routes, including nested and query paths", () => {
+    for (const prefix of ["/privacy", "/terms", "/agreement"]) {
+      for (const pathname of [prefix, prefix + "/", prefix + "/details", prefix + "?tab=1", prefix + "#policy"]) {
+        assert.equal(shouldRenderAdsense(pathname, "car.huzy.net"), false, pathname);
+      }
+    }
+    for (const pathname of ["/", "/guide/privacy-tips", "/terms-of-car-finance", "/agreement-guide", "/privacy-safe-driving"]) {
+      assert.equal(shouldRenderAdsense(pathname, "car.huzy.net"), true, pathname);
+    }
+  });
+
   it("wires the SSR adsbygoogle script into the root layout and keeps state events", () => {
     const layout = fs.readFileSync(path.join(root, "src/app/layout.tsx"), "utf8");
     assert.ok(layout.includes('requestHeaders.get("x-car-ads") === "1"'));
