@@ -132,7 +132,7 @@ export function calculateAcquisitionTaxDetails(input: TaxCalculationInput): Acqu
  */
 export function calculateAnnualCarTaxDetails(input: TaxCalculationInput): AnnualCarTaxDetail {
   const { vehicleType, fuelType, displacementCc, registrationYear } = input;
-  const currentYear = 2026;
+  const currentYear = new Date().getFullYear();
 
   // 1. cc당 기본 세율 산출
   let baseCcRate = 0;

@@ -65,7 +65,7 @@ export function IntegratedCarCalculator() {
       vehicleType,
       fuelType,
       displacementCc: fuelType === "EV" || fuelType === "HYDROGEN" ? 0 : displacementCc,
-      registrationYear: 2026,
+      registrationYear: new Date().getFullYear(),
       isMultiChild: false,
       region: "SEOUL",
     });
@@ -105,7 +105,7 @@ export function IntegratedCarCalculator() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-200 pb-5">
         <div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold mb-2">
-            <Sparkles className="w-3.5 h-3.5" /> 2026 최신 세법 및 금융 금리 반영
+            <Sparkles className="w-3.5 h-3.5" /> 2027 최신 세법 및 금융 금리 반영
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
             신차·중고차 통합 자동차 계산기
