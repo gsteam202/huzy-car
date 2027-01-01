@@ -5,7 +5,7 @@ import AdBanner from "@/components/ads/ad-banner";
 import { ContextualCrossLinks } from "@/components/common/contextual-cross-links";
 import { CAR_GUIDES } from "@/lib/car-guides";
 import { DEFAULT_OG_IMAGE } from "@/lib/metadata";
-import { buildItemListJsonLd } from "@/lib/seo-jsonld";
+import { buildItemListJsonLd, DEFAULT_OG_IMAGE_URL } from "@/lib/seo-jsonld";
 
 export const metadata: Metadata = {
   title: "2027 자동차 구매·세금·전기차 보조금 가이드 | CAR HUZY",
@@ -62,9 +62,10 @@ export default function CarGuideIndexPage() {
         inLanguage: "ko-KR",
         isPartOf: { "@id": "https://car.huzy.net/#website" },
         breadcrumb: { "@id": "https://car.huzy.net/guide#breadcrumb" },
+        image: DEFAULT_OG_IMAGE_URL,
         primaryImageOfPage: {
           "@type": "ImageObject",
-          url: "https://car.huzy.net/icon-512.png",
+          url: DEFAULT_OG_IMAGE_URL,
         },
         mainEntity: buildItemListJsonLd(
           "2027 자동차 구매·세금·보조금 가이드",

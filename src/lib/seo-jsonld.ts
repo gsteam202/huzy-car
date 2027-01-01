@@ -1,4 +1,5 @@
 const BASE_URL = "https://car.huzy.net";
+export const DEFAULT_OG_IMAGE_URL = `${BASE_URL}/icon-512.png`;
 
 export interface BreadcrumbItemInput {
   name: string;
@@ -114,6 +115,7 @@ export function buildWebApplicationJsonLd(options: WebApplicationJsonLdOptions) 
     applicationCategory,
     browserRequirements: "Requires JavaScript",
     inLanguage: "ko-KR",
+    image: DEFAULT_OG_IMAGE_URL,
     isPartOf: { "@id": `${BASE_URL}/#website` },
     offers: {
       "@type": "Offer" as const,
@@ -138,9 +140,10 @@ export function buildCollectionPageJsonLd(options: CollectionPageJsonLdOptions) 
     inLanguage: "ko-KR",
     isPartOf: { "@id": `${BASE_URL}/#website` },
     breadcrumb: { "@id": `${url}#breadcrumb` },
+    image: DEFAULT_OG_IMAGE_URL,
     primaryImageOfPage: {
       "@type": "ImageObject" as const,
-      url: `${BASE_URL}/icon-512.png`,
+      url: DEFAULT_OG_IMAGE_URL,
     },
     ...(mainEntity ? { mainEntity } : {}),
     ...(hasPart ? { hasPart } : {}),
@@ -166,6 +169,7 @@ export function buildCalculatorJsonLd(options: CalculatorJsonLdOptions) {
       applicationCategory: "FinanceApplication",
       browserRequirements: "Requires JavaScript",
       inLanguage: "ko-KR",
+      image: DEFAULT_OG_IMAGE_URL,
       isPartOf: { "@id": `${BASE_URL}/#website` },
       offers: {
         "@type": "Offer",
@@ -225,6 +229,7 @@ export function buildDiscussionForumPostingJsonLd(
     ...(dateModified ? { dateModified } : {}),
     ...(articleSection ? { articleSection } : {}),
     inLanguage: "ko-KR",
+    image: DEFAULT_OG_IMAGE_URL,
     author: {
       "@type": "Person" as const,
       name: authorName,

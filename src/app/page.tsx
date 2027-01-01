@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE_URL } from "@/lib/seo-jsonld";
 import Link from "next/link";
 import Image from "next/image";
 import { prisma } from "@/lib/db";
@@ -120,9 +121,10 @@ export default async function HomePage() {
       "내 보유 현금과 월 납입금으로 살 수 있는 자동차를 즉시 계산하고 추천해 드립니다. 현대, 기아, 제네시스, 수입차 신차 가격표 및 감가율 분석 중고차 실거래 시세 비교.",
     inLanguage: "ko-KR",
     isPartOf: { "@id": "https://car.huzy.net/#website" },
+    image: DEFAULT_OG_IMAGE_URL,
     primaryImageOfPage: {
       "@type": "ImageObject",
-      url: "https://car.huzy.net/icon-512.png",
+      url: DEFAULT_OG_IMAGE_URL,
     },
     mainEntity: {
       "@type": "ItemList",
