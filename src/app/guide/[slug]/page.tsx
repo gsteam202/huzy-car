@@ -188,7 +188,10 @@ export default async function CarGuideDetailPage({ params }: Props) {
 
               {section.table && (
                 <div className="overflow-x-auto rounded-xl border border-slate-200">
-                  <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                  <table
+                    className="w-full text-left border-collapse text-xs sm:text-sm"
+                    style={section.table.headers.length >= 4 ? { minWidth: `${section.table.headers.length * 130}px` } : undefined}
+                  >
                     <thead className="bg-slate-50 text-slate-700 font-bold border-b border-slate-200">
                       <tr>
                         {section.table.headers.map((header) => (

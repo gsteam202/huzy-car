@@ -317,7 +317,7 @@ export default function InstallmentCalculatorPage() {
             </h3>
 
             <div className="overflow-x-auto">
-              <table className="w-full text-xs text-left">
+              <table className="w-full min-w-[440px] text-xs text-left">
                 <thead className="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
                   <tr>
                     <th className="py-2.5 px-3">기간</th>
@@ -405,8 +405,8 @@ export default function InstallmentCalculatorPage() {
             </div>
 
             {showSchedule && (
-              <div className="max-h-80 overflow-y-auto border border-slate-100 rounded-2xl">
-                <table className="w-full text-xs text-left">
+              <div className="max-h-80 overflow-y-auto overflow-x-auto border border-slate-100 rounded-2xl">
+                <table className="w-full min-w-[480px] text-xs text-left">
                   <thead className="bg-slate-50 text-slate-600 font-bold sticky top-0 border-b border-slate-200">
                     <tr>
                       <th className="py-2 px-3">회차</th>
