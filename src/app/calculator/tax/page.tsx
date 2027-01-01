@@ -32,7 +32,7 @@ export default function CarTaxCalculatorPage() {
   const [vehicleType, setVehicleType] = useState<VehicleClassification>("PASSENGER_NORMAL");
   const [fuelType, setFuelType] = useState<VehicleFuelType>("GASOLINE");
   const [displacementCc, setDisplacementCc] = useState<number>(2497); // 2,500cc
-  const [registrationYear, setRegistrationYear] = useState<number>(2026);
+  const [registrationYear, setRegistrationYear] = useState<number>(() => new Date().getFullYear());
   const [isMultiChild, setIsMultiChild] = useState<boolean>(false);
   const [region, setRegion] = useState<RegionType>("SEOUL");
   const [copied, setCopied] = useState<boolean>(false);
@@ -97,7 +97,7 @@ export default function CarTaxCalculatorPage() {
         <div>
           <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-bold mb-2">
             <Sparkles className="w-3.5 h-3.5" />
-            2026 대한민국 최신 세법 개정안 반영
+            2027 대한민국 최신 세법 개정안 반영
           </div>
           <h1 className="text-3xl font-black text-slate-900 tracking-tight">
             자동차 취등록세 & 연간 자동차세 계산기
@@ -394,7 +394,7 @@ export default function CarTaxCalculatorPage() {
                   1월 연세액 일시납부 (연납 할인) 시
                 </div>
                 <div className="text-[11px] text-amber-700">
-                  연납 시 약 {formatKoreanMoney(result.annualTax.prepaymentSavings)}원 절약
+                  연납 시 약 {formatKoreanMoney(result.annualTax.prepaymentSavings)} 절약
                 </div>
               </div>
               <div className="text-right">
