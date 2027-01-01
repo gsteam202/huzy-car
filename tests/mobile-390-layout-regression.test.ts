@@ -20,7 +20,7 @@ describe("390px mobile layout regressions (UI round 9)", () => {
   });
 
   it("new car trim table keeps readable columns and scrolls horizontally", () => {
-    assert.match(newCarModelPage, /<table className="w-full min-w-\[760px\] text-xs text-left">/);
+    assert.match(newCarModelPage, /<table className="w-full min-w-\[760px\] text-xs text-left break-keep">/);
     assert.match(newCarModelPage, /<div className="overflow-x-auto min-h-\[160px\]">/);
     assert.match(newCarModelPage, /py-3 px-4 font-extrabold text-slate-900 text-sm whitespace-nowrap/);
     assert.match(newCarModelPage, /py-3 px-4 font-black text-blue-600 text-sm whitespace-nowrap/);
