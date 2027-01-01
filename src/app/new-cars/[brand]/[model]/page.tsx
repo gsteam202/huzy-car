@@ -334,7 +334,7 @@ export default async function CarDetailPage({ params }: Props) {
         </div>
 
         <div className="overflow-x-auto min-h-[160px]">
-          <table className="w-full min-w-[760px] text-xs text-left">
+          <table className="w-full min-w-[760px] text-xs text-left break-keep">
             <thead className="bg-slate-50 text-slate-700 font-bold border-b border-slate-200">
               <tr>
                 <th className="py-3 px-4">트림명</th>
