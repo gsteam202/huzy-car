@@ -223,7 +223,7 @@ export default function CarTaxCalculatorPage() {
                   key={fuel.id}
                   type="button"
                   onClick={() => setFuelType(fuel.id as VehicleFuelType)}
-                  className={`py-2 px-2 text-[11px] font-bold rounded-xl border text-center transition-all ${
+                  className={`py-2 px-2 text-[11px] font-bold rounded-xl border text-center break-keep transition-all ${
                     fuelType === fuel.id
                       ? "bg-indigo-600 text-white border-indigo-600 shadow-sm"
                       : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
@@ -307,11 +307,11 @@ export default function CarTaxCalculatorPage() {
         <div className="lg:col-span-7 space-y-6">
           {/* Card 1: Initial Acquisition Cost Summary */}
           <div className="bg-gradient-to-br from-indigo-900 to-slate-900 rounded-3xl p-6 md:p-8 text-white shadow-xl">
-            <div className="flex items-center justify-between mb-4">
-              <div className="text-indigo-200 text-xs font-bold tracking-wider uppercase">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div className="min-w-0 break-keep text-indigo-200 text-xs font-bold tracking-wider uppercase">
                 차량 등록 시 일시 납부 총비용
               </div>
-              <span className="px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-bold">
+              <span className="shrink-0 whitespace-nowrap px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-bold">
                 취등록세 + 공채 + 부대비용
               </span>
             </div>
@@ -327,20 +327,20 @@ export default function CarTaxCalculatorPage() {
             {/* Breakdown Pills */}
             <div className="grid grid-cols-3 gap-3 mt-6 pt-6 border-t border-white/10 text-center">
               <div className="bg-white/5 rounded-2xl p-3">
-                <div className="text-[11px] text-indigo-200">순수 취등록세</div>
-                <div className="text-base font-bold text-white mt-0.5">
+                <div className="text-[11px] text-indigo-200 break-keep">순수 취등록세</div>
+                <div className="text-base font-bold text-white mt-0.5 whitespace-nowrap">
                   {formatKoreanMoney(result.acquisition.finalAcquisitionTax)}
                 </div>
               </div>
               <div className="bg-white/5 rounded-2xl p-3">
-                <div className="text-[11px] text-indigo-200">공채할인 실부담</div>
-                <div className="text-base font-bold text-white mt-0.5">
+                <div className="text-[11px] text-indigo-200 break-keep">공채할인 실부담</div>
+                <div className="text-base font-bold text-white mt-0.5 whitespace-nowrap">
                   {formatKoreanMoney(result.acquisition.bondEstimate)}
                 </div>
               </div>
               <div className="bg-white/5 rounded-2xl p-3">
-                <div className="text-[11px] text-indigo-200">증지·번호판 등</div>
-                <div className="text-base font-bold text-white mt-0.5">
+                <div className="text-[11px] text-indigo-200 break-keep">증지·번호판 등</div>
+                <div className="text-base font-bold text-white mt-0.5 whitespace-nowrap">
                   {formatKoreanMoney(result.acquisition.incidentalFees)}
                 </div>
               </div>
@@ -368,27 +368,27 @@ export default function CarTaxCalculatorPage() {
 
           {/* Card 2: Annual Car Tax (자동차세 & 연납할인) */}
           <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-6">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-4">
-              <div className="flex items-center gap-2">
-                <div className="w-9 h-9 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-center text-indigo-600">
+            <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-4">
+              <div className="flex min-w-0 items-center gap-2">
+                <div className="w-9 h-9 shrink-0 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-center text-indigo-600">
                   <Coins className="w-5 h-5" />
                 </div>
-                <div>
-                  <h3 className="text-base font-bold text-slate-900">연간 자동차세 (보유세)</h3>
-                  <p className="text-xs text-slate-500">배기량 기준 자동차세 본세 + 지방교육세 30% 합산</p>
+                <div className="min-w-0">
+                  <h3 className="break-keep text-base font-bold text-slate-900">연간 자동차세 (보유세)</h3>
+                  <p className="break-keep text-xs text-slate-500">배기량 기준 자동차세 본세 + 지방교육세 30% 합산</p>
                 </div>
               </div>
-              <div className="text-right">
-                <div className="text-2xl font-black text-slate-900">
+              <div className="shrink-0 text-right">
+                <div className="whitespace-nowrap text-2xl font-black text-slate-900">
                   {formatKoreanMoney(result.annualTax.totalAnnualTax)}
                 </div>
-                <div className="text-[11px] text-slate-500">연간 총 납부액</div>
+                <div className="whitespace-nowrap text-[11px] text-slate-500">연간 총 납부액</div>
               </div>
             </div>
 
             {/* Prepayment Discount Box */}
-            <div className="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 flex items-center justify-between">
-              <div className="space-y-0.5">
+            <div className="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2">
+              <div className="min-w-0 space-y-0.5">
                 <div className="text-xs font-bold text-amber-900 flex items-center gap-1.5">
                   <TrendingDown className="w-4 h-4 text-amber-600" />
                   1월 연세액 일시납부 (연납 할인) 시
@@ -397,8 +397,8 @@ export default function CarTaxCalculatorPage() {
                   연납 시 약 {formatKoreanMoney(result.annualTax.prepaymentSavings)} 절약
                 </div>
               </div>
-              <div className="text-right">
-                <span className="text-lg font-black text-amber-900">
+              <div className="shrink-0 text-right">
+                <span className="whitespace-nowrap text-lg font-black text-amber-900">
                   {formatKoreanMoney(result.annualTax.prepaymentAnnualTax)}
                 </span>
               </div>
@@ -407,16 +407,16 @@ export default function CarTaxCalculatorPage() {
             {/* Installments Table */}
             <div className="grid grid-cols-2 gap-4">
               <div className="bg-slate-50 rounded-2xl p-4 border border-slate-200/60">
-                <div className="flex items-center justify-between text-xs font-bold text-slate-700 mb-1">
-                  <span>1기분 (6월 납부)</span>
-                  <span className="text-slate-900">{formatKoreanMoney(result.annualTax.halfYearInstallment1)}</span>
+                <div className="flex flex-wrap items-center justify-between gap-x-2 text-xs font-bold text-slate-700 mb-1">
+                  <span className="break-keep">1기분 (6월 납부)</span>
+                  <span className="whitespace-nowrap text-slate-900">{formatKoreanMoney(result.annualTax.halfYearInstallment1)}</span>
                 </div>
                 <div className="text-[11px] text-slate-500">상반기 (1월~6월분)</div>
               </div>
               <div className="bg-slate-50 rounded-2xl p-4 border border-slate-200/60">
-                <div className="flex items-center justify-between text-xs font-bold text-slate-700 mb-1">
-                  <span>2기분 (12월 납부)</span>
-                  <span className="text-slate-900">{formatKoreanMoney(result.annualTax.halfYearInstallment2)}</span>
+                <div className="flex flex-wrap items-center justify-between gap-x-2 text-xs font-bold text-slate-700 mb-1">
+                  <span className="break-keep">2기분 (12월 납부)</span>
+                  <span className="whitespace-nowrap text-slate-900">{formatKoreanMoney(result.annualTax.halfYearInstallment2)}</span>
                 </div>
                 <div className="text-[11px] text-slate-500">하반기 (7월~12월분)</div>
               </div>
@@ -425,8 +425,8 @@ export default function CarTaxCalculatorPage() {
 
           {/* Card 3: 3-Year & 5-Year Cumulative Cost Projection */}
           <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm">
-            <h3 className="text-sm font-bold text-slate-800 mb-3 flex items-center gap-2">
-              <Calendar className="w-4 h-4 text-indigo-600" />
+            <h3 className="break-keep text-sm font-bold text-slate-800 mb-3 flex items-center gap-2">
+              <Calendar className="w-4 h-4 shrink-0 text-indigo-600" />
               보유 기간별 누적 세금 총액 (취등록세 + 연간 자동차세)
             </h3>
             <div className="grid grid-cols-2 gap-4">
@@ -435,14 +435,14 @@ export default function CarTaxCalculatorPage() {
                 <div className="text-xl font-black text-indigo-700 mt-1">
                   {formatKoreanMoney(result.threeYearTotalCost)}
                 </div>
-                <div className="text-[10px] text-slate-500 mt-0.5">취등록비용 + 3개년 자동차세</div>
+                <div className="break-keep text-[10px] text-slate-500 mt-0.5">취등록비용 + 3개년 자동차세</div>
               </div>
               <div className="p-4 rounded-2xl bg-indigo-50/50 border border-indigo-100">
                 <div className="text-xs font-bold text-slate-600">5년 보유 시 세금 총합</div>
                 <div className="text-xl font-black text-indigo-700 mt-1">
                   {formatKoreanMoney(result.fiveYearTotalCost)}
                 </div>
-                <div className="text-[10px] text-slate-500 mt-0.5">취등록비용 + 5개년 자동차세 (연식할인 반영)</div>
+                <div className="break-keep text-[10px] text-slate-500 mt-0.5">취등록비용 + 5개년 자동차세 (연식할인 반영)</div>
               </div>
             </div>
           </div>

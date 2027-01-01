@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Car } from "lucide-react";
 import { getOfficialCarImage } from "@/lib/official-car-images";
 
@@ -31,15 +31,24 @@ export function CarImage({
 
   const [currentSrc, setCurrentSrc] = useState<string | undefined>(initialUrl);
   const [hasError, setHasError] = useState(false);
+  const imgRef = useRef<HTMLImageElement | null>(null);
 
-  const handleError = () => {
+  const handleError = useCallback(() => {
     // If external official CDN failed, try local mirror
     if (modelSlug && currentSrc?.startsWith("http")) {
       setCurrentSrc(`/images/cars/${modelSlug}.png`);
     } else {
       setHasError(true);
     }
-  };
+  }, [modelSlug, currentSrc]);
+
+  // A source that already failed before hydration never fires onError, leaving a
+  // broken <img> (alt text painted over the card). Re-check the DOM image once
+  // the element is attached or the source changes.
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth === 0) handleError();
+  }, [currentSrc, handleError]);
 
   if (hasError || !currentSrc) {
     return (
@@ -52,6 +61,7 @@ export function CarImage({
   return (
     <div className="relative w-full h-full overflow-hidden bg-slate-100/70 flex items-center justify-center">
       <img
+        ref={imgRef}
         src={currentSrc}
         alt={alt}
         width={width}

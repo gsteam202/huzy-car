@@ -122,13 +122,13 @@ export default function CarLookupPage() {
                     value={plateInput}
                     onChange={(e) => setPlateInput(e.target.value)}
                     placeholder="예: 12가 3456 또는 123허 5678"
-                    className="w-full text-center text-xl sm:text-2xl font-black tracking-widest text-slate-900 placeholder:text-slate-300 placeholder:font-normal focus:outline-none"
+                    className="w-full min-w-0 flex-1 text-center text-xl sm:text-2xl font-black tracking-widest text-slate-900 placeholder:text-slate-300 placeholder:font-normal focus:outline-none"
                     maxLength={14}
                   />
                   <button
                     type="submit"
                     disabled={loading}
-                    className="ml-3 px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-bold text-sm shadow-md shadow-blue-500/30 flex items-center gap-2 transition-all disabled:opacity-50"
+                    className="ml-3 shrink-0 whitespace-nowrap px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-bold text-sm shadow-md shadow-blue-500/30 flex items-center gap-2 transition-all disabled:opacity-50"
                   >
                     <Search className="w-4 h-4" />
                     <span>{loading ? "조회 중..." : "조회"}</span>

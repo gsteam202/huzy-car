@@ -156,18 +156,18 @@ export default async function HomePage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
         {/* 2. Popular New Cars (인기 신차) */}
         <section className="space-y-6">
-          <div className="flex items-end justify-between">
-            <div>
+          <div className="flex flex-wrap items-end justify-between gap-x-3 gap-y-1">
+            <div className="min-w-0">
               <div className="text-xs font-bold text-blue-600 uppercase tracking-wider">
                 NEW CAR RANKING
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+              <h2 className="break-keep text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
                 사이트 조회수가 높은 신차
               </h2>
             </div>
             <Link
               href="/new-cars"
-              className="text-sm font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1 group"
+              className="shrink-0 whitespace-nowrap text-sm font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1 group"
             >
               <span>전체 신차 보기</span>
               <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
@@ -238,18 +238,18 @@ export default async function HomePage() {
 
         {/* 3. Popular Used Cars (인기 중고차) */}
         <section className="space-y-6">
-          <div className="flex items-end justify-between">
-            <div>
+          <div className="flex flex-wrap items-end justify-between gap-x-3 gap-y-1">
+            <div className="min-w-0">
               <div className="text-xs font-bold text-amber-600 uppercase tracking-wider">
                 USED CAR MARKET
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+              <h2 className="break-keep text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
                 최근 등록된 중고차
               </h2>
             </div>
             <Link
               href="/used-cars"
-              className="text-sm font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1 group"
+              className="shrink-0 whitespace-nowrap text-sm font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1 group"
             >
               <span>전체 중고차 시세</span>
               <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
@@ -379,18 +379,18 @@ export default async function HomePage() {
 
         {/* 5.5 Featured Auto Guides (SEO & Session Depth) */}
         <section className="space-y-6">
-          <div className="flex items-end justify-between">
-            <div>
+          <div className="flex flex-wrap items-end justify-between gap-x-3 gap-y-1">
+            <div className="min-w-0">
               <div className="text-xs font-bold text-blue-600 uppercase tracking-wider">
                 AUTO BUYING GUIDES
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+              <h2 className="break-keep text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
                 전기차 보조금 · 세금 · 중고차 검증 가이드
               </h2>
             </div>
             <Link
               href="/guide"
-              className="text-sm font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1 group"
+              className="shrink-0 whitespace-nowrap text-sm font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1 group"
             >
               <span>전체 가이드 보기</span>
               <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
@@ -422,18 +422,18 @@ export default async function HomePage() {
 
         {/* 6. Recent Community Posts */}
         <section className="space-y-6">
-          <div className="flex items-end justify-between">
-            <div>
+          <div className="flex flex-wrap items-end justify-between gap-x-3 gap-y-1">
+            <div className="min-w-0">
               <div className="text-xs font-bold text-slate-500 uppercase tracking-wider">
                 COMMUNITY
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+              <h2 className="break-keep text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
                 차주 및 예비 구매자 커뮤니티
               </h2>
             </div>
             <Link
               href="/community"
-              className="text-sm font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1 group"
+              className="shrink-0 whitespace-nowrap text-sm font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1 group"
             >
               <span>전체 게시판</span>
               <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
