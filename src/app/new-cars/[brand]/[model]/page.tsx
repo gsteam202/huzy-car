@@ -379,13 +379,13 @@ export default async function CarDetailPage({ params }: Props) {
                         ? `${t.electricEfficiencyCombined}km/kWh`
                         : "-"}
                     </td>
-                    <td className="py-3 px-4 font-extrabold text-slate-900 text-sm">
+                    <td className="py-3 px-4 font-extrabold text-slate-900 text-sm whitespace-nowrap">
                       {formatKoreanMoney(t.price)}
                     </td>
-                    <td className="py-3 px-4 text-slate-600">
+                    <td className="py-3 px-4 text-slate-600 whitespace-nowrap">
                       약 {formatKoreanMoney(tax + 350000)}
                     </td>
-                    <td className="py-3 px-4 font-black text-blue-600 text-sm">
+                    <td className="py-3 px-4 font-black text-blue-600 text-sm whitespace-nowrap">
                       월 {formatKoreanMoney(finance.monthlyPayment)}
                     </td>
                   </tr>

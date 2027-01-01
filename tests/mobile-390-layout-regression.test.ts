@@ -22,6 +22,8 @@ describe("390px mobile layout regressions (UI round 9)", () => {
   it("new car trim table keeps readable columns and scrolls horizontally", () => {
     assert.match(newCarModelPage, /<table className="w-full min-w-\[760px\] text-xs text-left">/);
     assert.match(newCarModelPage, /<div className="overflow-x-auto min-h-\[160px\]">/);
+    assert.match(newCarModelPage, /py-3 px-4 font-extrabold text-slate-900 text-sm whitespace-nowrap/);
+    assert.match(newCarModelPage, /py-3 px-4 font-black text-blue-600 text-sm whitespace-nowrap/);
   });
 
   it("installment comparison and schedule tables keep min widths inside scroll containers", () => {
@@ -35,7 +37,9 @@ describe("390px mobile layout regressions (UI round 9)", () => {
   });
 
   it("plate lookup submit button never wraps its label vertically", () => {
-    assert.match(lookupPage, /ml-3 shrink-0 whitespace-nowrap px-5 py-2\.5/);
+    assert.match(lookupPage, /flex flex-wrap sm:flex-nowrap items-center bg-white/);
+    assert.match(lookupPage, /mt-2 w-full shrink-0 justify-center whitespace-nowrap px-5 py-2\.5/);
+    assert.match(lookupPage, /sm:mt-0 sm:ml-3 sm:w-auto/);
     assert.match(lookupPage, /w-full min-w-0 flex-1 text-center text-xl/);
   });
 

@@ -111,7 +111,7 @@ export default function CarLookupPage() {
 
               {/* Realistic Korean Car Plate Input Styling */}
               <div className="relative flex items-center justify-center p-3 bg-gradient-to-b from-slate-100 to-slate-200 rounded-2xl border-2 border-slate-300 shadow-inner">
-                <div className="w-full flex items-center bg-white border-2 border-slate-800 rounded-xl px-4 py-3 shadow-md focus-within:ring-4 focus-within:ring-blue-500/20 focus-within:border-blue-600 transition-all">
+                <div className="w-full flex flex-wrap sm:flex-nowrap items-center bg-white border-2 border-slate-800 rounded-xl px-4 py-3 shadow-md focus-within:ring-4 focus-within:ring-blue-500/20 focus-within:border-blue-600 transition-all">
                   <div className="flex items-center gap-1.5 pr-3 border-r border-slate-200 text-slate-400">
                     <Car className="w-5 h-5 text-blue-600" />
                     <span className="text-[10px] font-extrabold tracking-widest text-slate-600">KOR</span>
@@ -128,7 +128,7 @@ export default function CarLookupPage() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="ml-3 shrink-0 whitespace-nowrap px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-bold text-sm shadow-md shadow-blue-500/30 flex items-center gap-2 transition-all disabled:opacity-50"
+                    className="mt-2 w-full shrink-0 justify-center whitespace-nowrap px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-bold text-sm shadow-md shadow-blue-500/30 flex items-center gap-2 transition-all disabled:opacity-50 sm:mt-0 sm:ml-3 sm:w-auto"
                   >
                     <Search className="w-4 h-4" />
                     <span>{loading ? "조회 중..." : "조회"}</span>
