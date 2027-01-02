@@ -3,8 +3,10 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import {
+  LOCAL_CAR_IMAGE_FILES,
   OFFICIAL_CAR_ASSETS,
   OFFICIAL_BRAND_LOGOS,
+  getLocalCarMirror,
   getOfficialCarImage,
   getOfficialBrandLogo,
   getOfficialAttribution,
@@ -76,6 +78,21 @@ describe("Official Car Images & Brand Logos Tests", () => {
     assert.ok(getOfficialAttribution("avante").includes("현대자동차"));
     assert.ok(getOfficialAttribution("sorento").includes("기아"));
     assert.ok(getOfficialAttribution("model-y").includes("테슬라"));
+  });
+
+  it("keeps LOCAL_CAR_IMAGE_FILES in sync with public/images/cars and never resolves a missing mirror", () => {
+    const publicCarsDir = path.resolve(process.cwd(), "public/images/cars");
+    const onDisk = fs.readdirSync(publicCarsDir).sort();
+    assert.deepEqual([...LOCAL_CAR_IMAGE_FILES].sort(), onDisk);
+
+    // 실제 파일이 있는 모델만 로컬 미러로 폴백한다.
+    assert.equal(getLocalCarMirror("avante"), "/images/cars/avante.png");
+    assert.equal(getLocalCarMirror("model-y"), "/images/cars/model-y.jpg");
+    // Jeep 3종은 로컬 미러 파일이 없어 404를 유발하는 /images/cars/jeep-*.png를 요청하지 않는다.
+    for (const slug of ["jeep-wrangler", "jeep-grand-cherokee", "jeep-avenger"]) {
+      assert.equal(getLocalCarMirror(slug), undefined, `${slug} must not resolve a missing local mirror`);
+    }
+    assert.equal(getLocalCarMirror("non-existent-car"), undefined);
   });
 
   it("verifies local mirrored copies exist in public/images/cars", () => {
