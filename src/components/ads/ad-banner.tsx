@@ -8,6 +8,7 @@ import {
   reportAdRequest,
 } from "@/lib/adsense/care-ad-measurement";
 import { observeOptimizedAdSpace } from "@/lib/adsense/care-ad-space";
+import { resolveCarDesktopFixedDisplaySlot } from "@/lib/adsense";
 
 export const ADSENSE_CLIENT_ID =
   process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || "ca-pub-7785149213798356";
@@ -44,6 +45,8 @@ type Configuration = {
   responsive: boolean;
   width: number | string;
   height?: number;
+  fixed?: boolean;
+  slot?: string;
 };
 
 // Stable Google-owned unit: once pushed, the <ins> element is never unmounted or re-requested on resize.
@@ -153,23 +156,24 @@ const GoogleUnit = memo(function GoogleUnit({
     };
   }, [configuration, slot, placement, onOptimizedEmpty]);
 
-  const isHorizontalBanner = configuration.format === "horizontal";
+  const isHorizontalBanner = !configuration.fixed && configuration.format === "horizontal";
+  const activeSlot = configuration.slot ?? slot;
 
   return (
     <ins
       ref={ins}
       className={`adsbygoogle ${isHorizontalBanner ? "ad-banner-horizontal" : ""}`}
       style={{
-        display: "block",
+        display: configuration.fixed ? "inline-block" : "block",
         width: configuration.width,
-        maxWidth: "100%",
+        maxWidth: configuration.fixed ? undefined : "100%",
         height: typeof configuration.width === "number" ? configuration.height : undefined,
         margin: "0 auto",
       }}
       data-ad-client={ADSENSE_CLIENT_ID}
-      data-ad-slot={slot}
-      data-ad-format={isHorizontalBanner ? undefined : configuration.format}
-      data-full-width-responsive={isHorizontalBanner ? "false" : configuration.responsive ? "true" : "false"}
+      data-ad-slot={activeSlot}
+      data-ad-format={configuration.fixed || isHorizontalBanner ? undefined : configuration.format}
+      data-full-width-responsive={configuration.fixed ? undefined : isHorizontalBanner ? "false" : configuration.responsive ? "true" : "false"}
     />
   );
 });
@@ -273,6 +277,20 @@ function AdSlotContent({
       setStatus("pending");
 
       const isMobile = window.matchMedia("(max-width:1024px)").matches;
+      const fixedMatch = !isMobile
+        ? resolveCarDesktopFixedDisplaySlot(slot, width, window.location.hostname)
+        : { isFixed: false as const };
+      if (fixedMatch.isFixed) {
+        setConfiguration({
+          format: "horizontal",
+          responsive: false,
+          width: fixedMatch.width,
+          height: fixedMatch.height,
+          fixed: true,
+          slot: fixedMatch.slot,
+        });
+        return;
+      }
       const selectedFormat: AdFormat = isMobile ? mobileFormat : desktopFormat;
 
       setConfiguration({
@@ -322,7 +340,7 @@ function AdSlotContent({
       window.removeEventListener("adsense-error", prepare);
       document.removeEventListener("visibilitychange", prepare);
     };
-  }, [isInitialInView, local, baseSlotId, actualPlacement, desktopFormat, mobileFormat, compact]);
+  }, [isInitialInView, local, baseSlotId, slot, actualPlacement, desktopFormat, mobileFormat, compact]);
 
   if (process.env.NEXT_PUBLIC_ADSENSE_ENABLED === "false") return null;
 
@@ -336,8 +354,9 @@ function AdSlotContent({
     ? configuration.format === "horizontal"
     : desktopFormat === "horizontal";
   const activeFormat = configuration?.format ?? desktopFormat;
+  const isFixed = Boolean(configuration?.fixed);
   const resolvedSlotId =
-    isDefaultBottomSlot || format === "autorelaxed" || slot === "9026464463" ? bottomSlotId : baseSlotId;
+    configuration?.slot ?? (isDefaultBottomSlot || format === "autorelaxed" || slot === "9026464463" ? bottomSlotId : baseSlotId);
   const desktopMinHeight =
     activeFormat === "autorelaxed" ? 280 : activeFormat === "auto" ? 250 : mobileHeight;
 
@@ -355,9 +374,10 @@ function AdSlotContent({
       style={{
         overflowAnchor: "none",
         margin: active ? (compact ? "4px auto 8px" : "8px auto 14px") : "0 auto",
-        minHeight: active ? (compact ? 50 : isHorizontalBanner ? 60 : desktopMinHeight) : 0,
+        minHeight: active ? (isFixed ? configuration?.height ?? 90 : compact ? 50 : isHorizontalBanner ? 60 : desktopMinHeight) : 0,
         height: active ? undefined : 0,
         opacity: active ? 1 : 0,
+        ...(isFixed && active ? { display: "flex", justifyContent: "center", overflow: "visible" } : {}),
       }}
     >
       {local ? (
