@@ -33,6 +33,13 @@ test("UI 23차 contrast tokens on light surfaces", () => {
   const installment = read("src/app/calculator/installment/page.tsx");
   assert.match(installment, /<span className="text-slate-400">총 할부 원금<\/span>/);
 
+  const brand = read("src/app/used-cars/[brand]/page.tsx");
+  assert.match(brand, /bg-emerald-700 text-white z-10/);
+  assert.doesNotMatch(brand, /bg-emerald-600 text-white/);
+
+  const usedModel = read("src/app/used-cars/[brand]/[model]/page.tsx");
+  assert.match(usedModel, /font-semibold text-slate-600 bg-slate-100 px-2\.5 py-1 rounded-full/);
+
   const chart = read("src/components/used-cars/price-trend-chart.tsx");
   assert.match(chart, /stroke="#b45309"/);
   assert.match(chart, /stroke="#475569"/);

@@ -272,7 +272,7 @@ export function AdminManager({
             <button
               type="submit"
               disabled={uploading}
-              className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white font-bold rounded-xl text-xs flex items-center gap-1.5 transition-all shadow-sm"
+              className="px-5 py-2.5 bg-emerald-700 hover:bg-emerald-800 disabled:opacity-50 text-white font-bold rounded-xl text-xs flex items-center gap-1.5 transition-all shadow-sm"
             >
               <Upload className="w-3.5 h-3.5" />
               <span>{uploading ? "업로드 중..." : "CSV 일괄 등록 실행"}</span>

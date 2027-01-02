@@ -234,7 +234,7 @@ export default async function BrandUsedCarsPage({ params }: Props) {
                   <div className="relative h-44 bg-slate-100 overflow-hidden">
                     <CarImage src={u.imageUrl} alt={u.title} modelSlug={u.model.slug} />
                     {u.accidentHistory === "NONE" && (
-                      <span className="absolute top-3 left-3 px-2 py-0.5 text-[10px] font-bold rounded bg-emerald-600 text-white z-10">
+                      <span className="absolute top-3 left-3 px-2 py-0.5 text-[10px] font-bold rounded bg-emerald-700 text-white z-10">
                         무사고
                       </span>
                     )}
