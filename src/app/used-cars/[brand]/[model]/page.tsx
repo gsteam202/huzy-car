@@ -272,7 +272,7 @@ export default async function UsedCarModelTrendsPage({ params }: Props) {
                 {chartData.length ? "등록 매물과 시세 통계로 추정한 연식별 가격입니다." : "아직 집계된 연식별 시세가 없습니다."}
               </p>
             </div>
-            <span className="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">
+            <span className="text-[11px] font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-full">
               신뢰도: 높음
             </span>
           </div>
