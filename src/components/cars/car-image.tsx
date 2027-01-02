@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Car } from "lucide-react";
-import { getOfficialCarImage } from "@/lib/official-car-images";
+import { getLocalCarMirror, getOfficialCarImage } from "@/lib/official-car-images";
 
 interface CarImageProps {
   src?: string | null;
@@ -34,9 +34,11 @@ export function CarImage({
   const imgRef = useRef<HTMLImageElement | null>(null);
 
   const handleError = useCallback(() => {
-    // If external official CDN failed, try local mirror
-    if (modelSlug && currentSrc?.startsWith("http")) {
-      setCurrentSrc(`/images/cars/${modelSlug}.png`);
+    // 제조사 이미지(또는 목록 이미지)가 실패하면 public/images/cars에 실제로 있는
+    // 로컬 미러만 시도한다. 없는 파일을 요청해 404를 남기지 않도록 목록으로 확인한다.
+    const localMirror = modelSlug ? getLocalCarMirror(modelSlug) : undefined;
+    if (localMirror && currentSrc !== localMirror) {
+      setCurrentSrc(localMirror);
     } else {
       setHasError(true);
     }
