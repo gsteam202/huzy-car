@@ -9,6 +9,8 @@ import {
 } from "@/lib/adsense/care-ad-measurement";
 import { observeOptimizedAdSpace } from "@/lib/adsense/care-ad-space";
 import { resolveCarDesktopFixedDisplaySlot } from "@/lib/adsense";
+import { evaluateCarFixedPushDecision, isFixedDesktopEnqueueReady } from "@/lib/ad-enqueue-guard";
+export { isFixedDesktopEnqueueReady };
 
 export const ADSENSE_CLIENT_ID =
   process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || "ca-pub-7785149213798356";
@@ -48,39 +50,6 @@ type Configuration = {
   fixed?: boolean;
   slot?: string;
 };
-
-const CAR_NEAR_MARGIN_PX = 300;
-
-function isElementPaintedVisible(el: HTMLElement | null): boolean {
-  if (!el || !el.isConnected) return false;
-  try {
-    if (typeof (el as { checkVisibility?: (opts?: object) => boolean }).checkVisibility === "function") {
-      if (!(el as { checkVisibility: (opts?: object) => boolean }).checkVisibility({ checkOpacity: true, checkVisibilityCSS: true, contentVisibilityAuto: true })) return false;
-    }
-    let cur: HTMLElement | null = el;
-    for (let depth = 0; cur && depth < 16; depth += 1) {
-      const style = window.getComputedStyle(cur);
-      if (style.display === "none" || style.visibility !== "visible" || style.contentVisibility === "hidden") return false;
-      const op = Number(style.opacity === "" ? "1" : style.opacity);
-      if (!Number.isFinite(op) || op <= 0) return false;
-      cur = cur.parentElement;
-    }
-    return true;
-  } catch { return false; }
-}
-
-export function isFixedDesktopEnqueueReady(params: { ins: HTMLElement | null; parent: HTMLElement | null; expectedWidth: number; expectedHeight: number; marginPx?: number }): boolean {
-  const { ins, parent, expectedWidth, expectedHeight, marginPx = CAR_NEAR_MARGIN_PX } = params;
-  if (!ins || !parent || document.visibilityState !== "visible") return false;
-  if (!isElementPaintedVisible(parent) || !isElementPaintedVisible(ins)) return false;
-  if (window.innerWidth <= 0 || window.innerHeight <= 0) return false;
-  const pRect = parent.getBoundingClientRect();
-  const iRect = ins.getBoundingClientRect();
-  if (pRect.width < expectedWidth || pRect.height < expectedHeight) return false;
-  if (iRect.width < expectedWidth || iRect.height < expectedHeight) return false;
-  const near = (r: DOMRect) => r.right > 0 && r.left < window.innerWidth && r.bottom > -marginPx && r.top < window.innerHeight + marginPx;
-  return near(pRect) && near(iRect);
-}
 
 // Stable Google-owned unit: once pushed, the <ins> element is never unmounted or re-requested on resize.
 const GoogleUnit = memo(function GoogleUnit({
@@ -125,14 +94,19 @@ const GoogleUnit = memo(function GoogleUnit({
       ) {
         return;
       }
-      if (node.hasAttribute("data-adsbygoogle-status")) {
+      if (isFixed && typeof configuration.width === "number" && typeof configuration.height === "number") {
+        const decision = evaluateCarFixedPushDecision({
+          pushed: pushed.current,
+          ins: node,
+          parent: node.parentElement,
+          expectedWidth: configuration.width,
+          expectedHeight: configuration.height,
+        });
+        if (decision.action === "claim-latch") { pushed.current = true; return; }
+        if (decision.action !== "enqueue") return;
+      } else if (node.hasAttribute("data-adsbygoogle-status") || node.classList.contains("adsbygoogle-ablated-ad-slot")) {
         pushed.current = true;
         return;
-      }
-      if (isFixed && typeof configuration.width === "number" && typeof configuration.height === "number") {
-        if (!isFixedDesktopEnqueueReady({ ins: node, parent: node.parentElement, expectedWidth: configuration.width, expectedHeight: configuration.height })) {
-          return;
-        }
       } else {
         const currentWidth = node.getBoundingClientRect().width;
         if (currentWidth < minimum) {
