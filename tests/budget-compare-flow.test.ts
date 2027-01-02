@@ -31,13 +31,22 @@ describe("budget recommendation -> compare / model detail flow", () => {
 
   it("resolves requested car slugs on /compare and links to model detail pages", () => {
     assert.match(comparePage, /slug:\s*\{\s*in:\s*requestedKeys\s*\}/);
-    assert.match(comparePage, /href=\{`\/new-cars\/\$\{car\.brand\.slug\}\/\$\{car\.slug\}`\}/);
+    assert.match(
+      comparePage,
+      /href=\{`\/new-cars\/\$\{car\.brand\.slug\}\/\$\{(?:car\.slug|getCanonicalModelSlug\(car\.brand\.slug,\s*car\.slug\))\}`\}/,
+    );
   });
 
   it("populates modelSlug and detailUrl for both NEW and USED recommendations", () => {
-    assert.match(recommendationLib, /modelSlug:\s*model\.slug/);
-    assert.match(recommendationLib, /detailUrl:\s*`\/new-cars\/\$\{brand\.slug\}\/\$\{model\.slug\}`/);
-    assert.match(recommendationLib, /modelSlug:\s*u\.model\.slug/);
-    assert.match(recommendationLib, /detailUrl:\s*`\/used-cars\/\$\{u\.brand\.slug\}\/\$\{u\.model\.slug\}`/);
+    assert.match(recommendationLib, /modelSlug:\s*(?:model\.slug|canonicalModelSlug)/);
+    assert.match(
+      recommendationLib,
+      /detailUrl:\s*`\/new-cars\/\$\{brand\.slug\}\/\$\{(?:model\.slug|canonicalModelSlug)\}`/,
+    );
+    assert.match(recommendationLib, /modelSlug:\s*(?:u\.model\.slug|canonicalModelSlug)/);
+    assert.match(
+      recommendationLib,
+      /detailUrl:\s*`\/used-cars\/\$\{u\.brand\.slug\}\/\$\{(?:u\.model\.slug|canonicalModelSlug)\}`/,
+    );
   });
 });

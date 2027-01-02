@@ -6,6 +6,7 @@ import {
   getCanonicalModelSlug,
   isLegacyAliasModelSlug,
 } from "../src/lib/canonical-slug";
+import { buildCarRssXml } from "../src/lib/rss";
 
 test("maps legacy duplicate model slugs to canonical slugs", () => {
   assert.equal(getCanonicalModelSlug("hyundai", "ioniq-5"), "ioniq5");
@@ -55,4 +56,51 @@ test("sitemap, hubs, detail routes, and guides wire canonical slug deduplication
   const guides = readFileSync("src/lib/car-guides.ts", "utf8");
   assert.doesNotMatch(guides, /\/new-cars\/hyundai\/ioniq-5\b/);
   assert.match(guides, /\/new-cars\/hyundai\/ioniq5\b/);
+
+  for (const file of [
+    "src/app/page.tsx",
+    "src/app/used-cars/page.tsx",
+    "src/app/used-cars/[brand]/page.tsx",
+    "src/app/compare/page.tsx",
+    "src/lib/recommendation.ts",
+  ]) {
+    const src = readFileSync(file, "utf8");
+    assert.match(src, /getCanonicalModelSlug/, file);
+  }
+});
+
+test("buildCarRssXml canonicalizes legacy ioniq-5 slug and deduplicates duplicate rows", () => {
+  const xmlLegacyOnly = buildCarRssXml({
+    models: [
+      {
+        slug: "ioniq-5",
+        nameKo: "아이오닉 5",
+        updatedAt: "2026-11-10T01:01:03.000Z",
+        brand: { slug: "hyundai", nameKo: "현대" },
+      },
+    ],
+    posts: [],
+  });
+  assert.doesNotMatch(xmlLegacyOnly, /\/new-cars\/hyundai\/ioniq-5\b/);
+  assert.match(xmlLegacyOnly, /\/new-cars\/hyundai\/ioniq5\b/);
+
+  const xmlBoth = buildCarRssXml({
+    models: [
+      {
+        slug: "ioniq-5",
+        nameKo: "아이오닉 5",
+        updatedAt: "2026-11-10T01:01:03.000Z",
+        brand: { slug: "hyundai", nameKo: "현대" },
+      },
+      {
+        slug: "ioniq5",
+        nameKo: "아이오닉 5",
+        updatedAt: "2026-11-09T01:01:03.000Z",
+        brand: { slug: "hyundai", nameKo: "현대" },
+      },
+    ],
+    posts: [],
+  });
+  const matches = xmlBoth.match(/<link>https:\/\/car\.huzy\.net\/new-cars\/hyundai\/ioniq5<\/link>/g) ?? [];
+  assert.equal(matches.length, 1);
 });

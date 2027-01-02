@@ -10,6 +10,7 @@ import {
 } from '@/lib/catalog-pagination';
 import { CatalogPagination } from '@/components/common/catalog-pagination';
 import { Fragment } from "react";
+import { getCanonicalModelSlug } from "@/lib/canonical-slug";
 import Link from "next/link";
 import { prisma } from "@/lib/db";
 import { formatKoreanMoney } from "@/lib/finance";
@@ -138,7 +139,8 @@ export default async function UsedCarsPage({ searchParams }: Props) {
     brand: { slug: string; nameKo: string };
     model: { slug: string; nameKo: string };
   }>) {
-    const key = `${listing.brand.slug}/${listing.model.slug}`;
+    const canonicalModelSlug = getCanonicalModelSlug(listing.brand.slug, listing.model.slug);
+    const key = `${listing.brand.slug}/${canonicalModelSlug}`;
     if (seenModels.has(key)) continue;
     seenModels.add(key);
     modelItems.push({
@@ -225,7 +227,9 @@ export default async function UsedCarsPage({ searchParams }: Props) {
 
       {/* Listings Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {listings.map((u, idx) => (
+        {listings.map((u, idx) => {
+          const canonicalModelSlug = getCanonicalModelSlug(u.brand.slug, u.model.slug);
+          return (
           <Fragment key={u.id}>
             {(idx === 5 || (idx > 5 && (idx - 5) % 12 === 0)) && listings.length - idx > 3 && (
               <div className="col-span-1 sm:col-span-2 lg:col-span-3 xl:col-span-4 py-2">
@@ -233,7 +237,7 @@ export default async function UsedCarsPage({ searchParams }: Props) {
               </div>
             )}
             <Link
-              href={`/used-cars/${u.brand.slug}/${u.model.slug}`}
+              href={`/used-cars/${u.brand.slug}/${canonicalModelSlug}`}
               className="bg-white rounded-2xl border border-slate-200 overflow-hidden hover:border-amber-400 hover:shadow-xl transition-all duration-200 flex flex-col justify-between group"
             >
             <div>
@@ -241,7 +245,7 @@ export default async function UsedCarsPage({ searchParams }: Props) {
                 <CarImage
                   src={u.imageUrl}
                   alt={u.title}
-                  modelSlug={u.model.slug}
+                  modelSlug={canonicalModelSlug}
                 />
                 <span className="absolute top-2.5 left-2.5 px-2 py-0.5 text-xs font-bold rounded-md bg-amber-700 text-white shadow-sm z-10">
                   {u.accidentHistory === "NONE" ? "무사고" : "단순수리"}
@@ -279,7 +283,8 @@ export default async function UsedCarsPage({ searchParams }: Props) {
             </div>
           </Link>
         </Fragment>
-      ))}
+          );
+      })}
       </div>
 
       {/* Internal links to calculators and sibling hubs */}

@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/db";
+import { getCanonicalModelSlug } from "./canonical-slug";
 import {
   BudgetSearchCriteria,
   BudgetRecommendationItem,
@@ -149,13 +150,15 @@ export async function getBudgetRecommendations(
         reason = `대한민국 대표 인기 신차 모델로 감가 방어율과 만족도가 높음`;
       }
 
+      const canonicalModelSlug = getCanonicalModelSlug(brand.slug, model.slug);
+
       results.push({
         id: `new-${t.id}`,
         type: "NEW",
         brandNameKo: brand.nameKo,
         brandSlug: brand.slug,
         modelNameKo: model.nameKo,
-        modelSlug: model.slug,
+        modelSlug: canonicalModelSlug,
         trimNameKo: t.nameKo,
         year: t.modelYear.year,
         price: t.price,
@@ -171,7 +174,7 @@ export async function getBudgetRecommendations(
         budgetSurplusMonthly: criteria.monthlyBudget - finance.monthlyPayment,
         recommendationTag: tag,
         recommendationReason: reason,
-        detailUrl: `/new-cars/${brand.slug}/${model.slug}`,
+        detailUrl: `/new-cars/${brand.slug}/${canonicalModelSlug}`,
       });
     }
   }
@@ -241,13 +244,15 @@ export async function getBudgetRecommendations(
         reason = `주행거리 ${u.mileageKm.toLocaleString()}km로 신차급 컨디션을 유지한 가성비 매물`;
       }
 
+      const canonicalModelSlug = getCanonicalModelSlug(u.brand.slug, u.model.slug);
+
       results.push({
         id: `used-${u.id}`,
         type: "USED",
         brandNameKo: u.brand.nameKo,
         brandSlug: u.brand.slug,
         modelNameKo: u.model.nameKo,
-        modelSlug: u.model.slug,
+        modelSlug: canonicalModelSlug,
         trimNameKo: `${u.year}년식 ${u.mileageKm.toLocaleString()}km`,
         year: u.year,
         mileageKm: u.mileageKm,
@@ -263,7 +268,7 @@ export async function getBudgetRecommendations(
         budgetSurplusMonthly: criteria.monthlyBudget - finance.monthlyPayment,
         recommendationTag: tag,
         recommendationReason: reason,
-        detailUrl: `/used-cars/${u.brand.slug}/${u.model.slug}`,
+        detailUrl: `/used-cars/${u.brand.slug}/${canonicalModelSlug}`,
       });
     }
   }
