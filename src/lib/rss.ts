@@ -1,3 +1,5 @@
+import { getCanonicalModelSlug } from "./canonical-slug";
+
 export const DEFAULT_RSS_LAST_BUILD_DATE = new Date("2026-01-01T00:00:00.000Z");
 
 export interface RssCarModelInput {
@@ -64,10 +66,28 @@ export function buildCarRssXml({
 }): string {
   const normalizedBase = base.replace(/\/+$/, "");
 
+  const canonicalModelsByKey = new Map<
+    string,
+    { model: RssCarModelInput; canonicalSlug: string; date: Date; isExactCanonical: boolean }
+  >();
+  for (const m of models) {
+    const canonicalSlug = getCanonicalModelSlug(m.brand.slug, m.slug);
+    const key = `${m.brand.slug.toLowerCase()}/${canonicalSlug.toLowerCase()}`;
+    const date = resolveRssDate(m.updatedAt);
+    const isExactCanonical = m.slug === canonicalSlug;
+    const prev = canonicalModelsByKey.get(key);
+    if (
+      !prev ||
+      (!prev.isExactCanonical && isExactCanonical) ||
+      (prev.isExactCanonical === isExactCanonical && date.getTime() > prev.date.getTime())
+    ) {
+      canonicalModelsByKey.set(key, { model: m, canonicalSlug, date, isExactCanonical });
+    }
+  }
+
   const entries = [
-    ...models.map((m) => {
-      const url = `${normalizedBase}/new-cars/${encodeURIComponent(m.brand.slug)}/${encodeURIComponent(m.slug)}`;
-      const date = resolveRssDate(m.updatedAt);
+    ...Array.from(canonicalModelsByKey.values()).map(({ model: m, canonicalSlug, date }) => {
+      const url = `${normalizedBase}/new-cars/${encodeURIComponent(m.brand.slug)}/${encodeURIComponent(canonicalSlug)}`;
       return {
         url,
         title: `[${m.brand.nameKo}] ${m.nameKo} 신차 가격표 및 상세 사양`,

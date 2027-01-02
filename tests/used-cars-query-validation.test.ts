@@ -304,6 +304,7 @@ test("/used-cars SSR rejects array/invalid filters without scanning usedCarListi
   let listingCalls = 0;
   let lastWhere: any = null;
   const catalogPagination = await import("../src/lib/catalog-pagination");
+  const canonicalSlug = await import("../src/lib/canonical-slug");
   const pageMod = evalModule("src/app/used-cars/page.tsx", {
     "react/jsx-runtime": { jsx, jsxs: jsx },
     react: { Fragment: "fragment" },
@@ -316,6 +317,7 @@ test("/used-cars SSR rejects array/invalid filters without scanning usedCarListi
     },
     "lucide-react": new Proxy({}, { get: (_, k) => k }),
     "@/lib/catalog-pagination": catalogPagination,
+    "@/lib/canonical-slug": canonicalSlug,
     "@/components/common/catalog-pagination": { CatalogPagination: "nav" },
     "@/lib/db": {
       prisma: {

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/db";
-import { dedupeCanonicalModels } from "@/lib/canonical-slug";
+import { dedupeCanonicalModels, getCanonicalModelSlug } from "@/lib/canonical-slug";
 import { formatKoreanMoney } from "@/lib/finance";
 import AdBanner from "@/components/ads/ad-banner";
 import { CarImage } from "@/components/cars/car-image";
@@ -219,7 +219,9 @@ export default async function BrandUsedCarsPage({ params }: Props) {
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {listings.map((u, idx) => (
+          {listings.map((u, idx) => {
+            const canonicalModelSlug = getCanonicalModelSlug(u.brand.slug, u.model.slug);
+            return (
             <Fragment key={u.id}>
               {(idx === 5 || (idx > 5 && (idx - 5) % 12 === 0)) && listings.length - idx > 3 && (
                 <div className="col-span-1 md:col-span-2 lg:col-span-3 py-2">
@@ -227,12 +229,12 @@ export default async function BrandUsedCarsPage({ params }: Props) {
                 </div>
               )}
               <Link
-                href={`/used-cars/${u.brand.slug}/${u.model.slug}`}
+                href={`/used-cars/${u.brand.slug}/${canonicalModelSlug}`}
                 className="bg-white rounded-2xl border border-slate-200 overflow-hidden hover:border-amber-400 hover:shadow-lg transition-all flex flex-col justify-between group"
               >
                 <div>
                   <div className="relative h-44 bg-slate-100 overflow-hidden">
-                    <CarImage src={u.imageUrl} alt={u.title} modelSlug={u.model.slug} />
+                    <CarImage src={u.imageUrl} alt={u.title} modelSlug={canonicalModelSlug} />
                     {u.accidentHistory === "NONE" && (
                       <span className="absolute top-3 left-3 px-2 py-0.5 text-[10px] font-bold rounded bg-emerald-600 text-white z-10">
                         무사고
@@ -269,7 +271,8 @@ export default async function BrandUsedCarsPage({ params }: Props) {
                 </div>
               </Link>
             </Fragment>
-          ))}
+            );
+          })}
         </div>
       )}
 

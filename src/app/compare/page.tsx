@@ -5,6 +5,7 @@ import { Layers, Plus, Check, Car, X, ArrowRight } from "lucide-react";
 import AdBanner from "@/components/ads/ad-banner";
 import { CarImage } from "@/components/cars/car-image";
 import { DEFAULT_OG_IMAGE } from "@/lib/metadata";
+import { dedupeCanonicalModels, getCanonicalModelSlug } from "@/lib/canonical-slug";
 import { buildBreadcrumbListJsonLd, buildWebApplicationJsonLd } from "@/lib/seo-jsonld";
 
 export const revalidate = 60;
@@ -82,7 +83,7 @@ export default async function CarComparePage({ searchParams }: Props) {
     ? requestedKeys
         .map((key) => candidateModels.find((m) => m.id === key || m.slug === key))
         .filter((m): m is typeof candidateModels[0] => Boolean(m))
-    : candidateModels.slice(0, 3));
+    : dedupeCanonicalModels(candidateModels).slice(0, 3));
 
   const pageUrl = "https://car.huzy.net/compare";
   const jsonLd = {
@@ -340,7 +341,7 @@ export default async function CarComparePage({ searchParams }: Props) {
                   <td key={car.id} className="py-5 px-3 sm:py-6 sm:px-6">
                     <div className="flex flex-col gap-1.5 items-start">
                       <Link
-                        href={`/new-cars/${car.brand.slug}/${car.slug}`}
+                        href={`/new-cars/${car.brand.slug}/${getCanonicalModelSlug(car.brand.slug, car.slug)}`}
                         className="min-h-[44px] px-4 py-2.5 bg-slate-900 hover:bg-blue-600 text-white font-bold rounded-xl text-xs transition-colors inline-flex items-center gap-1.5 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
                       >
                         <span>가격표 & 트림</span>

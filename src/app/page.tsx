@@ -7,6 +7,7 @@ import { calculateInstallment, formatKoreanMoney } from "@/lib/finance";
 import AdBanner from "@/components/ads/ad-banner";
 import { CarImage } from "@/components/cars/car-image";
 import { CAR_GUIDES } from "@/lib/car-guides";
+import { dedupeCanonicalModels, getCanonicalModelSlug } from "@/lib/canonical-slug";
 import { carDisplayName } from "@/lib/metadata";
 import {
   Car,
@@ -77,7 +78,9 @@ export default async function HomePage() {
     }),
   ]);
 
-  const popularModels = modelsResult.status === "fulfilled" ? modelsResult.value : [];
+  const popularModels = dedupeCanonicalModels(
+    modelsResult.status === "fulfilled" ? modelsResult.value : [],
+  );
   const usedListings = listingsResult.status === "fulfilled" ? listingsResult.value : [];
   const recentPosts = postsResult.status === "fulfilled" ? postsResult.value : [];
 
@@ -107,7 +110,7 @@ export default async function HomePage() {
     { name: "자동차 커뮤니티", url: "https://car.huzy.net/community" },
     ...popularModels.map((m) => ({
       name: `${carDisplayName(m.brand.nameKo, m.nameKo)} 신차 가격표`,
-      url: `https://car.huzy.net/new-cars/${m.brand.slug}/${m.slug}`,
+      url: `https://car.huzy.net/new-cars/${m.brand.slug}/${getCanonicalModelSlug(m.brand.slug, m.slug)}`,
     })),
   ];
 
@@ -181,17 +184,19 @@ export default async function HomePage() {
               const price = baseTrim?.price ?? (m.minPrice > 0 ? m.minPrice : null);
               const estMonthly = price !== null ? calculateInstallment({ vehiclePrice: price, downPayment: Math.round(price * 0.2), termMonths: 48, annualRatePct: 5.5, skipComparisons: true }).monthlyPayment : null;
 
+              const canonicalModelSlug = getCanonicalModelSlug(m.brand.slug, m.slug);
+
               return (
                 <Link
                   key={m.id}
-                  href={`/new-cars/${m.brand.slug}/${m.slug}`}
+                  href={`/new-cars/${m.brand.slug}/${canonicalModelSlug}`}
                   className="group bg-white rounded-2xl overflow-hidden border border-slate-200/80 hover:border-blue-400 hover:shadow-xl transition-all duration-200 flex flex-col"
                 >
                   <div className="relative h-48 bg-slate-100 overflow-hidden">
                     <CarImage
                       src={m.imageUrl}
                       alt={m.nameKo}
-                      modelSlug={m.slug}
+                      modelSlug={canonicalModelSlug}
                       showOfficialBadge
                     />
                     <span className="absolute top-3 left-3 px-2.5 py-1 text-xs font-bold rounded-lg bg-blue-600 text-white shadow-sm z-10">
@@ -258,17 +263,19 @@ export default async function HomePage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {listingsResult.status === "rejected" && <p role="status" className="col-span-full text-sm text-slate-600">중고차 정보를 일시적으로 불러오지 못했습니다.</p>}
-            {usedListings.map((u) => (
+            {usedListings.map((u) => {
+              const canonicalModelSlug = getCanonicalModelSlug(u.brand.slug, u.model.slug);
+              return (
               <Link
                 key={u.id}
-                href={`/used-cars/${u.brand.slug}/${u.model.slug}`}
+                href={`/used-cars/${u.brand.slug}/${canonicalModelSlug}`}
                 className="group bg-white rounded-2xl overflow-hidden border border-slate-200/80 hover:border-amber-400 hover:shadow-xl transition-all duration-200 flex flex-col"
               >
                 <div className="relative h-40 bg-slate-100 overflow-hidden">
                   <CarImage
                     src={u.imageUrl}
                     alt={u.title}
-                    modelSlug={u.model.slug}
+                    modelSlug={canonicalModelSlug}
                   />
                   <span className="absolute top-2.5 left-2.5 px-2 py-0.5 text-xs font-bold rounded-md bg-amber-700 text-white shadow-sm z-10">
                     {u.isCertified ? "인증중고" : "등록 매물"}
@@ -298,7 +305,8 @@ export default async function HomePage() {
                   </div>
                 </div>
               </Link>
-            ))}
+              );
+            })}
           </div>
         </section>
 
