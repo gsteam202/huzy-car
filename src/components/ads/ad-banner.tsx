@@ -49,6 +49,39 @@ type Configuration = {
   slot?: string;
 };
 
+const CAR_NEAR_MARGIN_PX = 300;
+
+function isElementPaintedVisible(el: HTMLElement | null): boolean {
+  if (!el || !el.isConnected) return false;
+  try {
+    if (typeof (el as { checkVisibility?: (opts?: object) => boolean }).checkVisibility === "function") {
+      if (!(el as { checkVisibility: (opts?: object) => boolean }).checkVisibility({ checkOpacity: true, checkVisibilityCSS: true, contentVisibilityAuto: true })) return false;
+    }
+    let cur: HTMLElement | null = el;
+    for (let depth = 0; cur && depth < 16; depth += 1) {
+      const style = window.getComputedStyle(cur);
+      if (style.display === "none" || style.visibility !== "visible" || style.contentVisibility === "hidden") return false;
+      const op = Number(style.opacity === "" ? "1" : style.opacity);
+      if (!Number.isFinite(op) || op <= 0) return false;
+      cur = cur.parentElement;
+    }
+    return true;
+  } catch { return false; }
+}
+
+export function isFixedDesktopEnqueueReady(params: { ins: HTMLElement | null; parent: HTMLElement | null; expectedWidth: number; expectedHeight: number; marginPx?: number }): boolean {
+  const { ins, parent, expectedWidth, expectedHeight, marginPx = CAR_NEAR_MARGIN_PX } = params;
+  if (!ins || !parent || document.visibilityState !== "visible") return false;
+  if (!isElementPaintedVisible(parent) || !isElementPaintedVisible(ins)) return false;
+  if (window.innerWidth <= 0 || window.innerHeight <= 0) return false;
+  const pRect = parent.getBoundingClientRect();
+  const iRect = ins.getBoundingClientRect();
+  if (pRect.width < expectedWidth || pRect.height < expectedHeight) return false;
+  if (iRect.width < expectedWidth || iRect.height < expectedHeight) return false;
+  const near = (r: DOMRect) => r.right > 0 && r.left < window.innerWidth && r.bottom > -marginPx && r.top < window.innerHeight + marginPx;
+  return near(pRect) && near(iRect);
+}
+
 // Stable Google-owned unit: once pushed, the <ins> element is never unmounted or re-requested on resize.
 const GoogleUnit = memo(function GoogleUnit({
   configuration,
@@ -80,6 +113,8 @@ const GoogleUnit = memo(function GoogleUnit({
     const maxAttempts = 15;
     let cancelled = false;
     const minimum = typeof configuration.width === "number" ? configuration.width : 120;
+    const isFixed = Boolean(configuration.fixed);
+    const reportedFormat = isFixed ? "fixed" : configuration.format;
 
     const push = () => {
       if (
@@ -90,26 +125,34 @@ const GoogleUnit = memo(function GoogleUnit({
       ) {
         return;
       }
-      const currentWidth = node.getBoundingClientRect().width;
-      if (currentWidth < minimum) {
-        if (++attempts < maxAttempts) {
-          timer = setTimeout(push, 150);
-        }
-        return;
-      }
       if (node.hasAttribute("data-adsbygoogle-status")) {
         pushed.current = true;
         return;
       }
+      if (isFixed && typeof configuration.width === "number" && typeof configuration.height === "number") {
+        if (!isFixedDesktopEnqueueReady({ ins: node, parent: node.parentElement, expectedWidth: configuration.width, expectedHeight: configuration.height })) {
+          return;
+        }
+      } else {
+        const currentWidth = node.getBoundingClientRect().width;
+        if (currentWidth < minimum) {
+          if (++attempts < maxAttempts) {
+            timer = setTimeout(push, 150);
+          }
+          return;
+        }
+      }
+      if (isFixed) pushed.current = true;
       try {
         const ads = window as unknown as { adsbygoogle?: object[] };
         ads.adsbygoogle = ads.adsbygoogle || [];
         ads.adsbygoogle.push({});
         pushed.current = true;
-        reportAdRequest({ slot, placement, format: configuration.format }, measurement.current);
+        reportAdRequest({ slot, placement, format: reportedFormat }, measurement.current);
       } catch (error) {
         if (/All 'ins' elements in the DOM.*already have ads/i.test(String(error))) { pushed.current = true; return; }
         if (
+          !isFixed &&
           /availableWidth\s*=\s*0|No slot size/i.test(
             error instanceof Error ? error.message : String(error)
           ) &&
@@ -129,6 +172,7 @@ const GoogleUnit = memo(function GoogleUnit({
         if (!pushed.current) push();
       });
       resizeObserver.observe(node);
+      if (isFixed && node.parentElement) resizeObserver.observe(node.parentElement);
     }
 
     timer = setTimeout(push, 50);
@@ -136,10 +180,11 @@ const GoogleUnit = memo(function GoogleUnit({
       if (document.visibilityState === "visible" && !pushed.current) push();
     };
     document.addEventListener("visibilitychange", wake);
+    if (isFixed) window.addEventListener("scroll", wake, true);
 
     const stopStatus = observeAdSlot(
       node,
-      { slot, placement, format: configuration.format },
+      { slot, placement, format: reportedFormat },
       measurement.current,
       (value) => statusCallback.current(value)
     );
@@ -151,6 +196,7 @@ const GoogleUnit = memo(function GoogleUnit({
       clearTimeout(timer);
       resizeObserver?.disconnect();
       document.removeEventListener("visibilitychange", wake);
+      if (isFixed) window.removeEventListener("scroll", wake, true);
       stopStatus();
       stopSpace();
     };
