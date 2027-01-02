@@ -22,12 +22,19 @@ test("car desktop fixed display units resolve exact 728x90 slots on canonical ho
     width: 728,
     height: 90,
   });
+  assert.deepEqual(resolveCarDesktopFixedDisplaySlot("car-calc-sidebar", 300, "car.huzy.net"), {
+    isFixed: true,
+    slot: "1868448841",
+    width: 300,
+    height: 250,
+  });
 });
 
-test("car desktop fixed display units fall back on narrow, non-canonical, or sidebar slots", () => {
+test("car desktop fixed display units fall back on narrow or non-canonical hosts", () => {
   assert.equal(resolveCarDesktopFixedDisplaySlot("page-top-slot", 727, "car.huzy.net").isFixed, false);
   assert.equal(resolveCarDesktopFixedDisplaySlot("content-mid-slot", 1000, "localhost").isFixed, false);
-  assert.equal(resolveCarDesktopFixedDisplaySlot("car-calc-sidebar", 1000, "car.huzy.net").isFixed, false);
+  assert.equal(resolveCarDesktopFixedDisplaySlot("car-calc-sidebar", 299, "car.huzy.net").isFixed, false);
+  assert.equal(resolveCarDesktopFixedDisplaySlot("car-calc-sidebar", 400, "localhost").isFixed, false);
 });
 
 test("car AdBanner uses inline-block fixed ins without responsive flags and overflow visible", () => {
@@ -36,4 +43,6 @@ test("car AdBanner uses inline-block fixed ins without responsive flags and over
   assert.match(src, /data-ad-format=\{configuration\.fixed \|\| isHorizontalBanner \? undefined : configuration\.format\}/);
   assert.match(src, /data-full-width-responsive=\{configuration\.fixed \? undefined :/);
   assert.match(src, /overflow: "visible"/);
+  assert.match(src, /"car-calc-sidebar":\s*"1868448841"/);
+  assert.doesNotMatch(src, /5256804291/);
 });

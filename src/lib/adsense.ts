@@ -36,6 +36,7 @@ export const CAR_DESKTOP_FIXED_DISPLAY_SLOTS = Object.freeze({
   top: Object.freeze({ slot: "6550820531", width: 728, height: 90 }),
   middle: Object.freeze({ slot: "7576127593", width: 728, height: 90 }),
   bottom: Object.freeze({ slot: "4316227796", width: 728, height: 90 }),
+  sidebar: Object.freeze({ slot: "1868448841", width: 300, height: 250 }),
 } as const);
 
 function isCanonicalCarAdHost(hostname?: string | null): boolean {
@@ -64,7 +65,9 @@ export function resolveCarDesktopFixedDisplaySlot(
         ? "middle"
         : slotKey === "content-bottom-slot" || slotKey === "car_lookup_bottom_banner"
           ? "bottom"
-          : null;
+          : slotKey === "car-calc-sidebar"
+            ? "sidebar"
+            : null;
   if (!key) return { isFixed: false };
   const unit = CAR_DESKTOP_FIXED_DISPLAY_SLOTS[key];
   if (availableWidth < unit.width) return { isFixed: false };

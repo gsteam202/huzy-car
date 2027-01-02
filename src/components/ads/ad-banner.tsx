@@ -23,7 +23,7 @@ export const SLOTS: Record<string, string> = {
   "car_lookup_middle_banner": process.env.NEXT_PUBLIC_ADSENSE_MIDDLE_SLOT || "1689592358",
   "content-bottom-slot": process.env.NEXT_PUBLIC_ADSENSE_BOTTOM_SLOT || "4672697540",
   "car_lookup_bottom_banner": process.env.NEXT_PUBLIC_ADSENSE_BOTTOM_SLOT || "4672697540",
-  "car-calc-sidebar": "5256804291",
+  "car-calc-sidebar": "1868448841",
 };
 
 export type AdFormat = "auto" | "horizontal" | "rectangle" | "autorelaxed";
