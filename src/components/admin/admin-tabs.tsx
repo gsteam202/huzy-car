@@ -51,7 +51,7 @@ export function AdminTabs({
                 : "border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300"
             }`}
           >
-            <tab.icon className={`w-4 h-4 ${isActive ? "text-blue-600" : "text-slate-400"}`} />
+            <tab.icon className={`w-4 h-4 ${isActive ? "text-blue-600" : "text-slate-600"}`} />
             <span>{tab.label}</span>
             {tab.badge && (
               <span

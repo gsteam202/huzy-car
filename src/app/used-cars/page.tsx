@@ -184,7 +184,7 @@ export default async function UsedCarsPage({ searchParams }: Props) {
 
       {/* Header */}
       <div className="border-b border-slate-200 pb-6 space-y-2">
-        <div className="flex items-center gap-2 text-xs font-bold text-amber-600 uppercase tracking-wider">
+        <div className="flex items-center gap-2 text-xs font-bold text-amber-700 uppercase tracking-wider">
           <Compass className="w-4 h-4" />
           <span>USED CAR MARKET INTELLIGENCE</span>
         </div>
@@ -214,7 +214,7 @@ export default async function UsedCarsPage({ searchParams }: Props) {
             href={`/used-cars/${b.slug}`}
             className={`px-4 py-2 rounded-xl text-xs font-bold shrink-0 transition-all ${
               brand === b.slug
-                ? "bg-amber-500 text-white shadow-sm shadow-amber-500/20"
+                ? "bg-amber-700 text-white shadow-sm shadow-amber-500/20"
                 : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
             }`}
           >
@@ -243,7 +243,7 @@ export default async function UsedCarsPage({ searchParams }: Props) {
                   alt={u.title}
                   modelSlug={u.model.slug}
                 />
-                <span className="absolute top-2.5 left-2.5 px-2 py-0.5 text-xs font-bold rounded-md bg-amber-500 text-white shadow-sm z-10">
+                <span className="absolute top-2.5 left-2.5 px-2 py-0.5 text-xs font-bold rounded-md bg-amber-700 text-white shadow-sm z-10">
                   {u.accidentHistory === "NONE" ? "무사고" : "단순수리"}
                 </span>
                 <span className="absolute bottom-2.5 right-2.5 px-2 py-0.5 text-[11px] font-medium rounded bg-black/60 text-white z-10">
@@ -252,10 +252,10 @@ export default async function UsedCarsPage({ searchParams }: Props) {
               </div>
 
               <div className="p-4 space-y-2">
-                <div className="text-[11px] text-slate-400 font-semibold">
+                <div className="text-[11px] text-slate-600 font-semibold">
                   {u.brand.nameKo} • {u.fuelType}
                 </div>
-                <h3 className="font-extrabold text-sm text-slate-900 group-hover:text-amber-600 transition-colors line-clamp-2">
+                <h3 className="font-extrabold text-sm text-slate-900 group-hover:text-amber-700 transition-colors line-clamp-2">
                   {u.title}
                 </h3>
                 <div className="flex items-center gap-2 text-xs text-slate-500 pt-1">
@@ -268,7 +268,7 @@ export default async function UsedCarsPage({ searchParams }: Props) {
 
             <div className="p-4 pt-0 border-t border-slate-100 mt-3 flex items-center justify-between">
               <div>
-                <span className="text-[11px] text-slate-400">판매 가격</span>
+                <span className="text-[11px] text-slate-600">판매 가격</span>
                 <div className="text-base font-black text-slate-900">
                   {formatKoreanMoney(u.price)}
                 </div>

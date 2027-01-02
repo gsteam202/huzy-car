@@ -449,7 +449,7 @@ function BudgetCalculatorContent() {
             </div>
           ) : sortedItems.length === 0 ? (
             <div className="bg-white p-8 sm:p-12 rounded-2xl border border-slate-200 text-center space-y-4">
-              <div className="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
+              <div className="w-12 h-12 rounded-2xl bg-slate-100 text-slate-600 flex items-center justify-center mx-auto">
                 <Car className="w-6 h-6" aria-hidden="true" />
               </div>
               <h3 className="font-bold text-slate-800 text-lg">
@@ -515,7 +515,7 @@ function BudgetCalculatorContent() {
                         />
                         <span
                           className={`absolute top-3 left-3 px-2.5 py-1 text-xs font-extrabold rounded-lg shadow-sm z-10 ${
-                            car.type === "NEW" ? "bg-blue-600 text-white" : "bg-amber-500 text-white"
+                            car.type === "NEW" ? "bg-blue-600 text-white" : "bg-amber-700 text-white"
                           }`}
                         >
                           {car.type === "NEW" ? "신차" : "중고차"}
@@ -574,7 +574,7 @@ function BudgetCalculatorContent() {
                           </div>
                           <div className="pt-1 border-t border-slate-200/60">
                             <span className="text-slate-500">월 예산 대비 여유</span>
-                            <div className="font-bold text-emerald-600 tabular-nums">
+                            <div className="font-bold text-emerald-700 tabular-nums">
                               +월 {formatKoreanMoney(car.budgetSurplusMonthly)}
                             </div>
                           </div>

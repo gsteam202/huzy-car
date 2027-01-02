@@ -113,7 +113,7 @@ export function AdminManager({
               <Database className="w-5 h-5 text-blue-600" />
               <span>외부 차량 데이터 공급원 동기화</span>
             </h2>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-slate-600 mt-0.5">
               공식 신차 가격 및 엔카 중고차 실거래 시세 어댑터
             </p>
           </div>
@@ -147,7 +147,7 @@ export function AdminManager({
                     {ds.status}
                   </span>
                 </div>
-                <p className="text-xs text-slate-400">{ds.licenseInfo}</p>
+                <p className="text-xs text-slate-600">{ds.licenseInfo}</p>
                 <div className="text-[11px] text-slate-500 pt-1">
                   마지막 동기화:{" "}
                   {ds.lastSyncedAt
@@ -176,7 +176,7 @@ export function AdminManager({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-2">
           <div>
             <h2 className="font-extrabold text-lg text-slate-900 flex items-center gap-2">
-              <ShieldCheck className="w-5 h-5 text-emerald-600" />
+              <ShieldCheck className="w-5 h-5 text-emerald-700" />
               <span>한국교통안전공단(TS) 자동차종합정보 첨부형 API 연동 현황</span>
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -234,10 +234,10 @@ export function AdminManager({
       <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-4">
         <div>
           <h2 className="font-extrabold text-lg text-slate-900 flex items-center gap-2">
-            <Upload className="w-5 h-5 text-emerald-600" />
+            <Upload className="w-5 h-5 text-emerald-700" />
             <span>차량 트림 및 가격 CSV 일괄 업로드</span>
           </h2>
-          <p className="text-xs text-slate-400 mt-0.5">
+          <p className="text-xs text-slate-600 mt-0.5">
             제조사 공식 가격표를 CSV 형태로 붙여넣어 일괄 등록합니다.
           </p>
         </div>
@@ -254,7 +254,7 @@ export function AdminManager({
         )}
 
         <form onSubmit={handleBatchUpload} className="space-y-4">
-          <div className="text-[11px] text-slate-400 font-mono bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+          <div className="text-[11px] text-slate-600 font-mono bg-slate-50 p-2.5 rounded-lg border border-slate-200">
             형식: 브랜드명,브랜드slug,모델명,모델slug,트림명,차종(SEDAN/SUV),연료(GASOLINE/HYBRID),가격(원),연식
             <br />
             예시: 현대,hyundai,디 올 뉴 그랜저,grandeur,2.5 가솔린 프리미엄,SEDAN,GASOLINE,37430000,2024
@@ -301,7 +301,7 @@ export function AdminManager({
             <tbody className="divide-y divide-slate-100">
               {auditLogs.map((log) => (
                 <tr key={log.id} className="hover:bg-slate-50">
-                  <td className="py-2.5 px-3 text-slate-400">
+                  <td className="py-2.5 px-3 text-slate-600">
                     {new Date(log.createdAt).toLocaleString("ko-KR")}
                   </td>
                   <td className="py-2.5 px-3 font-semibold">{log.admin.nickname}</td>

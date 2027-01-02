@@ -46,7 +46,7 @@ export default function CarNaverSearchLinks({
             <Search className="w-4 h-4 shrink-0 text-[#03c75a]" />
             <span className="truncate">네이버 통합검색에서 {displayName} 찾기</span>
           </span>
-          <ExternalLink className="w-3.5 h-3.5 shrink-0 text-slate-400" />
+          <ExternalLink className="w-3.5 h-3.5 shrink-0 text-slate-600" />
         </a>
         {blogSearchUrl && (
           <a
@@ -61,7 +61,7 @@ export default function CarNaverSearchLinks({
               </span>
               <span className="truncate">네이버 블로그에서 {displayName} 시승기·후기 찾기</span>
             </span>
-            <ExternalLink className="w-3.5 h-3.5 shrink-0 text-slate-400" />
+            <ExternalLink className="w-3.5 h-3.5 shrink-0 text-slate-600" />
           </a>
         )}
         {cafeSearchUrl && (
@@ -77,7 +77,7 @@ export default function CarNaverSearchLinks({
               </span>
               <span className="truncate">네이버 카페에서 {displayName} 오너 후기 찾기</span>
             </span>
-            <ExternalLink className="w-3.5 h-3.5 shrink-0 text-slate-400" />
+            <ExternalLink className="w-3.5 h-3.5 shrink-0 text-slate-600" />
           </a>
         )}
       </div>

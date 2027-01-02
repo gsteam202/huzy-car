@@ -302,7 +302,7 @@ export default async function BrandNewCarsPage({ params, searchParams }: Props) 
                         <h2 className="font-extrabold text-lg text-slate-900 group-hover:text-blue-600 transition-colors">
                           {m.nameKo}
                         </h2>
-                        <p className="text-xs text-slate-400">{m.nameEn}</p>
+                        <p className="text-xs text-slate-600">{m.nameEn}</p>
                       </div>
                       <div className="flex flex-wrap gap-1.5 pt-1">
                         {trims.map((t) => (
@@ -318,7 +318,7 @@ export default async function BrandNewCarsPage({ params, searchParams }: Props) 
                   </div>
                   <div className="p-5 pt-0 border-t border-slate-100 mt-4 flex items-center justify-between">
                     <div>
-                      <span className="text-[11px] text-slate-400">판매 가격</span>
+                      <span className="text-[11px] text-slate-600">판매 가격</span>
                       <div className="text-base font-extrabold text-slate-900">
                         {formatKoreanMoney(m.minPrice)} ~ {formatKoreanMoney(m.maxPrice)}
                       </div>

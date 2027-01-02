@@ -23,7 +23,7 @@ export default async function AdminCarsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-200 pb-6 gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs font-bold text-amber-600 uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-xs font-bold text-amber-700 uppercase tracking-wider">
             <ShieldCheck className="w-4 h-4" />
             <span>CAR HUZY ADMIN CONTROL PLANE</span>
           </div>

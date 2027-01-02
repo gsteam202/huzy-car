@@ -195,7 +195,7 @@ function AdBlockProbe({ pathname, onDismiss }: { pathname: string; onDismiss: ()
         <button
           type="button"
           onClick={handleDismissSession}
-          className="absolute top-5 right-5 p-1.5 text-slate-400 hover:text-slate-700 rounded-xl hover:bg-slate-100 transition"
+          className="absolute top-5 right-5 p-1.5 text-slate-600 hover:text-slate-700 rounded-xl hover:bg-slate-100 transition"
           aria-label="닫기"
         >
           <X className="h-5 w-5" />
@@ -203,7 +203,7 @@ function AdBlockProbe({ pathname, onDismiss }: { pathname: string; onDismiss: ()
 
         {/* Header */}
         <div className="flex items-start gap-4 mb-5">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-50 text-amber-600 border border-amber-200 shadow-sm">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-50 text-amber-700 border border-amber-200 shadow-sm">
             <ShieldAlert className="h-6 w-6" />
           </div>
           <div>

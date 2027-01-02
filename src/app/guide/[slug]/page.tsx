@@ -312,7 +312,7 @@ export default async function CarGuideDetailPage({ params }: Props) {
               <h3 className="text-sm font-bold text-slate-900 group-hover:text-blue-600 line-clamp-2">
                 {item.shortTitle}
               </h3>
-              <span className="text-xs text-slate-400 group-hover:text-blue-600 font-semibold">
+              <span className="text-xs text-slate-600 group-hover:text-blue-600 font-semibold">
                 자세히 보기 →
               </span>
             </Link>

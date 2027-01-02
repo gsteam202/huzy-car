@@ -107,7 +107,7 @@ export function Footer() {
               <p>
                 본 사이트에서 제공하는 신차 가격, 옵션 가격 및 중고차 시세는 제조사 공식 자료 및 등록 매물 호가를 기반으로 산출된 추정치입니다.
               </p>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[11px] text-slate-400">
                 실제 차량 구입 시점의 제조사 프로모션, 딜러 할인, 지자체 보조금 잔여 현황 및 금융사 승인 금리에 따라 최종 결제 금액은 상이할 수 있습니다.
               </p>
               <p className="pt-2 text-xs text-slate-300">
@@ -137,7 +137,7 @@ export function Footer() {
           <a href="https://adm.huzy.net" target="_blank" rel="noopener noreferrer" className="hover:text-white">HUZY AD</a>
           <a href="https://chat.huzy.net" target="_blank" rel="noopener noreferrer" className="hover:text-white">Huzy Chat</a>
         </nav>
-        <div className="pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <div className="pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
           <p>© {currentYear} CAR HUZY (car.huzy.net). All rights reserved.</p>
           <div className="flex items-center gap-6">
             <span className="flex items-center gap-1.5">

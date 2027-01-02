@@ -139,7 +139,7 @@ export default function InstallmentCalculatorPage() {
               onChange={(e) => setVehiclePrice(Number(e.target.value))}
               className="w-full accent-blue-600"
             />
-            <div className="flex justify-between text-[11px] text-slate-400">
+            <div className="flex justify-between text-[11px] text-slate-600">
               <span>1,000만원</span>
               <span>8,000만원</span>
               <span>1억 5,000만원</span>
@@ -240,7 +240,7 @@ export default function InstallmentCalculatorPage() {
                 onChange={(e) => setAnnualRatePct(Number(e.target.value))}
                 className="w-full accent-blue-600"
               />
-              <div className="flex justify-between text-[11px] text-slate-400">
+              <div className="flex justify-between text-[11px] text-slate-600">
                 <span>2.0%</span>
                 <span>7.0%</span>
                 <span>12.0%</span>
@@ -358,7 +358,7 @@ export default function InstallmentCalculatorPage() {
           {/* Early Repayment Simulator */}
           <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
             <h3 className="font-extrabold text-base text-slate-900 flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-emerald-600" />
+              <TrendingUp className="w-4 h-4 text-emerald-700" />
               <span>중도 조기 상환 이자 절감 시뮬레이션</span>
             </h3>
 
@@ -429,7 +429,7 @@ export default function InstallmentCalculatorPage() {
                         <td className="py-2 px-3 text-amber-700">
                           {s.interest.toLocaleString()}원
                         </td>
-                        <td className="py-2 px-3 text-slate-400">
+                        <td className="py-2 px-3 text-slate-600">
                           {s.remainingPrincipal.toLocaleString()}원
                         </td>
                       </tr>
