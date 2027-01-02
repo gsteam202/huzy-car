@@ -66,6 +66,11 @@ export function Footer() {
             </h4>
             <ul className="space-y-2 text-xs">
               <li>
+                <Link href="/calculator" className="hover:text-white transition-colors">
+                  자동차 통합 금융 계산기
+                </Link>
+              </li>
+              <li>
                 <Link href="/calculator/budget" className="hover:text-white transition-colors font-medium text-blue-400">
                   내 예산으로 살 수 있는 차 찾기
                 </Link>

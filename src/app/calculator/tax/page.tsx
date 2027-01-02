@@ -25,6 +25,7 @@ import {
   Car,
 } from "lucide-react";
 import Link from "next/link";
+import { CalculatorModelLinks } from "@/components/calculator/calculator-model-links";
 import { ContextualCrossLinks } from "@/components/common/contextual-cross-links";
 
 export default function CarTaxCalculatorPage() {
@@ -480,6 +481,8 @@ export default function CarTaxCalculatorPage() {
               <div className="text-[11px] text-slate-500 mt-0.5">내 월 소득과 예산으로 구매 가능한 최적 차종</div>
             </Link>
           </div>
+          <CalculatorModelLinks pageKey="tax" />
+
           <ContextualCrossLinks currentPath="/calculator/tax" />
 
       <AdBanner slot="content-bottom-slot" />

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import AdBanner from "@/components/ads/ad-banner";
+import { CalculatorModelLinks } from "@/components/calculator/calculator-model-links";
 import { IntegratedCarCalculator } from "@/components/calculator/integrated-car-calculator";
 import { DEFAULT_OG_IMAGE } from "@/lib/metadata";
 import { buildCalculatorJsonLd } from "@/lib/seo-jsonld";
@@ -84,7 +85,11 @@ export default function CalculatorHubPage() {
             <h2 className="text-base sm:text-lg font-extrabold text-slate-900">
               세부 계산기 · 자동차 구매 핵심 가이드
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+              <Link href="/calculator/budget" className="rounded-2xl border border-slate-200 p-4 hover:border-blue-400 transition-colors">
+                <div className="font-bold text-slate-900">예산 맞춤 차량 추천</div>
+                <p className="text-slate-500 mt-1">보유 현금·월 납입 한도별 구매 가능 차종</p>
+              </Link>
               <Link href="/calculator/tax" className="rounded-2xl border border-slate-200 p-4 hover:border-blue-400 transition-colors">
                 <div className="font-bold text-slate-900">2027 자동차세·취등록세</div>
                 <p className="text-slate-500 mt-1">연납 할인·다자녀·경차·전기차 감면</p>
@@ -103,6 +108,7 @@ export default function CalculatorHubPage() {
               </Link>
             </div>
           </section>
+          <CalculatorModelLinks pageKey="hub" />
           <AdBanner slot="content-bottom-slot" />
         </div>
       </div>

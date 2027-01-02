@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { CalculatorModelLinks } from "@/components/calculator/calculator-model-links";
 import { ContextualCrossLinks } from "@/components/common/contextual-cross-links";
 import { useEffect, useState, useMemo } from "react";
 import { calculateInstallment, formatKoreanMoney } from "@/lib/finance";
@@ -465,6 +466,8 @@ export default function InstallmentCalculatorPage() {
           <div className="text-xs text-slate-500 mt-0.5">월 납입 가능 금액으로 살 수 있는 차종 찾기</div>
         </Link>
       </section>
+
+      <CalculatorModelLinks pageKey="installment" />
 
       <ContextualCrossLinks currentPath="/calculator/installment" />
 
