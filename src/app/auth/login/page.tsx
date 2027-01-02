@@ -68,7 +68,7 @@ function LoginForm() {
           <h1 className="text-2xl font-black text-slate-900 tracking-tight">
             CAR HUZY 로그인
           </h1>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-slate-600">
             내 예산 맞춤 추천 및 저장된 견적서를 확인하세요.
           </p>
         </div>
@@ -108,7 +108,7 @@ function LoginForm() {
 
         <div className="relative flex items-center justify-center">
           <div className="border-t border-slate-200 w-full" />
-          <span className="bg-white px-3 text-[11px] text-slate-400 uppercase font-semibold absolute">
+          <span className="bg-white px-3 text-[11px] text-slate-600 uppercase font-semibold absolute">
             또는 이메일 로그인
           </span>
         </div>
@@ -126,7 +126,7 @@ function LoginForm() {
                 required
                 className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-blue-500"
               />
-              <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+              <Mail className="w-4 h-4 text-slate-600 absolute left-3.5 top-3" />
             </div>
           </div>
 
@@ -141,7 +141,7 @@ function LoginForm() {
                 required
                 className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-blue-500"
               />
-              <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+              <Lock className="w-4 h-4 text-slate-600 absolute left-3.5 top-3" />
             </div>
           </div>
 

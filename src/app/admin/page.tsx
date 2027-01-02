@@ -34,7 +34,7 @@ export default async function AdminPage() {
       {/* Header */}
       <div className="flex items-center justify-between border-b border-slate-200 pb-6">
         <div>
-          <div className="flex items-center gap-2 text-xs font-bold text-amber-600 uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-xs font-bold text-amber-700 uppercase tracking-wider">
             <ShieldCheck className="w-4 h-4" />
             <span>CAR HUZY ADMIN CONTROL PLANE</span>
           </div>
@@ -50,23 +50,23 @@ export default async function AdminPage() {
       {/* Metrics Grid */}
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-4">
         <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-1">
-          <span className="text-xs text-slate-400 font-semibold">등록 모델</span>
+          <span className="text-xs text-slate-600 font-semibold">등록 모델</span>
           <div className="text-2xl font-black text-slate-900">{modelCount}개</div>
         </div>
         <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-1">
-          <span className="text-xs text-slate-400 font-semibold">신차 트림</span>
+          <span className="text-xs text-slate-600 font-semibold">신차 트림</span>
           <div className="text-2xl font-black text-blue-600">{trimCount}개</div>
         </div>
         <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-1">
-          <span className="text-xs text-slate-400 font-semibold">중고차 매물</span>
-          <div className="text-2xl font-black text-amber-600">{usedCount}건</div>
+          <span className="text-xs text-slate-600 font-semibold">중고차 매물</span>
+          <div className="text-2xl font-black text-amber-700">{usedCount}건</div>
         </div>
         <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-1">
-          <span className="text-xs text-slate-400 font-semibold">가입 회원</span>
-          <div className="text-2xl font-black text-emerald-600">{userCount}명</div>
+          <span className="text-xs text-slate-600 font-semibold">가입 회원</span>
+          <div className="text-2xl font-black text-emerald-700">{userCount}명</div>
         </div>
         <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-1">
-          <span className="text-xs text-slate-400 font-semibold">커뮤니티 글</span>
+          <span className="text-xs text-slate-600 font-semibold">커뮤니티 글</span>
           <div className="text-2xl font-black text-slate-900 tabular-nums">{postCount}건</div>
         </div>
       </div>

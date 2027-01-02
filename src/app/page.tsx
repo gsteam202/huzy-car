@@ -207,12 +207,12 @@ export default async function HomePage() {
                       <h3 className="font-bold text-lg text-slate-900 group-hover:text-blue-600 transition-colors">
                         {m.nameKo}
                       </h3>
-                      <p className="text-xs text-slate-400 mt-0.5">{m.nameEn}</p>
+                      <p className="text-xs text-slate-600 mt-0.5">{m.nameEn}</p>
                     </div>
 
                     <div className="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between">
                       <div>
-                        <div className="text-[11px] text-slate-400 font-medium">판매 가격</div>
+                        <div className="text-[11px] text-slate-600 font-medium">판매 가격</div>
                         <div className="text-base font-extrabold text-slate-900">
                           {price !== null ? `${formatKoreanMoney(price)}부터` : "가격 확인 중"}
                         </div>
@@ -240,7 +240,7 @@ export default async function HomePage() {
         <section className="space-y-6">
           <div className="flex flex-wrap items-end justify-between gap-x-3 gap-y-1">
             <div className="min-w-0">
-              <div className="text-xs font-bold text-amber-600 uppercase tracking-wider">
+              <div className="text-xs font-bold text-amber-700 uppercase tracking-wider">
                 USED CAR MARKET
               </div>
               <h2 className="break-keep text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
@@ -270,7 +270,7 @@ export default async function HomePage() {
                     alt={u.title}
                     modelSlug={u.model.slug}
                   />
-                  <span className="absolute top-2.5 left-2.5 px-2 py-0.5 text-xs font-bold rounded-md bg-amber-500 text-white shadow-sm z-10">
+                  <span className="absolute top-2.5 left-2.5 px-2 py-0.5 text-xs font-bold rounded-md bg-amber-700 text-white shadow-sm z-10">
                     {u.isCertified ? "인증중고" : "등록 매물"}
                   </span>
                   <span className="absolute bottom-2.5 right-2.5 px-2 py-0.5 text-[11px] font-medium rounded bg-black/60 text-white z-10">
@@ -280,7 +280,7 @@ export default async function HomePage() {
 
                 <div className="p-4 flex-1 flex flex-col justify-between">
                   <div>
-                    <h3 className="font-bold text-sm text-slate-900 group-hover:text-amber-600 transition-colors line-clamp-2">
+                    <h3 className="font-bold text-sm text-slate-900 group-hover:text-amber-700 transition-colors line-clamp-2">
                       {u.title}
                     </h3>
                     <div className="flex items-center gap-2 text-xs text-slate-500 mt-2">
@@ -291,7 +291,7 @@ export default async function HomePage() {
                   </div>
 
                   <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
-                    <span className="text-xs text-slate-400">판매가</span>
+                    <span className="text-xs text-slate-600">판매가</span>
                     <span className="text-base font-extrabold text-slate-900">
                       {u.price > 0 ? formatKoreanMoney(u.price) : "가격 확인 중"}
                     </span>
@@ -327,7 +327,7 @@ export default async function HomePage() {
                   <h3 className="font-extrabold text-base text-slate-900 group-hover:text-blue-600">
                     {cat.name}
                   </h3>
-                  <p className="text-xs text-slate-400 mt-1">{cat.desc}</p>
+                  <p className="text-xs text-slate-600 mt-1">{cat.desc}</p>
                 </div>
               </Link>
             ))}
@@ -453,7 +453,7 @@ export default async function HomePage() {
                     <span className="px-2 py-0.5 text-[11px] font-bold rounded bg-slate-100 text-slate-600">
                       {p.board.name}
                     </span>
-                    <span className="text-xs text-slate-400">
+                    <span className="text-xs text-slate-600">
                       {p.author.nickname}
                     </span>
                   </div>
@@ -465,7 +465,7 @@ export default async function HomePage() {
                   </p>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
                   <span>조회 {p.viewCount} • 좋아요 {p.likeCount}</span>
                   <span>댓글 {p.commentCount}</span>
                 </div>

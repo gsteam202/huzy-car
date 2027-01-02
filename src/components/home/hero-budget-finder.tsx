@@ -83,7 +83,7 @@ export function HeroBudgetFinder() {
                     onChange={(e) => setCashManwon(Number(e.target.value))}
                     className="w-full min-h-[28px] accent-blue-600 cursor-pointer rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
                   />
-                  <div className="flex justify-between text-[11px] text-slate-400 font-medium mt-1 tabular-nums">
+                  <div className="flex justify-between text-[11px] text-slate-600 font-medium mt-1 tabular-nums">
                     <span>0원</span>
                     <span>2,500만원</span>
                     <span>5,000만원+</span>
@@ -112,7 +112,7 @@ export function HeroBudgetFinder() {
                     onChange={(e) => setMonthlyManwon(Number(e.target.value))}
                     className="w-full min-h-[28px] accent-blue-600 cursor-pointer rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
                   />
-                  <div className="flex justify-between text-[11px] text-slate-400 font-medium mt-1 tabular-nums">
+                  <div className="flex justify-between text-[11px] text-slate-600 font-medium mt-1 tabular-nums">
                     <span>월 10만</span>
                     <span>월 100만</span>
                     <span>월 200만원</span>
@@ -196,7 +196,7 @@ export function HeroBudgetFinder() {
           {/* Value Badges */}
           <div className="mt-6 pt-4 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-2 text-center text-xs text-slate-500 font-medium">
             <div className="flex items-center justify-center gap-1">
-              <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" aria-hidden="true" />
+              <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0" aria-hidden="true" />
               <span>취등록세 7% 자동 차감</span>
             </div>
             <div className="flex items-center justify-center gap-1">

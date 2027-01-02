@@ -126,7 +126,7 @@ export default async function PostDetailPage({ params }: Props) {
             {post.title}
           </h1>
 
-          <div className="flex flex-wrap items-center justify-between text-xs text-slate-400 gap-2 pt-2">
+          <div className="flex flex-wrap items-center justify-between text-xs text-slate-600 gap-2 pt-2">
             <div className="flex items-center gap-3">
               <span className="font-bold text-slate-700">{post.author.nickname}</span>
               <span>•</span>

@@ -390,7 +390,7 @@ export default function CarTaxCalculatorPage() {
             <div className="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2">
               <div className="min-w-0 space-y-0.5">
                 <div className="text-xs font-bold text-amber-900 flex items-center gap-1.5">
-                  <TrendingDown className="w-4 h-4 text-amber-600" />
+                  <TrendingDown className="w-4 h-4 text-amber-700" />
                   1월 연세액 일시납부 (연납 할인) 시
                 </div>
                 <div className="text-[11px] text-amber-700">
@@ -435,14 +435,14 @@ export default function CarTaxCalculatorPage() {
                 <div className="text-xl font-black text-indigo-700 mt-1">
                   {formatKoreanMoney(result.threeYearTotalCost)}
                 </div>
-                <div className="break-keep text-[10px] text-slate-500 mt-0.5">취등록비용 + 3개년 자동차세</div>
+                <div className="break-keep text-[10px] text-slate-600 mt-0.5">취등록비용 + 3개년 자동차세</div>
               </div>
               <div className="p-4 rounded-2xl bg-indigo-50/50 border border-indigo-100">
                 <div className="text-xs font-bold text-slate-600">5년 보유 시 세금 총합</div>
                 <div className="text-xl font-black text-indigo-700 mt-1">
                   {formatKoreanMoney(result.fiveYearTotalCost)}
                 </div>
-                <div className="break-keep text-[10px] text-slate-500 mt-0.5">취등록비용 + 5개년 자동차세 (연식할인 반영)</div>
+                <div className="break-keep text-[10px] text-slate-600 mt-0.5">취등록비용 + 5개년 자동차세 (연식할인 반영)</div>
               </div>
             </div>
           </div>

@@ -136,7 +136,7 @@ export function UserManager() {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
         <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between">
           <div>
-            <span className="text-[11px] font-semibold text-slate-400">전체 회원</span>
+            <span className="text-[11px] font-semibold text-slate-600">전체 회원</span>
             <div className="text-xl font-black text-slate-900 mt-0.5">{stats.total}명</div>
           </div>
           <div className="w-9 h-9 rounded-xl bg-slate-100 flex items-center justify-center text-slate-600">
@@ -146,7 +146,7 @@ export function UserManager() {
 
         <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between">
           <div>
-            <span className="text-[11px] font-semibold text-slate-400">일반 회원</span>
+            <span className="text-[11px] font-semibold text-slate-600">일반 회원</span>
             <div className="text-xl font-black text-blue-600 mt-0.5">{stats.user}명</div>
           </div>
           <div className="w-9 h-9 rounded-xl bg-blue-50 flex items-center justify-center text-blue-600">
@@ -156,20 +156,20 @@ export function UserManager() {
 
         <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between">
           <div>
-            <span className="text-[11px] font-semibold text-slate-400">운영진 (MODERATOR)</span>
-            <div className="text-xl font-black text-emerald-600 mt-0.5">{stats.moderator}명</div>
+            <span className="text-[11px] font-semibold text-slate-600">운영진 (MODERATOR)</span>
+            <div className="text-xl font-black text-emerald-700 mt-0.5">{stats.moderator}명</div>
           </div>
-          <div className="w-9 h-9 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600">
+          <div className="w-9 h-9 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-700">
             <Shield className="w-5 h-5" />
           </div>
         </div>
 
         <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between">
           <div>
-            <span className="text-[11px] font-semibold text-slate-400">최고 관리자 (ADMIN)</span>
-            <div className="text-xl font-black text-amber-600 mt-0.5">{stats.admin}명</div>
+            <span className="text-[11px] font-semibold text-slate-600">최고 관리자 (ADMIN)</span>
+            <div className="text-xl font-black text-amber-700 mt-0.5">{stats.admin}명</div>
           </div>
-          <div className="w-9 h-9 rounded-xl bg-amber-50 flex items-center justify-center text-amber-600">
+          <div className="w-9 h-9 rounded-xl bg-amber-50 flex items-center justify-center text-amber-700">
             <ShieldAlert className="w-5 h-5" />
           </div>
         </div>
@@ -209,9 +209,9 @@ export function UserManager() {
             placeholder="이메일 또는 닉네임 검색"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full sm:w-64 pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:bg-white focus:outline-none focus:border-blue-500 transition-all placeholder:text-slate-400"
+            className="w-full sm:w-64 pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:bg-white focus:outline-none focus:border-blue-500 transition-all placeholder:text-slate-600"
           />
-          <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 pointer-events-none" />
+          <Search className="w-3.5 h-3.5 text-slate-600 absolute left-3 pointer-events-none" />
         </form>
       </div>
 
@@ -245,14 +245,14 @@ export function UserManager() {
             <tbody className="divide-y divide-slate-100">
               {loading ? (
                 <tr>
-                  <td colSpan={6} className="py-12 text-center text-slate-400">
+                  <td colSpan={6} className="py-12 text-center text-slate-600">
                     <RefreshCw className="w-5 h-5 animate-spin mx-auto mb-2 text-slate-300" />
                     회원 목록을 불러오는 중입니다...
                   </td>
                 </tr>
               ) : users.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="py-12 text-center text-slate-400 font-medium">
+                  <td colSpan={6} className="py-12 text-center text-slate-600 font-medium">
                     조회된 회원이 없습니다.
                   </td>
                 </tr>
@@ -282,7 +282,7 @@ export function UserManager() {
                               </span>
                             )}
                           </div>
-                          <span className="text-[11px] text-slate-400 font-mono block mt-0.5">
+                          <span className="text-[11px] text-slate-600 font-mono block mt-0.5">
                             {user.email}
                           </span>
                         </div>
@@ -324,7 +324,7 @@ export function UserManager() {
                     </td>
 
                     {/* Created Date */}
-                    <td className="py-3.5 px-4 text-slate-400 text-[11px]">
+                    <td className="py-3.5 px-4 text-slate-600 text-[11px]">
                       {new Date(user.createdAt).toLocaleDateString("ko-KR", {
                         year: "numeric",
                         month: "2-digit",
@@ -364,7 +364,7 @@ export function UserManager() {
                         <button
                           onClick={() => handleDeleteUser(user)}
                           disabled={updatingId === user.id}
-                          className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                          className="p-1.5 text-slate-600 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
                           title="회원 강제 탈퇴"
                         >
                           <Trash2 className="w-4 h-4" />

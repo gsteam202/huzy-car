@@ -120,7 +120,7 @@ export default function CarGuideIndexPage() {
                 <span className="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 font-bold border border-blue-100">
                   {guide.category}
                 </span>
-                <span className="inline-flex items-center gap-1 text-slate-400 font-medium">
+                <span className="inline-flex items-center gap-1 text-slate-600 font-medium">
                   <Clock className="w-3.5 h-3.5" />
                   약 {guide.readMinutes}분 읽기
                 </span>

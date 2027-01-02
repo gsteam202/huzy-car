@@ -129,7 +129,7 @@ export function IntegratedCarCalculator() {
 
       {/* Calculator Mode Switcher Pills */}
       <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
-        <span className="text-xs font-bold text-slate-400 shrink-0">전문 계산기:</span>
+        <span className="text-xs font-bold text-slate-600 shrink-0">전문 계산기:</span>
         <Link
           href="/calculator"
           className="px-3.5 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-bold shadow-xs whitespace-nowrap"
@@ -205,7 +205,7 @@ export function IntegratedCarCalculator() {
                 onChange={(e) => setVehiclePrice(Number(e.target.value))}
                 className="w-full accent-blue-600 h-2 bg-slate-100 rounded-lg cursor-pointer"
               />
-              <div className="flex justify-between text-[11px] text-slate-400 mt-1">
+              <div className="flex justify-between text-[11px] text-slate-600 mt-1">
                 <span>500만원</span>
                 <span>5,000만원</span>
                 <span>1억원</span>
@@ -270,14 +270,14 @@ export function IntegratedCarCalculator() {
           {/* Financing / Installment Settings */}
           <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-5">
             <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-              <CreditCard className="w-4 h-4 text-emerald-600" /> 2. 할부 및 금융 조건
+              <CreditCard className="w-4 h-4 text-emerald-700" /> 2. 할부 및 금융 조건
             </h2>
 
             {/* Down Payment Ratio */}
             <div>
               <div className="flex justify-between items-center mb-1.5">
                 <label className="text-xs font-semibold text-slate-600">선수금 비율</label>
-                <span className="text-xs font-bold text-emerald-600">
+                <span className="text-xs font-bold text-emerald-700">
                   {downPaymentRatio}% ({formatKoreanMoney(downPayment)})
                 </span>
               </div>
@@ -289,7 +289,7 @@ export function IntegratedCarCalculator() {
                     onClick={() => setDownPaymentRatio(pct)}
                     className={`py-1.5 rounded-lg text-xs font-bold border transition-colors ${
                       downPaymentRatio === pct
-                        ? "bg-emerald-600 text-white border-emerald-600"
+                        ? "bg-emerald-700 text-white border-emerald-700"
                         : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
                     }`}
                   >
@@ -335,7 +335,7 @@ export function IntegratedCarCalculator() {
                 onChange={(e) => setAnnualRatePct(Number(e.target.value))}
                 className="w-full accent-blue-600 h-2 bg-slate-100 rounded-lg cursor-pointer"
               />
-              <div className="flex justify-between text-[11px] text-slate-400 mt-1">
+              <div className="flex justify-between text-[11px] text-slate-600 mt-1">
                 <span>2.0% (무이자/특판)</span>
                 <span>5.5% (신차 평균)</span>
                 <span>12.0% (중고차/캐피탈)</span>
@@ -385,7 +385,7 @@ export function IntegratedCarCalculator() {
                 <span className="text-lg font-black text-slate-900">
                   {formatKoreanMoney(taxResult.annualTax.totalAnnualTax)}
                 </span>
-                <span className="text-[10px] text-emerald-600 font-bold block mt-1">
+                <span className="text-[10px] text-emerald-700 font-bold block mt-1">
                   1월 연납 시 {formatKoreanMoney(taxResult.annualTax.prepaymentSavings)} 절약
                 </span>
               </div>
@@ -417,13 +417,13 @@ export function IntegratedCarCalculator() {
                 <span>{formatKoreanMoney(taxResult.acquisition.rawTaxAmount)}</span>
               </div>
               {taxResult.acquisition.compactRelief > 0 && (
-                <div className="flex justify-between text-emerald-600 font-semibold">
+                <div className="flex justify-between text-emerald-700 font-semibold">
                   <span>경차 취득세 감면</span>
                   <span>-{formatKoreanMoney(taxResult.acquisition.compactRelief)}</span>
                 </div>
               )}
               {taxResult.acquisition.ecoRelief > 0 && (
-                <div className="flex justify-between text-emerald-600 font-semibold">
+                <div className="flex justify-between text-emerald-700 font-semibold">
                   <span>친환경차(HEV/EV) 감면</span>
                   <span>-{formatKoreanMoney(taxResult.acquisition.ecoRelief)}</span>
                 </div>
@@ -443,7 +443,7 @@ export function IntegratedCarCalculator() {
           <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3">
             <h3 className="text-sm font-bold text-slate-900 flex items-center justify-between">
               <span className="flex items-center gap-1.5">
-                <Calendar className="w-4 h-4 text-emerald-600" /> 자동차세 납부 일정 & 연납 혜택
+                <Calendar className="w-4 h-4 text-emerald-700" /> 자동차세 납부 일정 & 연납 혜택
               </span>
               <span className="text-emerald-700 font-black">
                 연 {formatKoreanMoney(taxResult.annualTax.totalAnnualTax)}

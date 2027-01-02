@@ -112,7 +112,7 @@ export default function CarLookupPage() {
               {/* Realistic Korean Car Plate Input Styling */}
               <div className="relative flex items-center justify-center p-3 bg-gradient-to-b from-slate-100 to-slate-200 rounded-2xl border-2 border-slate-300 shadow-inner">
                 <div className="w-full flex flex-wrap sm:flex-nowrap items-center bg-white border-2 border-slate-800 rounded-xl px-4 py-3 shadow-md focus-within:ring-4 focus-within:ring-blue-500/20 focus-within:border-blue-600 transition-all">
-                  <div className="flex items-center gap-1.5 pr-3 border-r border-slate-200 text-slate-400">
+                  <div className="flex items-center gap-1.5 pr-3 border-r border-slate-200 text-slate-600">
                     <Car className="w-5 h-5 text-blue-600" />
                     <span className="text-[10px] font-extrabold tracking-widest text-slate-600">KOR</span>
                   </div>
@@ -163,7 +163,7 @@ export default function CarLookupPage() {
 
               {/* Sample Plates for Instant Test */}
               <div className="pt-3 border-t border-slate-100 flex items-center justify-center gap-2 flex-wrap text-xs">
-                <span className="text-slate-400 font-medium">테스트 예시:</span>
+                <span className="text-slate-600 font-medium">테스트 예시:</span>
                 <button
                   type="button"
                   onClick={() => handleSampleClick("12가 3456", false)}
@@ -214,7 +214,7 @@ export default function CarLookupPage() {
                 <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
                   {result.basicInfo.modelName}
                 </h2>
-                <p className="text-xs text-slate-300">
+                <p className="text-xs text-slate-500">
                   차량번호 <strong className="text-yellow-400 font-mono text-sm">{result.vhrNo}</strong> (차대번호: {result.basicInfo.vinMasked})
                 </p>
               </div>
@@ -254,7 +254,7 @@ export default function CarLookupPage() {
                   </div>
                   <div>
                     <h3 className="font-bold text-slate-900 text-sm">1. 자동차 기본정보</h3>
-                    <p className="text-[11px] text-slate-400">등록 및 차량 분류</p>
+                    <p className="text-[11px] text-slate-600">등록 및 차량 분류</p>
                   </div>
                 </div>
 
@@ -285,7 +285,7 @@ export default function CarLookupPage() {
                   </div>
                   <div className="flex justify-between py-1">
                     <dt className="text-slate-500">등록 상태</dt>
-                    <dd className="font-bold text-emerald-600 flex items-center gap-1">
+                    <dd className="font-bold text-emerald-700 flex items-center gap-1">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       <span>{result.basicInfo.registrationStatus}</span>
                     </dd>
@@ -301,7 +301,7 @@ export default function CarLookupPage() {
                   </div>
                   <div>
                     <h3 className="font-bold text-slate-900 text-sm">2. 제원정보 1 (동력·성능)</h3>
-                    <p className="text-[11px] text-slate-400">엔진, 배기량, 연료, 정원</p>
+                    <p className="text-[11px] text-slate-600">엔진, 배기량, 연료, 정원</p>
                   </div>
                 </div>
 
@@ -342,12 +342,12 @@ export default function CarLookupPage() {
               {/* Card 3: 제원정보2 (차체 규격 & 연비) */}
               <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
                 <div className="flex items-center gap-2 pb-3 border-b border-slate-100">
-                  <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center">
                     <Ruler className="w-4 h-4" />
                   </div>
                   <div>
                     <h3 className="font-bold text-slate-900 text-sm">3. 제원정보 2 (규격·연비)</h3>
-                    <p className="text-[11px] text-slate-400">전장, 전폭, 축거, 중량, 연비</p>
+                    <p className="text-[11px] text-slate-600">전장, 전폭, 축거, 중량, 연비</p>
                   </div>
                 </div>
 
@@ -378,7 +378,7 @@ export default function CarLookupPage() {
                   </div>
                   <div className="flex justify-between py-1">
                     <dt className="text-slate-500">공식 복합연비</dt>
-                    <dd className="font-bold text-emerald-600">
+                    <dd className="font-bold text-emerald-700">
                       {result.spec2.fuelEfficiencyKmPerL
                         ? `${result.spec2.fuelEfficiencyKmPerL} ${result.spec1.fuelTypeKo === "전기" ? "km/kWh" : "km/L"}`
                         : "-"}
@@ -403,7 +403,7 @@ export default function CarLookupPage() {
                     <span className="font-bold text-slate-800 text-sm group-hover:text-blue-600 transition-colors">
                       할부금 및 월 납입금 계산
                     </span>
-                    <Calculator className="w-4 h-4 text-slate-400 group-hover:text-blue-600 transition-colors" />
+                    <Calculator className="w-4 h-4 text-slate-600 group-hover:text-blue-600 transition-colors" />
                   </div>
                   <p className="text-xs text-slate-500">
                     금리 3.5%~8.5%, 12~72개월별 원리금균등상환 스케줄표 시뮬레이션
@@ -418,7 +418,7 @@ export default function CarLookupPage() {
                     <span className="font-bold text-slate-800 text-sm group-hover:text-blue-600 transition-colors">
                       내 예산 맞춤 차량 비교
                     </span>
-                    <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-blue-600 transition-colors" />
+                    <ArrowRight className="w-4 h-4 text-slate-600 group-hover:text-blue-600 transition-colors" />
                   </div>
                   <p className="text-xs text-slate-500">
                     현재 보유 자금과 월 납입 여력으로 살 수 있는 동급 최고의 대안 차량 찾기
@@ -433,7 +433,7 @@ export default function CarLookupPage() {
                     <span className="font-bold text-slate-800 text-sm group-hover:text-blue-600 transition-colors">
                       연식별 중고차 시세 & 감가율
                     </span>
-                    <TrendingDown className="w-4 h-4 text-slate-400 group-hover:text-blue-600 transition-colors" />
+                    <TrendingDown className="w-4 h-4 text-slate-600 group-hover:text-blue-600 transition-colors" />
                   </div>
                   <p className="text-xs text-slate-500">
                     출고 후 1~10년차 감가 추이 및 실매물 적정 시세 그래프 확인
@@ -459,7 +459,7 @@ export default function CarLookupPage() {
         </section>
 
         {/* Legal & Compliance Notice */}
-        <div className="p-4 rounded-xl bg-slate-100 border border-slate-200 text-[11px] text-slate-500 space-y-1.5">
+        <div className="p-4 rounded-xl bg-slate-100 border border-slate-200 text-[11px] text-slate-600 space-y-1.5">
           <div className="flex items-center gap-1.5 font-bold text-slate-700">
             <Info className="w-3.5 h-3.5 text-blue-600 shrink-0" />
             <span>한국교통안전공단(TS) 자동차종합정보개방 서비스 운영 정책 안내</span>

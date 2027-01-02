@@ -186,7 +186,7 @@ export default async function CarComparePage({ searchParams }: Props) {
                         </div>
                         <div>
                           <h3 className="font-black text-sm sm:text-base text-slate-900">{car.nameKo}</h3>
-                          <p className="text-[11px] text-slate-400">{car.vehicleType}</p>
+                          <p className="text-[11px] text-slate-600">{car.vehicleType}</p>
                         </div>
                       </div>
                     </th>
@@ -210,7 +210,7 @@ export default async function CarComparePage({ searchParams }: Props) {
               <tr>
                 <th scope="row" className="sticky left-0 z-10 bg-white py-4 px-3 sm:px-6 font-bold text-slate-900 border-r border-slate-200/60">
                   예상 월 납입금 (48개월)
-                  <span className="block text-[10px] font-normal text-slate-400">
+                  <span className="block text-[10px] font-normal text-slate-600">
                     선납금 20%, 연 5.5% 기준
                   </span>
                 </th>
@@ -265,7 +265,7 @@ export default async function CarComparePage({ searchParams }: Props) {
               <tr>
                 <th scope="row" className="sticky left-0 z-10 bg-white py-4 px-3 sm:px-6 font-bold text-slate-900 border-r border-slate-200/60">
                   전장 × 전폭 × 전고
-                  <span className="block text-[10px] font-normal text-slate-400">mm 단위</span>
+                  <span className="block text-[10px] font-normal text-slate-600">mm 단위</span>
                 </th>
                 {selectedCars.map((car) => {
                   const spec = car.generations[0]?.modelYears[0]?.trims[0]?.specs;
@@ -296,7 +296,7 @@ export default async function CarComparePage({ searchParams }: Props) {
               <tr>
                 <th scope="row" className="sticky left-0 z-10 bg-white py-4 px-3 sm:px-6 font-bold text-slate-900 border-r border-slate-200/60">
                   월 예상 유지비
-                  <span className="block text-[10px] font-normal text-slate-400">
+                  <span className="block text-[10px] font-normal text-slate-600">
                     유류비 + 자동차세 + 보험료
                   </span>
                 </th>
@@ -319,14 +319,14 @@ export default async function CarComparePage({ searchParams }: Props) {
               <tr>
                 <th scope="row" className="sticky left-0 z-10 bg-white py-4 px-3 sm:px-6 font-bold text-slate-900 border-r border-slate-200/60">
                   중고차 평균 감가율
-                  <span className="block text-[10px] font-normal text-slate-400">
+                  <span className="block text-[10px] font-normal text-slate-600">
                     출고 2~3년차 평균
                   </span>
                 </th>
                 {selectedCars.map((car) => {
                   const stat = car.marketStats[0];
                   return (
-                    <td key={car.id} className="py-4 px-3 sm:px-6 font-extrabold text-amber-600 tabular-nums whitespace-nowrap">
+                    <td key={car.id} className="py-4 px-3 sm:px-6 font-extrabold text-amber-700 tabular-nums whitespace-nowrap">
                       {stat ? `-${stat.depreciationRate}% 감가` : "표본 수집중"}
                     </td>
                   );

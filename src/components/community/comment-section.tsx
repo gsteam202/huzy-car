@@ -94,7 +94,7 @@ export function CommentSection({
               <span className="font-bold text-xs text-slate-800">
                 {c.author.nickname}
               </span>
-              <span className="text-[11px] text-slate-400">
+              <span className="text-[11px] text-slate-600">
                 {new Date(c.createdAt).toLocaleDateString("ko-KR")}
               </span>
             </div>

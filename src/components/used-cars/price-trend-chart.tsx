@@ -22,7 +22,7 @@ interface TrendPoint {
 export function PriceTrendChart({ data }: { data: TrendPoint[] }) {
   if (!data || data.length === 0) {
     return (
-      <div className="h-64 min-h-[256px] flex items-center justify-center text-xs text-slate-400">
+      <div className="h-64 min-h-[256px] flex items-center justify-center text-xs text-slate-600">
         시세 추이 데이터가 충분하지 않습니다.
       </div>
     );
@@ -69,14 +69,14 @@ export function PriceTrendChart({ data }: { data: TrendPoint[] }) {
           <Line
             type="monotone"
             dataKey="minPrice"
-            stroke="#94a3b8"
+            stroke="#b45309"
             strokeDasharray="4 4"
             strokeWidth={1.5}
           />
           <Line
             type="monotone"
             dataKey="maxPrice"
-            stroke="#cbd5e1"
+            stroke="#475569"
             strokeDasharray="4 4"
             strokeWidth={1.5}
           />

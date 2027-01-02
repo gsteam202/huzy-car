@@ -85,14 +85,14 @@ export default async function MyPage() {
                 {user.role}
               </span>
             </div>
-            <p className="text-xs text-slate-400 mt-0.5">{user.email}</p>
+            <p className="text-xs text-slate-600 mt-0.5">{user.email}</p>
           </div>
         </div>
 
         {user.role === "ADMIN" && (
           <Link
             href="/admin"
-            className="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold rounded-xl shadow-sm transition-colors flex items-center gap-1.5"
+            className="px-4 py-2 bg-amber-700 hover:bg-amber-800 text-white text-xs font-bold rounded-xl shadow-sm transition-colors flex items-center gap-1.5"
           >
             <Shield className="w-4 h-4" />
             <span>관리자 대시보드</span>
@@ -117,7 +117,7 @@ export default async function MyPage() {
           </div>
 
           {savedRecommendations.length === 0 ? (
-            <p className="text-xs text-slate-400 py-6 text-center">
+            <p className="text-xs text-slate-600 py-6 text-center">
               아직 저장된 예산 추천 결과가 없습니다.
             </p>
           ) : (
@@ -129,7 +129,7 @@ export default async function MyPage() {
                 >
                   <div>
                     <h3 className="font-bold text-sm text-slate-900">{r.title}</h3>
-                    <div className="flex items-center gap-1 text-[11px] text-slate-400 mt-1">
+                    <div className="flex items-center gap-1 text-[11px] text-slate-600 mt-1">
                       <Clock className="w-3 h-3" />
                       <span>{new Date(r.createdAt).toLocaleDateString("ko-KR")}</span>
                     </div>
@@ -150,7 +150,7 @@ export default async function MyPage() {
         <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-slate-100">
             <h2 className="font-extrabold text-base text-slate-900 flex items-center gap-2">
-              <Calculator className="w-4 h-4 text-emerald-600" />
+              <Calculator className="w-4 h-4 text-emerald-700" />
               <span>저장한 할부 견적서</span>
             </h2>
             <Link
@@ -162,7 +162,7 @@ export default async function MyPage() {
           </div>
 
           {financingScenarios.length === 0 ? (
-            <p className="text-xs text-slate-400 py-6 text-center">
+            <p className="text-xs text-slate-600 py-6 text-center">
               저장된 할부 견적이 없습니다.
             </p>
           ) : (
@@ -208,7 +208,7 @@ export default async function MyPage() {
           </div>
 
           {favorites.length === 0 ? (
-            <p className="text-xs text-slate-400 py-6 text-center">
+            <p className="text-xs text-slate-600 py-6 text-center">
               관심 차량으로 등록된 자동차가 없습니다.
             </p>
           ) : (
@@ -252,7 +252,7 @@ export default async function MyPage() {
           </div>
 
           {posts.length === 0 ? (
-            <p className="text-xs text-slate-400 py-6 text-center">
+            <p className="text-xs text-slate-600 py-6 text-center">
               아직 작성한 게시글이 없습니다.
             </p>
           ) : (
@@ -267,7 +267,7 @@ export default async function MyPage() {
                   <h3 className="font-bold text-sm text-slate-900 line-clamp-1 mt-0.5">
                     {p.title}
                   </h3>
-                  <div className="flex items-center gap-3 text-xs text-slate-400 mt-2">
+                  <div className="flex items-center gap-3 text-xs text-slate-600 mt-2">
                     <span>조회 {p.viewCount}</span>
                     <span>댓글 {p.commentCount}</span>
                     <span>{new Date(p.createdAt).toLocaleDateString("ko-KR")}</span>

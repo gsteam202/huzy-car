@@ -232,11 +232,11 @@ export default async function UsedCarModelTrendsPage({ params }: Props) {
             />
           </div>
           <div className="min-w-0">
-            <div className="text-xs font-bold text-amber-600">{model.brand.nameKo}</div>
+            <div className="text-xs font-bold text-amber-700">{model.brand.nameKo}</div>
             <h1 className="text-xl sm:text-3xl font-black text-slate-900 tracking-tight break-keep">
               {model.nameKo} 중고차 시세 & 감가율 분석
             </h1>
-            <p className="text-xs text-slate-400 mt-1">
+            <p className="text-xs text-slate-600 mt-1">
               신차 기본 출고가 {formatKoreanMoney(model.minPrice)} 기준 연식별 시세
             </p>
           </div>
@@ -268,7 +268,7 @@ export default async function UsedCarModelTrendsPage({ params }: Props) {
                 <TrendingDown className="w-5 h-5 text-blue-600" />
                 <span>연식별 중고차 시세 변동 추이</span>
               </h2>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-xs text-slate-600 mt-0.5">
                 {chartData.length ? "등록 매물과 시세 통계로 추정한 연식별 가격입니다." : "아직 집계된 연식별 시세가 없습니다."}
               </p>
             </div>
@@ -282,7 +282,7 @@ export default async function UsedCarModelTrendsPage({ params }: Props) {
           </div>
 
           <div className="p-3 bg-slate-50 rounded-xl text-[11px] text-slate-500 flex items-center gap-1.5 border border-slate-100">
-            <Info className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+            <Info className="w-3.5 h-3.5 text-slate-600 shrink-0" />
             <span>매물 기반 추정 시세로서 실제 차량 사고 유무 및 옵션 상태에 따라 가격 차이가 발생할 수 있습니다.</span>
           </div>
         </div>
@@ -299,13 +299,13 @@ export default async function UsedCarModelTrendsPage({ params }: Props) {
               >
                 <div>
                   <div className="font-bold text-xs text-slate-800">{s.year}년식</div>
-                  <div className="text-xs text-slate-400">표본 {s.sampleCount}대 분석</div>
+                  <div className="text-xs text-slate-600">표본 {s.sampleCount}대 분석</div>
                 </div>
                 <div className="text-right">
                   <div className="font-black text-slate-900 text-sm">
                     {formatKoreanMoney(s.avgPrice)}
                   </div>
-                  <div className="text-[11px] font-bold text-amber-600">
+                  <div className="text-[11px] font-bold text-amber-700">
                     출고가 대비 -{s.depreciationRate}%
                   </div>
                 </div>
@@ -336,7 +336,7 @@ export default async function UsedCarModelTrendsPage({ params }: Props) {
                   <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-100 text-amber-800">
                     {u.accidentHistory === "NONE" ? "무사고" : "단순수리"}
                   </span>
-                  <span className="text-[11px] text-slate-400">{u.region}</span>
+                  <span className="text-[11px] text-slate-600">{u.region}</span>
                 </div>
                 <h3 className="font-extrabold text-sm text-slate-900 line-clamp-2">
                   {u.title}
@@ -348,7 +348,7 @@ export default async function UsedCarModelTrendsPage({ params }: Props) {
 
               <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
                 <div>
-                  <span className="text-[10px] text-slate-400">판매가격</span>
+                  <span className="text-[10px] text-slate-600">판매가격</span>
                   <div className="font-black text-slate-900 text-base">
                     {formatKoreanMoney(u.price)}
                   </div>

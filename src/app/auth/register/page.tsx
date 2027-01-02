@@ -71,7 +71,7 @@ export default function RegisterPage() {
           <h1 className="text-2xl font-black text-slate-900 tracking-tight">
             CAR HUZY 회원가입
           </h1>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-slate-600">
             나만의 차량 견적과 맞춤형 추천 결과를 안전하게 보관하세요.
           </p>
         </div>
@@ -94,7 +94,7 @@ export default function RegisterPage() {
                 required
                 className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-blue-500"
               />
-              <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+              <Mail className="w-4 h-4 text-slate-600 absolute left-3.5 top-3" />
             </div>
           </div>
 
@@ -109,7 +109,7 @@ export default function RegisterPage() {
                 required
                 className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-blue-500"
               />
-              <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+              <User className="w-4 h-4 text-slate-600 absolute left-3.5 top-3" />
             </div>
           </div>
 
@@ -126,7 +126,7 @@ export default function RegisterPage() {
                 required
                 className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-blue-500"
               />
-              <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+              <Lock className="w-4 h-4 text-slate-600 absolute left-3.5 top-3" />
             </div>
           </div>
 
@@ -141,7 +141,7 @@ export default function RegisterPage() {
                 required
                 className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-blue-500"
               />
-              <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+              <Lock className="w-4 h-4 text-slate-600 absolute left-3.5 top-3" />
             </div>
           </div>
 

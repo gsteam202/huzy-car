@@ -264,7 +264,7 @@ export default async function CarDetailPage({ params }: Props) {
             <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight mt-1">
               {model.nameKo}
             </h1>
-            <p className="text-sm text-slate-400 mt-1">{model.nameEn}</p>
+            <p className="text-sm text-slate-600 mt-1">{model.nameEn}</p>
           </div>
 
           <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100 space-y-1">
@@ -277,7 +277,7 @@ export default async function CarDetailPage({ params }: Props) {
           {baseTrim && (
             <div className="grid grid-cols-3 gap-2 text-center text-xs">
               <div className="p-3 bg-slate-50 rounded-xl">
-                <span className="text-slate-400 block">복합연비</span>
+                <span className="text-slate-600 block">복합연비</span>
                 <span className="font-extrabold text-slate-800 text-sm mt-0.5 block">
                   {baseTrim.fuelEfficiencyCombined
                     ? `${baseTrim.fuelEfficiencyCombined}km/L`
@@ -287,7 +287,7 @@ export default async function CarDetailPage({ params }: Props) {
                 </span>
               </div>
               <div className="p-3 bg-slate-50 rounded-xl">
-                <span className="text-slate-400 block">배기량/출력</span>
+                <span className="text-slate-600 block">배기량/출력</span>
                 <span className="font-extrabold text-slate-800 text-sm mt-0.5 block">
                   {baseTrim.engineDisplacement
                     ? `${baseTrim.engineDisplacement}cc`
@@ -295,7 +295,7 @@ export default async function CarDetailPage({ params }: Props) {
                 </span>
               </div>
               <div className="p-3 bg-slate-50 rounded-xl">
-                <span className="text-slate-400 block">승차인원</span>
+                <span className="text-slate-600 block">승차인원</span>
                 <span className="font-extrabold text-slate-800 text-sm mt-0.5 block">
                   {baseTrim.seatingCapacity}인승
                 </span>
@@ -429,7 +429,7 @@ export default async function CarDetailPage({ params }: Props) {
               <div className="text-lg font-black text-slate-900">
                 {formatKoreanMoney(stat.avgPrice)}
               </div>
-              <div className="text-xs text-amber-600 font-bold">
+              <div className="text-xs text-amber-700 font-bold">
                 출고가 대비 -{stat.depreciationRate}% 감가
               </div>
             </div>
